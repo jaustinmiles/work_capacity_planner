@@ -29,6 +29,7 @@ import {
   updateFeedbackItem as updateFeedbackViaService,
   type FeedbackItem,
 } from '../../services/feedback-service'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Text, Paragraph } = Typography
 const { TextArea } = Input
@@ -268,11 +269,11 @@ export function FeedbackViewer({ onClose: _onClose }: FeedbackViewerProps) {
                 <List.Item
                   key={itemId}
                   style={{
-                    background: isSelected ? '#f2f3f5' : undefined,
+                    background: isSelected ? ThemeColor.FillMuted : undefined,
                     padding: 12,
                     marginBottom: 8,
                     borderRadius: 4,
-                    border: '1px solid #e5e6eb',
+                    border: `1px solid ${ThemeColor.Border}`,
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'flex-start', width: '100%' }}>

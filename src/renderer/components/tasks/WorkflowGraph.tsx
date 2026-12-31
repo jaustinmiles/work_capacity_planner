@@ -4,6 +4,7 @@ import { SequencedTask } from '@shared/sequencing-types'
 import { useTaskStore } from '../../store/useTaskStore'
 import { useSortedUserTaskTypes } from '../../store/useUserTaskTypeStore'
 import { calculateStepLevels } from '../endeavors/graph/graph-layout-utils'
+import { ThemeColor, withAlpha } from '../../theme/theme-tokens'
 
 const { Title, Text } = Typography
 
@@ -31,8 +32,8 @@ export function WorkflowGraph({ task }: WorkflowGraphProps) {
     const userType = userTaskTypes.find(t => t.id === typeId)
     return {
       name: userType?.name || 'Unknown',
-      color: userType?.color || '#8c8c8c',
-      bgColor: userType ? `${userType.color}15` : '#f5f5f5',
+      color: userType?.color || ThemeColor.TextTertiary,
+      bgColor: userType ? withAlpha(userType.color, 8) : ThemeColor.FillSubtle,
       emoji: userType?.emoji || '',
     }
   }
@@ -129,14 +130,14 @@ export function WorkflowGraph({ task }: WorkflowGraphProps) {
                     <path
                       d={drawConnection(fromNode, node)}
                       fill="none"
-                      stroke="#86909C"
+                      stroke={ThemeColor.BorderEmphasis}
                       strokeWidth="2"
                       strokeDasharray="5,5"
                     />
                     {/* Arrowhead */}
                     <polygon
                       points={`${node.x - 5},${node.y + 35} ${node.x - 5},${node.y + 45} ${node.x},${node.y + 40}`}
-                      fill="#86909C"
+                      fill={ThemeColor.BorderEmphasis}
                     />
                   </g>
                 )
@@ -187,7 +188,7 @@ export function WorkflowGraph({ task }: WorkflowGraphProps) {
                     x={node.x + 20}
                     y={node.y + 25}
                     textAnchor="middle"
-                    fill="white"
+                    fill={ThemeColor.TextOnAccent}
                     fontSize="12"
                     fontWeight="bold"
                   >
@@ -211,7 +212,7 @@ export function WorkflowGraph({ task }: WorkflowGraphProps) {
                     y={node.y + 50}
                     textAnchor="middle"
                     fontSize="11"
-                    fill="#86909C"
+                    fill={ThemeColor.TextTertiary}
                   >
                     {durationText.length > 24 ? durationText.substring(0, 24) + '...' : durationText}
                   </text>
@@ -236,7 +237,7 @@ export function WorkflowGraph({ task }: WorkflowGraphProps) {
                 x={node.x + 170}
                 y={node.y + 68}
                 textAnchor="middle"
-                fill="white"
+                fill={ThemeColor.TextOnAccent}
                 fontSize="10"
               >
                 {getTypeInfo(node.type).name.substring(0, 6)}

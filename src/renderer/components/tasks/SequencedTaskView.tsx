@@ -13,6 +13,7 @@ import { WorkflowMinimap } from './WorkflowMinimap'
 import { getDatabase } from '../../services/database'
 import { logger } from '@/logger'
 import { useTaskStore } from '../../store/useTaskStore'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 
 const { Title, Text } = Typography
@@ -134,10 +135,10 @@ export function SequencedTaskView({
 
   const getWorkflowStatusColor = () => {
     switch (task.overallStatus) {
-      case 'completed': return '#00B42A'
-      case 'in_progress': return '#165DFF'
-      case 'waiting': return '#FF7D00'
-      default: return '#86909C'
+      case 'completed': return ThemeColor.Success
+      case 'in_progress': return ThemeColor.Primary
+      case 'waiting': return ThemeColor.Warning
+      default: return ThemeColor.TextTertiary
     }
   }
 
@@ -209,7 +210,7 @@ export function SequencedTaskView({
   return (
     <Space direction="vertical" style={{ width: '100%' }} size="small">
       {/* Combined Card - Header and Content in one card to remove gap */}
-      <Card style={{ marginBottom: 0, ...(hasDependencyErrors ? { border: '2px solid #f53f3f' } : {}) }}>
+      <Card style={{ marginBottom: 0, ...(hasDependencyErrors ? { border: `2px solid ${ThemeColor.Danger}` } : {}) }}>
         <Row gutter={24} align="center">
           <Col flex="auto">
             <Space direction="vertical" size="small">
@@ -404,7 +405,7 @@ export function SequencedTaskView({
                     />
                   </Col>
                   <Col xs={24} sm={12} md={6} lg={6} xl={6}> {/* Responsive columns */}
-                    <div style={{ color: Object.values(stepTimeLogs).reduce((sum, time) => sum + time, 0) > 0 ? '#00B42A' : undefined }}>
+                    <div style={{ color: Object.values(stepTimeLogs).reduce((sum, time) => sum + time, 0) > 0 ? ThemeColor.Success : undefined }}>
                       <Statistic
                         title="Logged" // Shorter for mobile
                         value={formatDuration(Object.values(stepTimeLogs).reduce((sum, time) => sum + time, 0))}
@@ -492,7 +493,7 @@ export function SequencedTaskView({
                     </div>
 
                     {showDetails && (
-                  <div style={{ marginTop: 24, padding: 16, background: '#F7F8FA', borderRadius: 8 }}>
+                  <div style={{ marginTop: 24, padding: 16, background: ThemeColor.FillSubtle, borderRadius: 8 }}>
                     <Title heading={6}>Workflow Analysis</Title>
                     <Space direction="vertical" size="small">
                       <Text>

@@ -2,6 +2,7 @@ import { Component, ErrorInfo, ReactNode } from 'react'
 import { Result, Button, Typography, Space } from '@arco-design/web-react'
 import { IconRefresh, IconBug } from '@arco-design/web-react/icon'
 import { logger } from '@/logger'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 
 const { Paragraph, Text } = Typography
@@ -68,13 +69,13 @@ export class ErrorBoundary extends Component<Props, State> {
                 </Paragraph>
                 {this.state.errorInfo && (
                   <details style={{ marginTop: 16 }}>
-                    <summary style={{ cursor: 'pointer', color: '#86909c' }}>
+                    <summary style={{ cursor: 'pointer', color: ThemeColor.TextTertiary }}>
                       Component Stack Trace
                     </summary>
                     <pre style={{
                       marginTop: 8,
                       padding: 12,
-                      background: '#f5f5f5',
+                      background: ThemeColor.FillSubtle,
                       borderRadius: 4,
                       fontSize: 12,
                       overflow: 'auto',

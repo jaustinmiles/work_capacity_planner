@@ -4,6 +4,7 @@ import { IconRefresh } from '@arco-design/web-react/icon'
 import { formatDistanceToNow } from 'date-fns'
 import { getDatabase } from '../../services/database'
 import type { LogEntry, SessionLogSummary, LogLevel } from '@shared/log-types'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Title, Text } = Typography
 
@@ -116,7 +117,7 @@ export function LogViewer({ onClose: _onClose }: LogViewerProps) {
           <div>
             <Text>{message}</Text>
             {contextDisplay && (
-              <pre style={{ fontSize: 11, marginTop: 4, color: '#666', maxHeight: 60, overflow: 'auto' }}>
+              <pre style={{ fontSize: 11, marginTop: 4, color: ThemeColor.TextSecondary, maxHeight: 60, overflow: 'auto' }}>
                 {contextDisplay}
               </pre>
             )}

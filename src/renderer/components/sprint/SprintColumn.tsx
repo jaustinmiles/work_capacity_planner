@@ -10,6 +10,7 @@ import { useDroppable } from '@dnd-kit/core'
 import { Typography, Card } from '@arco-design/web-react'
 import { SprintTaskCard } from './SprintTaskCard'
 import type { Task, Endeavor } from '@shared/types'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Title, Text } = Typography
 
@@ -24,10 +25,10 @@ interface SprintColumnProps {
 }
 
 // Column header colors
-const columnColors: Record<SprintColumnId, string> = {
-  backlog: '#86909C',   // Gray
-  sprint: '#165DFF',    // Blue
-  completed: '#00B42A', // Green
+const columnColors: Record<SprintColumnId, ThemeColor> = {
+  backlog: ThemeColor.TextTertiary,
+  sprint: ThemeColor.Primary,
+  completed: ThemeColor.Success,
 }
 
 export function SprintColumn({ id, title, tasks, activeId, taskEndeavorMap }: SprintColumnProps): React.ReactElement {
@@ -49,8 +50,8 @@ export function SprintColumn({ id, title, tasks, activeId, taskEndeavorMap }: Sp
         minWidth: 280,
         maxWidth: 400,
         minHeight: 400,
-        background: isOver ? '#F2F3F5' : '#FAFAFA',
-        border: isOver ? '2px dashed #165DFF' : '1px solid #E5E6EB',
+        background: isOver ? ThemeColor.FillMuted : ThemeColor.FillSubtle,
+        border: isOver ? `2px dashed ${ThemeColor.Primary}` : `1px solid ${ThemeColor.Border}`,
         transition: 'background 0.2s, border 0.2s',
       }}
       bodyStyle={{ padding: 12 }}
@@ -76,7 +77,7 @@ export function SprintColumn({ id, title, tasks, activeId, taskEndeavorMap }: Sp
             display: 'block',
             textAlign: 'center',
             padding: '20px 0',
-            color: '#C9CDD4',
+            color: ThemeColor.TextDisabled,
           }}>
             {id === 'sprint'
               ? 'Drag tasks here to add to sprint'

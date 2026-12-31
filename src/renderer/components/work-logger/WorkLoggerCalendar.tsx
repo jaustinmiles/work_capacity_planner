@@ -30,6 +30,7 @@ import { getDatabase } from '../../services/database'
 import { logger } from '@/logger'
 import dayjs from 'dayjs'
 import { getTypeColor } from '../work-logger/SessionState'
+import { ThemeColor, withAlpha } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -346,7 +347,7 @@ export function WorkLoggerCalendar({ visible, onClose }: WorkLoggerCalendarProps
             left: 0,
             right: 0,
             height: 1,
-            background: '#e5e6eb',
+            background: ThemeColor.Border,
           }}
         >
           <Text
@@ -355,7 +356,7 @@ export function WorkLoggerCalendar({ visible, onClose }: WorkLoggerCalendarProps
               left: 8,
               top: -10,
               fontSize: 12,
-              color: '#86909c',
+              color: ThemeColor.TextTertiary,
             }}
           >
             {hour.toString().padStart(2, '0')}:00
@@ -383,7 +384,7 @@ export function WorkLoggerCalendar({ visible, onClose }: WorkLoggerCalendarProps
               left: TIME_LABELS_WIDTH,
               right: 0,
               height: 2,
-              background: '#f53f3f',
+              background: ThemeColor.Danger,
               zIndex: 10,
             }}
           >
@@ -395,7 +396,7 @@ export function WorkLoggerCalendar({ visible, onClose }: WorkLoggerCalendarProps
                 width: 16,
                 height: 16,
                 borderRadius: '50%',
-                background: '#f53f3f',
+                background: ThemeColor.Danger,
               }}
             />
           </div>
@@ -447,7 +448,7 @@ export function WorkLoggerCalendar({ visible, onClose }: WorkLoggerCalendarProps
                 left: TIME_LABELS_WIDTH + 10,
                 width: CONTENT_WIDTH - 20,
                 height,
-                background: dirtyIds.has(session.id) ? `${color}22` : `${color}11`,
+                background: withAlpha(color, dirtyIds.has(session.id) ? 13 : 7),
                 border: `2px solid ${color}`,
                 borderRadius: 6,
                 padding: '4px 8px',
@@ -502,12 +503,12 @@ export function WorkLoggerCalendar({ visible, onClose }: WorkLoggerCalendarProps
                   {taskName}
                 </div>
                 {stepName && (
-                  <div style={{ fontSize: 10, color: '#86909c', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  <div style={{ fontSize: 10, color: ThemeColor.TextTertiary, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {stepName}
                   </div>
                 )}
                 {height > 50 && ( // Only show time if there's space
-                  <div style={{ fontSize: 9, color: '#86909c', marginTop: 2 }}>
+                  <div style={{ fontSize: 9, color: ThemeColor.TextTertiary, marginTop: 2 }}>
                     {startTimeStr} - {endTimeStr} ({displayMinutes}m)
                   </div>
                 )}
@@ -701,7 +702,7 @@ export function WorkLoggerCalendar({ visible, onClose }: WorkLoggerCalendarProps
                 return (
                   <Select.Option key={task.value} value={task.value}>
                     <Space>
-                      <Tag color={taskTypeInfo?.color || '#8c8c8c'} size="small">
+                      <Tag color={taskTypeInfo?.color || ThemeColor.TextTertiary} size="small">
                         {taskTypeInfo?.emoji} {taskTypeInfo?.name || 'Unknown'}
                       </Tag>
                       {task.label}

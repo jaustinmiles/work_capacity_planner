@@ -22,6 +22,7 @@ import { useDecisionStore } from '../../store/useDecisionStore'
 import { useVoiceRecording } from '../../hooks/useVoiceRecording'
 import { useTTS } from '../../hooks/useTTS'
 import { logger } from '@/logger'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { TextArea } = Input
 
@@ -102,7 +103,7 @@ export function DecisionControls(): React.ReactElement {
   const recommendReady = connectivity?.ready ?? false
 
   return (
-    <div style={{ borderTop: '1px solid var(--color-border)', background: 'var(--color-bg-2)' }}>
+    <div style={{ borderTop: `1px solid ${ThemeColor.Border}`, background: ThemeColor.BgSurface }}>
       {/* Conversation log */}
       {conversationHistory.length > 0 && (
         <div style={{ maxHeight: 160, overflowY: 'auto', padding: '8px 12px' }}>
@@ -113,7 +114,7 @@ export function DecisionControls(): React.ReactElement {
                 marginBottom: 4,
                 padding: '3px 8px',
                 borderRadius: 6,
-                background: msg.role === 'user' ? 'var(--color-primary-light-4)' : 'var(--color-bg-3)',
+                background: msg.role === 'user' ? ThemeColor.PrimaryLightStrong : ThemeColor.BgElevated,
                 fontSize: 12,
               }}
             >
@@ -124,7 +125,7 @@ export function DecisionControls(): React.ReactElement {
       )}
 
       {/* Audio visualizer placeholder + status */}
-      <div style={{ padding: '6px 12px', fontSize: 11, color: 'var(--color-text-3)' }}>
+      <div style={{ padding: '6px 12px', fontSize: 11, color: ThemeColor.TextTertiary }}>
         {!isRecording && !busy && 'Tap Record to start, or type below'}
         {isRecording && !busy && (
           <>Recording ({recordingDuration}s) — say <strong>&ldquo;OK respond&rdquo;</strong> or tap Respond</>
@@ -193,7 +194,7 @@ export function DecisionControls(): React.ReactElement {
 
       {/* Last question */}
       {lastQuestion && (
-        <div style={{ padding: '0 12px 6px', fontSize: 12, fontStyle: 'italic', color: 'var(--color-text-2)' }}>
+        <div style={{ padding: '0 12px 6px', fontSize: 12, fontStyle: 'italic', color: ThemeColor.TextSecondary }}>
           &ldquo;{lastQuestion}&rdquo;
         </div>
       )}

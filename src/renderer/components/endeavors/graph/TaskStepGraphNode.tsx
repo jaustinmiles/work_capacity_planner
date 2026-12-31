@@ -13,6 +13,7 @@ import type { UserTaskType } from '@shared/user-task-types'
 import { getTypeColor } from '@shared/user-task-types'
 import { formatMinutes } from '@shared/time-utils'
 import { hexToRgba } from './graph-layout-utils'
+import { ThemeColor } from '../../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -42,8 +43,8 @@ export const TaskStepGraphNode = React.memo(({ data }: NodeProps<TaskStepData>) 
   const isCompleted = data.status === 'completed' || data.status === 'skipped'
   const isCritical = data.isOnCriticalPath && !isCompleted
   const isActive = data.isActiveWork
-  const bgColor = isCompleted ? '#F5F5F5' : hexToRgba(typeColor, 0.1)
-  const borderColor = isCompleted ? '#BFBFBF' : isActive ? '#00B42A' : isCritical ? '#FAAD14' : typeColor
+  const bgColor = isCompleted ? ThemeColor.FillSubtle : hexToRgba(typeColor, 0.1)
+  const borderColor = isCompleted ? ThemeColor.BorderStrong : isActive ? ThemeColor.Success : isCritical ? ThemeColor.Warning : typeColor
 
   const boxShadow = isActive
     ? '0 0 0 3px rgba(0, 180, 42, 0.3), 0 0 16px rgba(0, 180, 42, 0.25)'
@@ -70,7 +71,7 @@ export const TaskStepGraphNode = React.memo(({ data }: NodeProps<TaskStepData>) 
         type="target"
         position={Position.Left}
         style={{
-          background: '#86909c',
+          background: ThemeColor.BorderEmphasis,
           width: 8,
           height: 8,
           visibility: data.isEditable ? 'visible' : 'hidden',
@@ -82,8 +83,8 @@ export const TaskStepGraphNode = React.memo(({ data }: NodeProps<TaskStepData>) 
         {data.stepIndex >= 0 && (
           <div
             style={{
-              background: isCompleted ? '#8C8C8C' : typeColor,
-              color: 'white',
+              background: isCompleted ? ThemeColor.TextTertiary : typeColor,
+              color: ThemeColor.TextOnAccent,
               borderRadius: '50%',
               width: 22,
               height: 22,
@@ -120,7 +121,7 @@ export const TaskStepGraphNode = React.memo(({ data }: NodeProps<TaskStepData>) 
         type="source"
         position={Position.Right}
         style={{
-          background: '#86909c',
+          background: ThemeColor.BorderEmphasis,
           width: 8,
           height: 8,
           visibility: data.isEditable ? 'visible' : 'hidden',

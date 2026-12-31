@@ -23,6 +23,7 @@ import { getCurrentTime } from '../../../shared/time-provider'
 import { calculateRemainingWaitTime, formatCountdown } from '../../../shared/time-utils'
 import { useSortedUserTaskTypes } from '../../store/useUserTaskTypeStore'
 import './ScheduleMetricsPanel.css'
+import { ThemeColor, withAlpha } from '../../theme/theme-tokens'
 
 const { Row, Col } = Grid
 
@@ -69,8 +70,8 @@ const WorkHoursMetric: React.FC<{ metrics: SchedulingMetrics }> = ({ metrics }) 
 
   return (
     <div className="metric-card">
-      <div className="metric-icon" style={{ backgroundColor: '#f0f5ff' }}>
-        <IconClockCircle style={{ color: '#1890ff', fontSize: 24 }} />
+      <div className="metric-icon" style={{ backgroundColor: ThemeColor.PrimaryLight }}>
+        <IconClockCircle style={{ color: ThemeColor.Primary, fontSize: 24 }} />
       </div>
       <div className="metric-content">
         <div className="metric-title">Total Work</div>
@@ -105,7 +106,7 @@ export const ScheduleMetricsPanel: React.FC<ScheduleMetricsPanelProps> = ({
     return (
       <Card className={`schedule-metrics-panel ${className || ''}`}>
         <div className="metrics-loading">
-          <IconInfoCircle style={{ fontSize: 48, color: '#8c8c8c' }} />
+          <IconInfoCircle style={{ fontSize: 48, color: ThemeColor.TextTertiary }} />
           <p>No metrics available</p>
         </div>
       </Card>
@@ -142,7 +143,7 @@ export const ScheduleMetricsPanel: React.FC<ScheduleMetricsPanelProps> = ({
                 percent={completionRate}
                 size="small"
                 showText={false}
-                color={completionRate === 100 ? '#52c41a' : '#1890ff'}
+                color={completionRate === 100 ? ThemeColor.Success : ThemeColor.Primary}
                 style={{ marginTop: 8 }}
               />
             </div>
@@ -175,7 +176,7 @@ export const ScheduleMetricsPanel: React.FC<ScheduleMetricsPanelProps> = ({
           {/* Utilization Metric */}
           <Col xs={24} sm={12} lg={6}>
             <div className="metric-card">
-              <div className="metric-icon" style={{ backgroundColor: `${utilizationInfo.color}15` }}>
+              <div className="metric-icon" style={{ backgroundColor: withAlpha(utilizationInfo.color, 8) }}>
                 <IconThunderbolt style={{ color: utilizationInfo.color, fontSize: 24 }} />
               </div>
               <div className="metric-content">
@@ -190,7 +191,7 @@ export const ScheduleMetricsPanel: React.FC<ScheduleMetricsPanelProps> = ({
                       position: 'absolute',
                       top: 8,
                       right: 8,
-                      color: '#8c8c8c',
+                      color: ThemeColor.TextTertiary,
                       cursor: 'pointer',
                     }}
                   />
@@ -209,7 +210,7 @@ export const ScheduleMetricsPanel: React.FC<ScheduleMetricsPanelProps> = ({
           {/* Deadline Risk Metric */}
           <Col xs={24} sm={12} lg={6}>
             <div className="metric-card">
-              <div className="metric-icon" style={{ backgroundColor: `${riskInfo.color}15` }}>
+              <div className="metric-icon" style={{ backgroundColor: withAlpha(riskInfo.color, 8) }}>
                 {riskInfo.icon === '🚨' ? (
                   <IconExclamationCircle style={{ color: riskInfo.color, fontSize: 24 }} />
                 ) : (
@@ -230,7 +231,7 @@ export const ScheduleMetricsPanel: React.FC<ScheduleMetricsPanelProps> = ({
                       position: 'absolute',
                       top: 8,
                       right: 8,
-                      color: '#8c8c8c',
+                      color: ThemeColor.TextTertiary,
                       cursor: 'pointer',
                     }}
                   />
@@ -254,8 +255,8 @@ export const ScheduleMetricsPanel: React.FC<ScheduleMetricsPanelProps> = ({
           {/* Priority Metric */}
           <Col xs={24} sm={12} lg={6}>
             <div className="metric-card">
-              <div className="metric-icon" style={{ backgroundColor: '#fff7e6' }}>
-                <IconFire style={{ color: '#fa8c16', fontSize: 24 }} />
+              <div className="metric-icon" style={{ backgroundColor: ThemeColor.WarningLight }}>
+                <IconFire style={{ color: ThemeColor.Warning, fontSize: 24 }} />
               </div>
               <div className="metric-content">
                 <div className="metric-title">Avg Priority</div>
@@ -298,8 +299,8 @@ export const ScheduleMetricsPanel: React.FC<ScheduleMetricsPanelProps> = ({
 
       {/* Waiting Tasks with Countdown Timers */}
       {waitingItems.length > 0 && (
-        <div className="metrics-waiting" style={{ marginTop: 16, padding: '12px', background: '#fff7e6', borderRadius: '8px' }}>
-          <div style={{ marginBottom: 8, fontWeight: 600, color: '#fa8c16' }}>
+        <div className="metrics-waiting" style={{ marginTop: 16, padding: '12px', background: ThemeColor.WarningLight, borderRadius: '8px' }}>
+          <div style={{ marginBottom: 8, fontWeight: 600, color: ThemeColor.Warning }}>
             <IconClockCircle style={{ marginRight: 8 }} />
             Async Wait Periods
           </div>
@@ -333,11 +334,11 @@ export const ScheduleMetricsPanel: React.FC<ScheduleMetricsPanelProps> = ({
                   justifyContent: 'space-between',
                   alignItems: 'center',
                   padding: '8px 12px',
-                  background: '#fff',
+                  background: ThemeColor.BgSurface,
                   borderRadius: '6px',
-                  border: '1px solid #ffd591',
+                  border: `1px solid ${ThemeColor.WarningLightBorder}`,
                 }}>
-                  <span style={{ color: '#595959' }}>{stepName}</span>
+                  <span style={{ color: ThemeColor.TextSecondary }}>{stepName}</span>
                   <Tag
                     color={remainingMinutes <= 0 ? 'green' : 'orange'}
                     size="small"

@@ -30,6 +30,7 @@ import {
 } from '@shared/deep-work-node-utils'
 import { DeepWorkNodeDetailPanel } from './DeepWorkNodeDetailPanel'
 import { logger } from '@/logger'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Title, Text } = Typography
 
@@ -150,11 +151,11 @@ export function DeepWorkActionPanel() {
   return (
     <div style={panelContainerStyle}>
       {/* Header */}
-      <div style={{ padding: '12px 16px', borderBottom: '1px solid #e5e6eb' }}>
+      <div style={{ padding: '12px 16px', borderBottom: `1px solid ${ThemeColor.Border}` }}>
         <Title heading={6} style={{ margin: 0, marginBottom: 4 }}>
           Actions
         </Title>
-        <Text style={{ fontSize: 12, color: '#86909c' }}>
+        <Text style={{ fontSize: 12, color: ThemeColor.TextTertiary }}>
           {completedNodes}/{totalNodes} completed
         </Text>
         {totalNodes > 0 && (
@@ -189,8 +190,8 @@ export function DeepWorkActionPanel() {
                     key={nodeId}
                     style={{
                       padding: '10px 16px',
-                      background: '#f0fff0',
-                      borderBottom: '1px solid #e5e6eb',
+                      background: ThemeColor.SuccessLight,
+                      borderBottom: `1px solid ${ThemeColor.Border}`,
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
@@ -199,7 +200,7 @@ export function DeepWorkActionPanel() {
                           {getNodeName(node)}
                         </Text>
                       </div>
-                      <Text style={{ fontSize: 16, fontWeight: 700, fontFamily: 'monospace', color: '#00b42a' }}>
+                      <Text style={{ fontSize: 16, fontWeight: 700, fontFamily: 'monospace', color: ThemeColor.Success }}>
                         {formatElapsedStopwatch(elapsed)}
                       </Text>
                     </div>
@@ -210,9 +211,9 @@ export function DeepWorkActionPanel() {
                         <Progress
                           percent={progress}
                           size="small"
-                          color={progress >= 100 ? '#ff7d00' : '#00b42a'}
+                          color={progress >= 100 ? ThemeColor.Warning : ThemeColor.Success}
                         />
-                        <Text style={{ fontSize: 11, color: '#86909c' }}>
+                        <Text style={{ fontSize: 11, color: ThemeColor.TextTertiary }}>
                           {formatMinutes(elapsedMinutes)} / {formatMinutes(planned)} planned
                         </Text>
                       </div>
@@ -284,7 +285,7 @@ export function DeepWorkActionPanel() {
                     display: 'flex',
                     alignItems: 'center',
                     gap: 8,
-                    borderBottom: '1px solid #f2f3f5',
+                    borderBottom: `1px solid ${ThemeColor.BorderSubtle}`,
                   }}
                 >
                   {typeEmoji && (
@@ -305,7 +306,7 @@ export function DeepWorkActionPanel() {
                       {getNodeName(node)}
                     </Text>
                     {duration > 0 && (
-                      <Text style={{ fontSize: 11, color: '#86909c' }}>
+                      <Text style={{ fontSize: 11, color: ThemeColor.TextTertiary }}>
                         {formatMinutes(duration)}
                       </Text>
                     )}
@@ -340,15 +341,15 @@ const panelContainerStyle: React.CSSProperties = {
   height: '100%',
   display: 'flex',
   flexDirection: 'column',
-  background: '#fff',
-  borderLeft: '1px solid #e5e6eb',
+  background: ThemeColor.BgSurface,
+  borderLeft: `1px solid ${ThemeColor.Border}`,
   overflow: 'hidden',
 }
 
 const sectionHeaderStyle: React.CSSProperties = {
   fontSize: 12,
   fontWeight: 600,
-  color: '#4e5969',
+  color: ThemeColor.TextSecondary,
   textTransform: 'uppercase',
   letterSpacing: 0.5,
 }

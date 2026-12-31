@@ -19,6 +19,7 @@ import { logger } from '@/logger'
 import { UnifiedScheduleItemType, NextScheduledItemType } from '@/shared/enums'
 import { useUserTaskTypeStore } from './useUserTaskTypeStore'
 import { Message } from '../components/common/Message'
+import { ThemeColor } from '../theme/theme-tokens'
 
 export interface NextScheduledItem {
   type: NextScheduledItemType
@@ -123,23 +124,23 @@ const getTaskColor = (taskTypeId: string): string => {
   }
 
   // Default color for unknown types
-  return '#6b7280'
+  return ThemeColor.BorderEmphasis
 }
 
 // Helper function to add colors to schedule items
 const addColorsToItems = (items: UnifiedScheduleItem[]): UnifiedScheduleItem[] => {
   return items.map(item => {
     // Determine color based on item type
-    let color = '#6b7280' // default gray
+    let color: string = ThemeColor.BorderEmphasis // default gray
 
     if (item.type === UnifiedScheduleItemType.AsyncWait) {
-      color = '#FF7D00' // Orange for waiting
+      color = ThemeColor.Warning // Orange for waiting
     } else if (item.type === UnifiedScheduleItemType.Meeting) {
-      color = '#8b5cf6' // Purple for meetings
+      color = ThemeColor.AccentPurple // Purple for meetings
     } else if (item.type === UnifiedScheduleItemType.Break) {
-      color = '#06b6d4' // Cyan for breaks
+      color = ThemeColor.AccentCyan // Cyan for breaks
     } else if (item.type === UnifiedScheduleItemType.BlockedTime) {
-      color = '#64748b' // Slate for blocked time
+      color = ThemeColor.AccentSlate // Slate for blocked time
     } else if (item.taskTypeId) {
       color = getTaskColor(item.taskTypeId)
     }

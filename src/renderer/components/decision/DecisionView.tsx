@@ -16,6 +16,7 @@ import { TradeoffMatrix } from './TradeoffMatrix'
 import { ThinkingTimeline } from './ThinkingTimeline'
 import { ConnectivityMeter } from './ConnectivityMeter'
 import { DecisionControls } from './DecisionControls'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Title, Text } = Typography
 
@@ -69,7 +70,7 @@ export function DecisionView(): React.ReactElement {
                     justifyContent: 'space-between',
                     alignItems: 'center',
                     padding: '8px 12px',
-                    background: 'var(--color-fill-1)',
+                    background: ThemeColor.FillSubtle,
                     borderRadius: 6,
                     cursor: 'pointer',
                   }}
@@ -82,7 +83,7 @@ export function DecisionView(): React.ReactElement {
                     </Text>
                   </div>
                   {s.isActive && (
-                    <Text style={{ fontSize: 11, color: 'var(--color-primary-6)' }}>Active</Text>
+                    <Text style={{ fontSize: 11, color: ThemeColor.Primary }}>Active</Text>
                   )}
                 </div>
               ))}
@@ -101,7 +102,7 @@ export function DecisionView(): React.ReactElement {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
       {/* Header */}
-      <div style={{ padding: '8px 16px', borderBottom: '1px solid var(--color-border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div style={{ padding: '8px 16px', borderBottom: `1px solid ${ThemeColor.Border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Space>
           <Title heading={6} style={{ margin: 0 }}>Decision Mode</Title>
           {decisionState.topic && (

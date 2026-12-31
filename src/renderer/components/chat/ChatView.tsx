@@ -28,6 +28,7 @@ import { AmendmentCard as AmendmentCardData } from '@shared/conversation-types'
 import { AmendmentCardStatus } from '@shared/enums'
 import { MarkdownContent } from '../common/MarkdownContent'
 import { applyAmendments } from '../../utils/amendment-applicator'
+import { getAccentColorToken } from '../../utils/amendment-card-utils'
 import {
   buildConversationHistory,
   isValidUserInput,
@@ -42,6 +43,7 @@ import {
   HotkeyConfig,
 } from '../../hooks/useGlobalHotkeys'
 import { logger } from '@/logger'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { TextArea } = Input
 const { Text } = Typography
@@ -457,19 +459,19 @@ export function ChatView({ onNavigateToView }: ChatViewProps): React.ReactElemen
             alignItems: 'center',
             justifyContent: 'center',
             gap: 8,
-            background: 'var(--color-bg-2)',
+            background: ThemeColor.BgSurface,
             opacity: 0.96,
-            border: '2px dashed var(--color-primary-6)',
+            border: `2px dashed ${ThemeColor.Primary}`,
             borderRadius: 8,
-            color: 'var(--color-text-1)',
+            color: ThemeColor.TextPrimary,
             pointerEvents: 'none',
             textAlign: 'center',
             padding: 24,
           }}
         >
-          <IconVoice style={{ fontSize: 28, color: 'var(--color-primary-6)' }} />
+          <IconVoice style={{ fontSize: 28, color: ThemeColor.Primary }} />
           <Text style={{ fontSize: 15, fontWeight: 600 }}>Drop audio to transcribe</Text>
-          <Text style={{ fontSize: 12, color: 'var(--color-text-3)' }}>
+          <Text style={{ fontSize: 12, color: ThemeColor.TextTertiary }}>
             .m4a, .mp3, .wav, .webm and other audio files are supported
           </Text>
         </div>
@@ -482,10 +484,10 @@ export function ChatView({ onNavigateToView }: ChatViewProps): React.ReactElemen
           alignItems: 'center',
           justifyContent: 'flex-end',
           padding: '6px 16px',
-          borderBottom: '1px solid var(--color-border)',
+          borderBottom: `1px solid ${ThemeColor.Border}`,
           gap: 8,
           fontSize: 12,
-          color: 'var(--color-text-3)',
+          color: ThemeColor.TextTertiary,
         }}
       >
         <IconRobot style={{ fontSize: 14 }} />
@@ -524,7 +526,7 @@ export function ChatView({ onNavigateToView }: ChatViewProps): React.ReactElemen
               alignItems: 'center',
               justifyContent: 'center',
               height: '100%',
-              color: 'var(--color-text-3)',
+              color: ThemeColor.TextTertiary,
               textAlign: 'center',
               padding: 20,
             }}
@@ -551,7 +553,7 @@ export function ChatView({ onNavigateToView }: ChatViewProps): React.ReactElemen
               <div
                 style={{
                   padding: '12px 16px',
-                  background: 'var(--color-bg-2)',
+                  background: ThemeColor.BgSurface,
                   borderRadius: 8,
                   marginBottom: 12,
                 }}
@@ -599,13 +601,13 @@ export function ChatView({ onNavigateToView }: ChatViewProps): React.ReactElemen
       <div
         style={{
           padding: '12px 16px',
-          borderTop: '1px solid var(--color-border)',
-          background: 'var(--color-bg-2)',
+          borderTop: `1px solid ${ThemeColor.Border}`,
+          background: ThemeColor.BgSurface,
         }}
       >
         {/* Voice recording indicator */}
         {(recordingState === 'recording' || isTranscribing) && (
-          <div style={{ marginBottom: 8, color: 'var(--color-text-2)', fontSize: 12 }}>
+          <div style={{ marginBottom: 8, color: ThemeColor.TextSecondary, fontSize: 12 }}>
             {isTranscribing
               ? 'Transcribing audio...'
               : `Recording: ${recordingDuration}s - Click stop when done`}
@@ -698,8 +700,8 @@ function MessageBubble({ message, onNavigateToView }: MessageBubbleProps): React
           maxWidth: '85%',
           padding: '10px 14px',
           borderRadius: isUser ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
-          background: isUser ? 'var(--color-primary-light-4)' : 'var(--color-bg-3)',
-          color: 'var(--color-text-1)',
+          background: isUser ? ThemeColor.PrimaryLightStrong : ThemeColor.BgElevated,
+          color: ThemeColor.TextPrimary,
         }}
       >
         {isUser ? (
@@ -747,10 +749,10 @@ function MessageBubble({ message, onNavigateToView }: MessageBubbleProps): React
                     gap: 8,
                     padding: '4px 10px',
                     borderRadius: 6,
-                    background: 'var(--color-fill-1)',
+                    background: ThemeColor.FillSubtle,
                     fontSize: 12,
-                    color: 'var(--color-text-3)',
-                    borderLeft: `3px solid var(--color-${statusColor}-6)`,
+                    color: ThemeColor.TextTertiary,
+                    borderLeft: `3px solid ${getAccentColorToken(statusColor)}`,
                   }}
                 >
                   <Tag size="small" color={statusColor} style={{ fontSize: 10 }}>
@@ -779,7 +781,7 @@ function MessageBubble({ message, onNavigateToView }: MessageBubbleProps): React
       <Text
         style={{
           fontSize: 11,
-          color: 'var(--color-text-4)',
+          color: ThemeColor.TextDisabled,
           marginTop: 4,
         }}
       >
@@ -807,7 +809,7 @@ interface NoToolWarningBannerProps {
  */
 function NoToolWarningBanner({ warning }: NoToolWarningBannerProps): React.ReactElement {
   const isHigh = warning.confidence >= 0.7
-  const borderColor = isHigh ? 'var(--color-warning-6)' : 'var(--color-text-4)'
+  const borderColor = isHigh ? ThemeColor.Warning : ThemeColor.TextDisabled
 
   return (
     <div
@@ -818,10 +820,10 @@ function NoToolWarningBanner({ warning }: NoToolWarningBannerProps): React.React
         padding: '6px 10px',
         marginTop: 6,
         borderRadius: 6,
-        background: isHigh ? 'var(--color-warning-light-1)' : 'var(--color-fill-1)',
+        background: isHigh ? ThemeColor.WarningLight : ThemeColor.FillSubtle,
         borderLeft: `3px solid ${borderColor}`,
         fontSize: 12,
-        color: 'var(--color-text-2)',
+        color: ThemeColor.TextSecondary,
         maxWidth: '85%',
       }}
       title={warning.reasoning}
@@ -832,7 +834,7 @@ function NoToolWarningBanner({ warning }: NoToolWarningBannerProps): React.React
       <span>
         <strong>No tools called</strong>
         {isHigh && (
-          <span style={{ color: 'var(--color-warning-6)', marginLeft: 4 }}>
+          <span style={{ color: ThemeColor.Warning, marginLeft: 4 }}>
             — response may describe actions that were not performed
           </span>
         )}

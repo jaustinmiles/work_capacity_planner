@@ -23,6 +23,7 @@ import { hexToRgba, calculateStepLevels } from '../endeavors/graph/graph-layout-
 
 
 import 'reactflow/dist/style.css'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -52,8 +53,8 @@ const WorkflowNode = React.memo(({ data }: { data: any }) => {
 
   // Completed steps have a more muted appearance
   const isCompleted = data.status === 'completed'
-  const bgColor = isCompleted ? '#F5F5F5' : hexToRgba(typeColor, 0.1)
-  const borderColor = isCompleted ? '#BFBFBF' : typeColor
+  const bgColor = isCompleted ? ThemeColor.FillSubtle : hexToRgba(typeColor, 0.1)
+  const borderColor = isCompleted ? ThemeColor.BorderStrong : typeColor
 
   return (
     <div
@@ -71,7 +72,7 @@ const WorkflowNode = React.memo(({ data }: { data: any }) => {
         type="target"
         position={Position.Left}
         style={{
-          background: '#86909c',
+          background: ThemeColor.BorderEmphasis,
           width: 10,
           height: 10,
           visibility: data.isEditable ? 'visible' : 'hidden',
@@ -82,8 +83,8 @@ const WorkflowNode = React.memo(({ data }: { data: any }) => {
       <div style={{ display: 'flex', alignItems: 'center', marginBottom: 8 }}>
         <div
           style={{
-            background: isCompleted ? '#8C8C8C' : typeColor,
-            color: 'white',
+            background: isCompleted ? ThemeColor.TextTertiary : typeColor,
+            color: ThemeColor.TextOnAccent,
             borderRadius: '50%',
             width: 30,
             height: 30,
@@ -114,7 +115,7 @@ const WorkflowNode = React.memo(({ data }: { data: any }) => {
         type="source"
         position={Position.Right}
         style={{
-          background: '#86909c',
+          background: ThemeColor.BorderEmphasis,
           width: 10,
           height: 10,
           visibility: data.isEditable ? 'visible' : 'hidden',
@@ -236,7 +237,7 @@ export function InteractiveWorkflowGraph({
               type: MarkerType.ArrowClosed,
             },
             style: {
-              stroke: '#86909c',
+              stroke: ThemeColor.BorderEmphasis,
               strokeWidth: 2,
             },
           })
@@ -307,7 +308,7 @@ export function InteractiveWorkflowGraph({
           type: MarkerType.ArrowClosed,
         },
         style: {
-          stroke: '#86909c',
+          stroke: ThemeColor.BorderEmphasis,
           strokeWidth: 2,
         },
       }, eds))
@@ -401,13 +402,13 @@ export function InteractiveWorkflowGraph({
         height: '100%',
         display: 'flex',
         flexDirection: 'column',
-        background: isFullscreen ? '#fff' : 'transparent',
+        background: isFullscreen ? ThemeColor.BgSurface : 'transparent',
       }}
     >
       <div style={{
         padding: '8px 16px',
-        background: '#fff',
-        borderBottom: '1px solid #e5e6eb',
+        background: ThemeColor.BgSurface,
+        borderBottom: `1px solid ${ThemeColor.Border}`,
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -457,14 +458,14 @@ export function InteractiveWorkflowGraph({
           nodesConnectable={isEditable}
           elementsSelectable={isEditable}
         >
-          <Background variant={'dots' as any} gap={12} size={1} color="#ddd" />
+          <Background variant={'dots' as any} gap={12} size={1} color={ThemeColor.Border} />
           <MiniMap />
           <Controls />
         </ReactFlow>
       </div>
 
       {isEditable && (
-        <div style={{ padding: 16, borderTop: '1px solid #e5e6eb', background: '#fff' }}>
+        <div style={{ padding: 16, borderTop: `1px solid ${ThemeColor.Border}`, background: ThemeColor.BgSurface }}>
           <Space direction="vertical">
             <Text type="secondary">
               • Drag from the right handle of a step to the left handle of another to create a dependency

@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { ComparisonGraph, ItemId, getTransitiveClosure } from '../../utils/comparison-graph'
 import { ComparisonType } from '@/shared/constants'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 interface ComparisonGraphMinimapProps {
   graph: ComparisonGraph
@@ -127,11 +128,11 @@ export function ComparisonGraphMinimap({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        color: '#86909c',
+        color: ThemeColor.TextTertiary,
         fontSize: 12,
-        border: '1px solid #e5e6eb',
+        border: `1px solid ${ThemeColor.Border}`,
         borderRadius: 4,
-        background: '#f7f8fa',
+        background: ThemeColor.FillSubtle,
       }}>
         No items to compare
       </div>
@@ -143,9 +144,9 @@ export function ComparisonGraphMinimap({
 
   return (
     <div style={{
-      border: '1px solid #e5e6eb',
+      border: `1px solid ${ThemeColor.Border}`,
       borderRadius: 4,
-      background: '#f7f8fa',
+      background: ThemeColor.FillSubtle,
       padding: 4,
     }}>
       <svg width={width} height={height} style={{ overflow: 'visible' }}>
@@ -162,7 +163,7 @@ export function ComparisonGraphMinimap({
           >
             <path
               d={`M 0 0 L ${arrowSize * 2} ${arrowSize} L 0 ${arrowSize * 2} z`}
-              fill="#165DFF"
+              fill={ThemeColor.Primary}
               opacity="0.6"
             />
           </marker>
@@ -179,7 +180,7 @@ export function ComparisonGraphMinimap({
           >
             <path
               d={`M 0 0 L ${arrowSize * 2} ${arrowSize} L 0 ${arrowSize * 2} z`}
-              fill="#FF7D00"
+              fill={ThemeColor.Warning}
               opacity="0.6"
             />
           </marker>
@@ -214,7 +215,7 @@ export function ComparisonGraphMinimap({
               y1={startY}
               x2={endX}
               y2={endY}
-              stroke={edge.type === 'priority' ? '#165DFF' : '#FF7D00'}
+              stroke={edge.type === 'priority' ? ThemeColor.Primary : ThemeColor.Warning}
               strokeWidth={isCurrentEdge ? 2 : 1}
               opacity={isCurrentEdge ? 1 : 0.4}
               markerEnd={`url(#arrow-${edge.type})`}
@@ -235,11 +236,11 @@ export function ComparisonGraphMinimap({
                 cy={node.y}
                 r={nodeRadius}
                 fill={isCurrent ?
-                  (currentQuestion === ComparisonType.Priority ? '#165DFF' : '#FF7D00') :
-                  '#fff'}
+                  (currentQuestion === ComparisonType.Priority ? ThemeColor.Primary : ThemeColor.Warning) :
+                  ThemeColor.BgSurface}
                 stroke={isCurrent ?
-                  (currentQuestion === ComparisonType.Priority ? '#165DFF' : '#FF7D00') :
-                  '#86909c'}
+                  (currentQuestion === ComparisonType.Priority ? ThemeColor.Primary : ThemeColor.Warning) :
+                  ThemeColor.BorderEmphasis}
                 strokeWidth={isCurrent ? 2 : 1}
               />
 
@@ -249,7 +250,7 @@ export function ComparisonGraphMinimap({
                 y={node.y - nodeRadius - 3}
                 textAnchor="middle"
                 fontSize="10"
-                fill="#4e5969"
+                fill={ThemeColor.TextSecondary}
               >
                 {node.title.length > 10 ? node.title.substring(0, 10) + '...' : node.title}
               </text>
@@ -262,7 +263,7 @@ export function ComparisonGraphMinimap({
                   textAnchor="middle"
                   dominantBaseline="middle"
                   fontSize="8"
-                  fill="#86909c"
+                  fill={ThemeColor.TextTertiary}
                   fontWeight="bold"
                 >
                   {node.score}
@@ -276,7 +277,7 @@ export function ComparisonGraphMinimap({
                   cy={node.y}
                   r={nodeRadius + 3}
                   fill="none"
-                  stroke={currentQuestion === ComparisonType.Priority ? '#165DFF' : '#FF7D00'}
+                  stroke={currentQuestion === ComparisonType.Priority ? ThemeColor.Primary : ThemeColor.Warning}
                   strokeWidth="1"
                   opacity="0.3"
                 >
@@ -300,11 +301,11 @@ export function ComparisonGraphMinimap({
 
         {/* Legend */}
         <g transform={`translate(10, ${height - 25})`}>
-          <line x1="0" y1="0" x2="20" y2="0" stroke="#165DFF" strokeWidth="1" markerEnd="url(#arrow-priority)" />
-          <text x="25" y="3" fontSize="9" fill="#86909c">Priority</text>
+          <line x1="0" y1="0" x2="20" y2="0" stroke={ThemeColor.Primary} strokeWidth="1" markerEnd="url(#arrow-priority)" />
+          <text x="25" y="3" fontSize="9" fill={ThemeColor.TextTertiary}>Priority</text>
 
-          <line x1="70" y1="0" x2="90" y2="0" stroke="#FF7D00" strokeWidth="1" strokeDasharray="3,2" markerEnd="url(#arrow-urgency)" />
-          <text x="95" y="3" fontSize="9" fill="#86909c">Urgency</text>
+          <line x1="70" y1="0" x2="90" y2="0" stroke={ThemeColor.Warning} strokeWidth="1" strokeDasharray="3,2" markerEnd="url(#arrow-urgency)" />
+          <text x="95" y="3" fontSize="9" fill={ThemeColor.TextTertiary}>Urgency</text>
         </g>
       </svg>
     </div>

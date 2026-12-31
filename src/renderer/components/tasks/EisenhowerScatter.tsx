@@ -6,6 +6,7 @@ import { Task } from '@shared/types'
 // import { getRendererLogger } from '../../../logging/index.renderer'
 import { useContainerQuery } from '../../hooks/useContainerQuery'
 import { useResponsive } from '../../providers/ResponsiveProvider'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -272,7 +273,7 @@ export function EisenhowerScatter({
           maxHeight: 800,
           position: 'relative',
           overflow: 'hidden',
-          background: '#fafbfc',
+          background: ThemeColor.FillSubtle,
         }}>
           {/* Axis Labels */}
           <Text
@@ -307,8 +308,8 @@ export function EisenhowerScatter({
             left: padding,
             right: padding,
             bottom: padding,
-            border: '2px solid #e5e6eb',
-            background: 'white',
+            border: `2px solid ${ThemeColor.Border}`,
+            background: ThemeColor.BgSurface,
           }}>
             {/* Axes and grid lines */}
             <svg
@@ -329,7 +330,7 @@ export function EisenhowerScatter({
                 y1="0%"
                 x2="50%"
                 y2="100%"
-                stroke="#d4d4d8"
+                stroke={ThemeColor.BorderStrong}
                 strokeWidth="2"
                 strokeDasharray="8,4"
               />
@@ -338,7 +339,7 @@ export function EisenhowerScatter({
                 y1="50%"
                 x2="100%"
                 y2="50%"
-                stroke="#d4d4d8"
+                stroke={ThemeColor.BorderStrong}
                 strokeWidth="2"
                 strokeDasharray="8,4"
               />
@@ -348,8 +349,8 @@ export function EisenhowerScatter({
                 cx="50%"
                 cy="50%"
                 r="4"
-                fill="#165DFF"
-                stroke="white"
+                fill={ThemeColor.Primary}
+                stroke={ThemeColor.BgSurface}
                 strokeWidth="2"
               />
 
@@ -363,7 +364,7 @@ export function EisenhowerScatter({
                     dy="-5"
                     textAnchor="middle"
                     fontSize="10"
-                    fill="#6b7280"
+                    fill={ThemeColor.TextSecondary}
                   >
                     {value}
                   </text>
@@ -378,7 +379,7 @@ export function EisenhowerScatter({
                     dx="5"
                     dy="4"
                     fontSize="10"
-                    fill="#6b7280"
+                    fill={ThemeColor.TextSecondary}
                   >
                     {value}
                   </text>
@@ -428,13 +429,13 @@ export function EisenhowerScatter({
                           width: 40,
                           height: 40,
                           borderRadius: '50%',
-                          backgroundColor: isHighlighted ? '#ff4757' :
-                            clusterTasks.some(t => t.isStep) ? '#9b59b6' : '#3742fa',
+                          backgroundColor: isHighlighted ? ThemeColor.Danger :
+                            clusterTasks.some(t => t.isStep) ? ThemeColor.AccentPurple : ThemeColor.Primary,
                           border: clusterTasks.some(t => t.isStep) ? '2px dashed rgba(255,255,255,0.5)' : 'none',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          color: 'white',
+                          color: ThemeColor.TextOnAccent,
                           fontSize: 12,
                           fontWeight: 'bold',
                         }}>
@@ -448,13 +449,13 @@ export function EisenhowerScatter({
                         width: 30,
                         height: 30,
                         borderRadius: '50%',
-                        backgroundColor: isHighlighted ? '#ff4757' :
-                          task.isStep ? '#9b59b6' : '#3742fa',
+                        backgroundColor: isHighlighted ? ThemeColor.Danger :
+                          task.isStep ? ThemeColor.AccentPurple : ThemeColor.Primary,
                         border: task.isStep ? '2px dashed rgba(255,255,255,0.5)' : 'none',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: 'white',
+                        color: ThemeColor.TextOnAccent,
                         fontSize: 10,
                         fontWeight: 'bold',
                       }}>
@@ -492,9 +493,9 @@ export function EisenhowerScatter({
                 >
                   <defs>
                     <linearGradient id="scan-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" style={{ stopColor: '#ff6b6b', stopOpacity: 1 }} />
-                      <stop offset="50%" style={{ stopColor: '#4ecdc4', stopOpacity: 1 }} />
-                      <stop offset="100%" style={{ stopColor: '#45b7d1', stopOpacity: 0.8 }} />
+                      <stop offset="0%" style={{ stopColor: ThemeColor.Danger, stopOpacity: 1 }} />
+                      <stop offset="50%" style={{ stopColor: ThemeColor.AccentCyan, stopOpacity: 1 }} />
+                      <stop offset="100%" style={{ stopColor: ThemeColor.Primary, stopOpacity: 0.8 }} />
                     </linearGradient>
                   </defs>
                   <line
@@ -538,8 +539,8 @@ export function EisenhowerScatter({
                 bottom: 10,
                 right: 10,
                 zIndex: 1001,
-                background: debugMode ? 'magenta' : 'white',
-                color: debugMode ? 'white' : 'black',
+                background: debugMode ? ThemeColor.AccentMagenta : ThemeColor.BgSurface,
+                color: debugMode ? ThemeColor.TextOnAccent : ThemeColor.TextPrimary,
               }}
             >
               {debugMode ? '🔍 Debug ON' : '🔍 Debug OFF'}
@@ -566,7 +567,7 @@ export function EisenhowerScatter({
               {scannedTasks.map((task, index) => (
                 <div key={task.id} style={{
                   padding: '8px 12px',
-                  background: '#f5f5f5',
+                  background: ThemeColor.FillSubtle,
                   borderRadius: 4,
                   cursor: 'pointer',
                 }}

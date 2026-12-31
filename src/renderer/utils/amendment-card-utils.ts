@@ -6,6 +6,7 @@
  */
 
 import { AmendmentCardStatus, AmendmentType } from '@shared/enums'
+import { ThemeColor, withAlpha } from '../theme/theme-tokens'
 
 /**
  * Icon identifiers for amendment types.
@@ -80,6 +81,40 @@ export function getAmendmentColor(type: AmendmentType): AmendmentColorName {
 }
 
 /**
+ * Arco Design preset color names used by the chat cards (amendment types, agent tool
+ * actions, tool-call status). The name itself is passed to Arco `<Tag color>` presets;
+ * inline styles must go through `getAccentColorToken` instead of `var(--color-<name>-6)`,
+ * which does not exist in Arco.
+ */
+export type ChatAccentColorName = AmendmentColorName | 'gold'
+
+const CHAT_ACCENT_COLOR_TOKENS: Record<ChatAccentColorName, ThemeColor> = {
+  arcoblue: ThemeColor.Primary,
+  green: ThemeColor.Success,
+  purple: ThemeColor.AccentPurple,
+  orangered: ThemeColor.AccentOrangeRed,
+  gray: ThemeColor.TextTertiary,
+  gold: ThemeColor.AccentGold,
+}
+
+/** Opacity (percent) approximating Arco's light palette step 3 from the main color. */
+const ACCENT_LIGHT_BORDER_ALPHA_PERCENT = 40
+
+/**
+ * Theme color for an accent color name (icon color, accent border).
+ */
+export function getAccentColorToken(name: ChatAccentColorName): ThemeColor {
+  return CHAT_ACCENT_COLOR_TOKENS[name]
+}
+
+/**
+ * Light border color for an accent color name (replaces `var(--color-<name>-3)`).
+ */
+export function getAccentLightBorderColor(name: ChatAccentColorName): string {
+  return withAlpha(getAccentColorToken(name), ACCENT_LIGHT_BORDER_ALPHA_PERCENT)
+}
+
+/**
  * Status flags for amendment card rendering.
  */
 export interface AmendmentStatusFlags {
@@ -145,32 +180,32 @@ export function formatDuration(minutes: number): string {
 }
 
 /**
- * Get border color CSS variable based on status.
+ * Get border theme color based on status.
  */
-export function getCardBorderColor(status: AmendmentCardStatus): string {
+export function getCardBorderColor(status: AmendmentCardStatus): ThemeColor {
   switch (status) {
     case AmendmentCardStatus.Applied:
-      return 'var(--color-success-light-4)'
+      return ThemeColor.SuccessLightStrong
     case AmendmentCardStatus.Skipped:
-      return 'var(--color-border-2)'
+      return ThemeColor.Border
     case AmendmentCardStatus.Pending:
     default:
-      return 'var(--color-border)'
+      return ThemeColor.Border
   }
 }
 
 /**
- * Get background color CSS variable based on status.
+ * Get background theme color based on status.
  */
-export function getCardBackgroundColor(status: AmendmentCardStatus): string {
+export function getCardBackgroundColor(status: AmendmentCardStatus): ThemeColor {
   switch (status) {
     case AmendmentCardStatus.Applied:
-      return 'var(--color-success-light-1)'
+      return ThemeColor.SuccessLight
     case AmendmentCardStatus.Skipped:
-      return 'var(--color-fill-2)'
+      return ThemeColor.FillMuted
     case AmendmentCardStatus.Pending:
     default:
-      return 'var(--color-bg-1)'
+      return ThemeColor.BgPage
   }
 }
 

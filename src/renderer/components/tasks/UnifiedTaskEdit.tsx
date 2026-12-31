@@ -41,6 +41,7 @@ import { DependencyEditor } from '../shared/DependencyEditor'
 import { Message } from '../common/Message'
 import { getDatabase } from '../../services/database'
 import { logger } from '@/logger'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Title, Text } = Typography
 const { TextArea } = Input
@@ -678,7 +679,7 @@ export function UnifiedTaskEdit({ task, onClose, startInEditMode = false }: Unif
                           return depIds.map((id: string, i: number) => {
                             const depStep = steps.find(s => s.id === id)
                             if (depStep) return <span key={id}>{i > 0 ? ', ' : ''}{depStep.name}</span>
-                            return <span key={id} style={{ color: '#f53f3f' }}>{i > 0 ? ', ' : ''}(broken ref)</span>
+                            return <span key={id} style={{ color: ThemeColor.Danger }}>{i > 0 ? ', ' : ''}(broken ref)</span>
                           })
                         })()}
                       </Text>
@@ -873,7 +874,7 @@ export function UnifiedTaskEdit({ task, onClose, startInEditMode = false }: Unif
 
             {/* Dependencies - COPIED from working SequencedTaskEdit */}
             <div style={{ marginBottom: 24 }}>
-              <Typography.Text style={{ display: 'block', marginBottom: 8, fontSize: 14, color: '#86909c' }}>
+              <Typography.Text style={{ display: 'block', marginBottom: 8, fontSize: 14, color: ThemeColor.TextTertiary }}>
                 Dependencies
               </Typography.Text>
               <DependencyEditor

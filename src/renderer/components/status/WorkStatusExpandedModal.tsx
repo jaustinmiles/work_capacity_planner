@@ -23,6 +23,7 @@ import { formatMinutes, calculateDuration } from '@shared/time-utils'
 import { getDatabase } from '../../services/database'
 import { useWorkPatternStore } from '../../store/useWorkPatternStore'
 import { logger } from '@/logger'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Title, Text } = Typography
 const { Row, Col } = Grid
@@ -77,9 +78,9 @@ function TypeBreakdownRow({ type, logged, planned }: TypeBreakdownRowProps): Rea
         percent={hasUnplannedWork ? 100 : Math.min(progress, 100)}
         color={
           hasUnplannedWork
-            ? '#ff7d00' // Orange for unplanned
+            ? ThemeColor.Warning // Orange for unplanned
             : progress >= 100
-              ? '#00b42a' // Green for complete
+              ? ThemeColor.Success // Green for complete
               : type.color
         }
         showText={false}
@@ -707,7 +708,7 @@ export function WorkStatusExpandedModal({
             title="Total Logged"
             value={displayData.accumulatedTotal}
             suffix="min"
-            styleValue={{ color: '#165DFF' }}
+            styleValue={{ color: ThemeColor.Primary }}
           />
           <Text type="secondary" style={{ fontSize: '12px' }}>
             {formatMinutes(displayData.accumulatedTotal)}
@@ -728,7 +729,7 @@ export function WorkStatusExpandedModal({
             title="Progress"
             value={overallProgress}
             suffix="%"
-            styleValue={{ color: overallProgress >= 100 ? '#00b42a' : '#165DFF' }}
+            styleValue={{ color: overallProgress >= 100 ? ThemeColor.Success : ThemeColor.Primary }}
           />
         </Col>
         <Col xs={12} sm={6}>

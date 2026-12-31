@@ -51,6 +51,7 @@ import {
   UnrankedItemsError,
   type TournamentItem,
 } from './tournament-utils'
+import { ThemeColor, withAlpha } from '../../theme/theme-tokens'
 
 const { Title, Text, Paragraph } = Typography
 
@@ -341,7 +342,7 @@ export function RankingView({ onClose }: RankingViewProps) {
         style={{
           height: '100%',
           width: '100%',
-          background: 'linear-gradient(180deg, #F7F8FA 0%, #EFF3F8 100%)',
+          background: `linear-gradient(180deg, ${ThemeColor.FillSubtle} 0%, ${ThemeColor.FillMuted} 100%)`,
           overflow: 'auto',
           display: 'flex',
           justifyContent: 'center',
@@ -379,7 +380,7 @@ export function RankingView({ onClose }: RankingViewProps) {
 
           <Space direction="vertical" size={12} style={{ width: '100%' }}>
             <Space size={6}>
-              <Text style={{ fontSize: 13, color: '#86909C' }}>Scope:</Text>
+              <Text style={{ fontSize: 13, color: ThemeColor.TextTertiary }}>Scope:</Text>
               <Switch
                 size="small"
                 disabled={granularity === RankGranularity.SingleWorkflow}
@@ -394,7 +395,7 @@ export function RankingView({ onClose }: RankingViewProps) {
             </Space>
 
             <Space size={6} wrap>
-              <Text style={{ fontSize: 13, color: '#86909C' }}>Rank:</Text>
+              <Text style={{ fontSize: 13, color: ThemeColor.TextTertiary }}>Rank:</Text>
               <Radio.Group
                 type="button"
                 size="small"
@@ -451,16 +452,16 @@ export function RankingView({ onClose }: RankingViewProps) {
                 title="Rank by Importance"
                 description={'Intrinsic value, impact, or significance. "If I could only do one thing today, which has the bigger payoff?"'}
                 icon="⭐"
-                iconBg="#E8F3FF"
-                hoverColor="#3491FA"
+                iconBg={ThemeColor.PrimaryLight}
+                hoverColor={ThemeColor.Primary}
                 onClick={() => setActiveDimension(ComparisonType.Priority)}
               />
               <DimensionCard
                 title="Rank by Urgency"
                 description={"Time pressure. \"Which one will become a problem if I don't do it soon?\""}
                 icon="⏰"
-                iconBg="#FFF1E8"
-                hoverColor="#F77234"
+                iconBg={ThemeColor.WarningLight}
+                hoverColor={ThemeColor.AccentOrangeRed}
                 onClick={() => setActiveDimension(ComparisonType.Urgency)}
               />
             </div>
@@ -470,8 +471,8 @@ export function RankingView({ onClose }: RankingViewProps) {
             <div
               style={{
                 padding: 16,
-                background: '#FFFBE6',
-                border: '1px solid #FFE58F',
+                background: ThemeColor.WarningLight,
+                border: `1px solid ${ThemeColor.WarningLightBorder}`,
                 borderRadius: 8,
                 display: 'flex',
                 alignItems: 'center',
@@ -482,7 +483,7 @@ export function RankingView({ onClose }: RankingViewProps) {
             >
               <div>
                 <Text style={{ fontWeight: 600 }}>Resume your last session</Text>
-                <div style={{ fontSize: 13, color: '#86909C', marginTop: 2 }}>
+                <div style={{ fontSize: 13, color: ThemeColor.TextTertiary, marginTop: 2 }}>
                   You have {comparisons.length} saved comparisons.
                 </div>
               </div>
@@ -514,7 +515,7 @@ export function RankingView({ onClose }: RankingViewProps) {
         width: '100%',
         display: 'flex',
         flexDirection: 'column',
-        background: '#F7F8FA',
+        background: ThemeColor.FillSubtle,
       }}
     >
       {/* Top toolbar */}
@@ -522,8 +523,8 @@ export function RankingView({ onClose }: RankingViewProps) {
         style={{
           flexShrink: 0,
           padding: isCompact ? '10px 12px' : '12px 20px',
-          background: '#FFFFFF',
-          borderBottom: '1px solid #E5E6EB',
+          background: ThemeColor.BgSurface,
+          borderBottom: `1px solid ${ThemeColor.Border}`,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -556,7 +557,7 @@ export function RankingView({ onClose }: RankingViewProps) {
           </Tag>
         </Space>
         <Space size={6} wrap>
-          <Text style={{ fontSize: 12, color: '#86909C' }}>Sprint only</Text>
+          <Text style={{ fontSize: 12, color: ThemeColor.TextTertiary }}>Sprint only</Text>
           <Switch
             size="small"
             disabled={granularity === RankGranularity.SingleWorkflow}
@@ -571,7 +572,7 @@ export function RankingView({ onClose }: RankingViewProps) {
       </div>
 
       {/* Tournament setup OR active bracket */}
-      <div style={{ flexShrink: 0, background: '#FFFFFF', borderBottom: '1px solid #E5E6EB' }}>
+      <div style={{ flexShrink: 0, background: ThemeColor.BgSurface, borderBottom: `1px solid ${ThemeColor.Border}` }}>
         {tournament ? (
           <ActiveBracketHeader
             tournamentSize={tournament.items.length}
@@ -590,7 +591,7 @@ export function RankingView({ onClose }: RankingViewProps) {
       </div>
 
       {/* Main canvas: bracket OR placeholder */}
-      <div style={{ flex: 1, position: 'relative', overflow: 'hidden', background: '#FAFBFC' }}>
+      <div style={{ flex: 1, position: 'relative', overflow: 'hidden', background: ThemeColor.FillSubtle }}>
         {tournament ? (
           <div style={{ position: 'absolute', inset: 0, overflow: 'auto' }}>
             <BracketTournament
@@ -615,11 +616,11 @@ export function RankingView({ onClose }: RankingViewProps) {
               justifyContent: 'center',
               padding: 24,
               textAlign: 'center',
-              color: '#86909C',
+              color: ThemeColor.TextTertiary,
             }}
           >
             <div>
-              <Title heading={6} style={{ color: '#86909C', marginBottom: 4 }}>
+              <Title heading={6} style={{ color: ThemeColor.TextTertiary, marginBottom: 4 }}>
                 Pick a sample size and run a tournament
               </Title>
               <Text type="secondary" style={{ fontSize: 13 }}>
@@ -632,7 +633,7 @@ export function RankingView({ onClose }: RankingViewProps) {
       </div>
 
       {/* Collapsible full-graph view */}
-      <div style={{ flexShrink: 0, background: '#FFFFFF', borderTop: '1px solid #E5E6EB' }}>
+      <div style={{ flexShrink: 0, background: ThemeColor.BgSurface, borderTop: `1px solid ${ThemeColor.Border}` }}>
         <button
           type="button"
           onClick={() => setShowFullGraph(v => !v)}
@@ -648,13 +649,13 @@ export function RankingView({ onClose }: RankingViewProps) {
             font: 'inherit',
           }}
         >
-          <Text style={{ fontSize: 13, color: '#4E5969' }}>
+          <Text style={{ fontSize: 13, color: ThemeColor.TextSecondary }}>
             Full graph view <Text type="secondary" style={{ fontSize: 12 }}>(technical reference — all comparisons)</Text>
           </Text>
           {showFullGraph ? <IconDown /> : <IconUp />}
         </button>
         {showFullGraph && (
-          <div style={{ height: 280, position: 'relative', borderTop: '1px solid #F2F3F5' }}>
+          <div style={{ height: 280, position: 'relative', borderTop: `1px solid ${ThemeColor.BorderSubtle}` }}>
             <div style={{ position: 'absolute', inset: 0 }}>
               <TournamentBracket
                 items={items.map(i => ({ id: i.id, title: getItemLabel(i) }))}
@@ -673,8 +674,8 @@ export function RankingView({ onClose }: RankingViewProps) {
         style={{
           flexShrink: 0,
           padding: isCompact ? '10px 12px' : '12px 20px',
-          background: '#FFFFFF',
-          borderTop: '1px solid #E5E6EB',
+          background: ThemeColor.BgSurface,
+          borderTop: `1px solid ${ThemeColor.Border}`,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -707,8 +708,8 @@ interface DimensionCardProps {
   title: string
   description: string
   icon: string
-  iconBg: string
-  hoverColor: string
+  iconBg: ThemeColor
+  hoverColor: ThemeColor
   onClick: () => void
 }
 function DimensionCard({ title, description, icon, iconBg, hoverColor, onClick }: DimensionCardProps) {
@@ -719,8 +720,8 @@ function DimensionCard({ title, description, icon, iconBg, hoverColor, onClick }
       style={{
         textAlign: 'left',
         padding: 24,
-        background: '#FFFFFF',
-        border: '1px solid #E5E6EB',
+        background: ThemeColor.BgSurface,
+        border: `1px solid ${ThemeColor.Border}`,
         borderRadius: 8,
         cursor: 'pointer',
         boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
@@ -730,11 +731,11 @@ function DimensionCard({ title, description, icon, iconBg, hoverColor, onClick }
       }}
       onMouseEnter={(e) => {
         e.currentTarget.style.borderColor = hoverColor
-        e.currentTarget.style.boxShadow = `0 4px 12px ${hoverColor}1F`
+        e.currentTarget.style.boxShadow = `0 4px 12px ${withAlpha(hoverColor, 12)}`
         e.currentTarget.style.transform = 'translateY(-1px)'
       }}
       onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = '#E5E6EB'
+        e.currentTarget.style.borderColor = ThemeColor.Border
         e.currentTarget.style.boxShadow = '0 1px 3px rgba(0,0,0,0.04)'
         e.currentTarget.style.transform = 'none'
       }}
@@ -781,7 +782,7 @@ function TournamentSetup({ sampleSize, onSampleSizeChange, availableCount, onSta
       }}
     >
       <Space size={8} wrap>
-        <Text style={{ fontSize: 13, color: '#4E5969', fontWeight: 600 }}>Tournament size:</Text>
+        <Text style={{ fontSize: 13, color: ThemeColor.TextSecondary, fontWeight: 600 }}>Tournament size:</Text>
         <Radio.Group
           type="button"
           size="small"

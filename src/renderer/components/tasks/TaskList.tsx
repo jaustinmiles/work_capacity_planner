@@ -11,6 +11,7 @@ import { TaskQuickEditModal } from './TaskQuickEditModal'
 import { logger } from '@/logger'
 import { searchTasks } from '@shared/search-utils'
 import { useSortedUserTaskTypes } from '../../store/useUserTaskTypeStore'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 
 const { Title, Text } = Typography
@@ -362,7 +363,7 @@ export function TaskList({ onAddTask, onOpenTournament }: TaskListProps) {
         <Card
           title={
             <Space style={{ width: '100%', justifyContent: 'space-between' }}>
-              <Title heading={5} style={{ margin: 0, color: '#F7BA1E' }}>
+              <Title heading={5} style={{ margin: 0, color: ThemeColor.AccentGold }}>
                 Archived Tasks ({archivedTasks.length})
               </Title>
               <Text type="secondary" style={{ fontSize: 12 }}>
@@ -370,7 +371,7 @@ export function TaskList({ onAddTask, onOpenTournament }: TaskListProps) {
               </Text>
             </Space>
           }
-          style={{ background: '#FFFBF0', borderColor: '#F7BA1E' }}
+          style={{ background: ThemeColor.WarningLight, borderColor: ThemeColor.AccentGold }}
         >
           <List
             dataSource={archivedTasks}
@@ -387,7 +388,7 @@ export function TaskList({ onAddTask, onOpenTournament }: TaskListProps) {
       {completedTasks.length > 0 && (
         <Card
           title={
-            <Title heading={5} style={{ margin: 0, color: '#86909C' }}>
+            <Title heading={5} style={{ margin: 0, color: ThemeColor.TextTertiary }}>
               Completed Tasks
             </Title>
           }

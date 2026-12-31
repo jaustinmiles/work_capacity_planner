@@ -23,6 +23,7 @@ import { parseTimeOnDate, dateToYYYYMMDD, addDays } from '@shared/time-utils'
 import { useResponsive } from '../../providers/ResponsiveProvider'
 import { useLayoutStore } from '../../store/useLayoutStore'
 import { ULTRA_WIDE_DEFAULTS, MOBILE_LAYOUT } from '@shared/constants'
+import { ThemeColor, withAlpha } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -71,9 +72,9 @@ const ZOOM_PRESETS = [
 const DEFAULT_ROW_LABEL_WIDTH = 180
 
 // Block type display colors
-const COMBO_BLOCK_COLOR = '#722ED1'
-const SLEEP_BLOCK_COLOR = '#86909c'
-const BLOCKED_BLOCK_COLOR = '#F53F3F'
+const COMBO_BLOCK_COLOR = ThemeColor.AccentPurple
+const SLEEP_BLOCK_COLOR = ThemeColor.BorderEmphasis
+const BLOCKED_BLOCK_COLOR = ThemeColor.Danger
 
 /**
  * Extract display name and color from a BlockTypeConfig
@@ -108,7 +109,7 @@ function getBlockTypeDisplay(
     }
   }
 
-  return { name: 'Unknown', color: '#86909c' }
+  return { name: 'Unknown', color: ThemeColor.BorderEmphasis }
 }
 
 export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
@@ -424,7 +425,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
               duration: (midnight.getTime() - startTime.getTime()) / 60000,
               startTime,
               endTime: midnight,
-              color: '#ff4d4f',
+              color: ThemeColor.Danger,
               isBlocked: true,
               originalItem: meeting,
             })
@@ -443,7 +444,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
               duration: (nextDayEnd.getTime() - nextDayStart.getTime()) / 60000,
               startTime: nextDayStart,
               endTime: nextDayEnd,
-              color: '#ff4d4f',
+              color: ThemeColor.Danger,
               isBlocked: true,
               originalItem: meeting,
             })
@@ -460,9 +461,9 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
               duration: (endTime.getTime() - startTime.getTime()) / 60000,
               startTime,
               endTime,
-              color: meeting.type === 'meeting' ? '#3370ff' :
-                meeting.type === 'break' ? '#00b42a' :
-                  meeting.type === 'personal' ? '#ff7d00' : '#ff4d4f',
+              color: meeting.type === 'meeting' ? ThemeColor.Primary :
+                meeting.type === 'break' ? ThemeColor.Success :
+                  meeting.type === 'personal' ? ThemeColor.Warning : ThemeColor.Danger,
               isBlocked: true,
               originalItem: meeting,
             })
@@ -477,9 +478,9 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
             duration: (endTime.getTime() - startTime.getTime()) / 60000,
             startTime,
             endTime,
-            color: meeting.type === 'meeting' ? '#3370ff' :
-              meeting.type === 'break' ? '#00b42a' :
-                meeting.type === 'personal' ? '#ff7d00' : '#ff4d4f',
+            color: meeting.type === 'meeting' ? ThemeColor.Primary :
+              meeting.type === 'break' ? ThemeColor.Success :
+                meeting.type === 'personal' ? ThemeColor.Warning : ThemeColor.Danger,
             isBlocked: true,
             originalItem: meeting,
           })
@@ -507,7 +508,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
       duration: item.duration,
       startTime: item.startTime ? new Date(item.startTime) : getCurrentTime(),
       endTime: item.endTime ? new Date(item.endTime) : getCurrentTime(),
-      color: item.color || '#6b7280',
+      color: item.color || ThemeColor.BorderEmphasis,
       deadline: item.deadline ? new Date(item.deadline) : undefined,
       originalItem: item.originalItem || item,
       // Workflow metadata
@@ -652,10 +653,10 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
   }
 
   const getPriorityColor = (priority: number) => {
-    if (priority >= 64) return '#FF4D4F'
-    if (priority >= 49) return '#FF7A45'
-    if (priority >= 36) return '#FAAD14'
-    return '#52C41A'
+    if (priority >= 64) return ThemeColor.Danger
+    if (priority >= 49) return ThemeColor.AccentOrangeRed
+    if (priority >= 36) return ThemeColor.AccentGold
+    return ThemeColor.Success
   }
 
   // Row height based on zoom
@@ -880,7 +881,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
               left: '50%',
               transform: 'translate(-50%, -50%)',
               backgroundColor: 'rgba(0, 0, 0, 0.8)',
-              color: 'white',
+              color: ThemeColor.TextOnAccent,
               padding: '12px 24px',
               borderRadius: 8,
               zIndex: 1000,
@@ -899,16 +900,16 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
             alignItems: 'center',
             padding: '8px 12px',
             marginBottom: 8,
-            backgroundColor: '#fafafa',
+            backgroundColor: ThemeColor.FillSubtle,
             borderRadius: 8,
-            borderBottom: '1px solid #e5e8ef',
+            borderBottom: `1px solid ${ThemeColor.Border}`,
           } : {
             // Desktop: floating overlay
             position: 'absolute',
             top: 10,
             right: 10,
             zIndex: 100,
-            backgroundColor: 'white',
+            backgroundColor: ThemeColor.BgSurface,
             padding: 8,
             borderRadius: 8,
             boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
@@ -965,7 +966,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                   <Button size="small" icon={<IconExpand />} />
                 </Dropdown>
               )}
-              {!isMobile && <div style={{ width: 1, height: 24, backgroundColor: '#e5e6e8' }} />}
+              {!isMobile && <div style={{ width: 1, height: 24, backgroundColor: ThemeColor.Border }} />}
               <Tooltip content="Re-run the scheduling engine (refetches data, re-anchors to now)">
                 <Button
                   size="small"
@@ -1005,13 +1006,13 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
               <div style={{
                 position: 'sticky',
                 top: 0,
-                background: '#fff',
-                borderBottom: '2px solid #e5e5e5',
+                background: ThemeColor.BgSurface,
+                borderBottom: `2px solid ${ThemeColor.Border}`,
                 zIndex: 10,
                 height: 60,
               }}>
                 {/* Date labels */}
-                <div style={{ position: 'relative', height: 30, borderBottom: '1px solid #e5e5e5' }}>
+                <div style={{ position: 'relative', height: 30, borderBottom: `1px solid ${ThemeColor.Border}` }}>
                   {dayBoundaries.map((day: any, index: number) => {
                     const nextDay = dayBoundaries[index + 1]
                     const widthPx = nextDay
@@ -1035,8 +1036,8 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                           width: `${widthPx}px`,
                           padding: '4px 8px',
                           fontWeight: 500,
-                          borderRight: '1px solid #e5e5e5',
-                          background: isWeekend ? '#f5f5f5' : hasCustomPattern ? '#e6f7ff' : '#fff',
+                          borderRight: `1px solid ${ThemeColor.Border}`,
+                          background: isWeekend ? ThemeColor.FillSubtle : hasCustomPattern ? ThemeColor.PrimaryLight : ThemeColor.BgSurface,
                         }}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -1056,11 +1057,11 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                 <div style={{
                   position: 'relative',
                   height: 30,
-                  background: '#f8f8f8',
-                  borderTop: '1px solid #e5e5e5',
+                  background: ThemeColor.FillSubtle,
+                  borderTop: `1px solid ${ThemeColor.Border}`,
                   overflow: 'visible',
                 }}>
-                  <div style={{ position: 'absolute', left: 10, top: 5, fontSize: 10, color: '#999' }}>
+                  <div style={{ position: 'absolute', left: 10, top: 5, fontSize: 10, color: ThemeColor.TextTertiary }}>
                     {timeMarkers.length} time markers, showing every {pixelsPerHour >= 60 ? 1 : 2} hours
                   </div>
                   {timeMarkers
@@ -1080,12 +1081,12 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                             top: '50%',
                             transform: 'translate(-50%, -50%)',
                             fontSize: 11,
-                            color: '#666',
+                            color: ThemeColor.TextSecondary,
                             fontWeight: 'normal',
                             padding: '2px 6px',
                             whiteSpace: 'nowrap',
-                            background: 'white',
-                            border: '1px solid #ddd',
+                            background: ThemeColor.BgSurface,
+                            border: `1px solid ${ThemeColor.Border}`,
                             borderRadius: 2,
                           }}
                         >
@@ -1207,8 +1208,8 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                           top: rowIndex * rowHeight,
                           height: rowHeight,
                           width: '100%',
-                          background: rowIndex % 2 === 0 ? 'transparent' : '#fafafa',
-                          borderBottom: isWorkflowRow ? '2px solid #e5e5e5' : '1px solid #f0f0f0',
+                          background: rowIndex % 2 === 0 ? 'transparent' : ThemeColor.FillSubtle,
+                          borderBottom: isWorkflowRow ? `2px solid ${ThemeColor.Border}` : `1px solid ${ThemeColor.BorderSubtle}`,
                         }}
                       >
                         {rowLabel && (
@@ -1216,12 +1217,12 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                             style={{
                               position: 'sticky',
                               left: 0,
-                              background: isBlockedRow ? '#fff0f0' : isWorkflowRow ? '#f0f0ff' : '#f5f5f5',
+                              background: isBlockedRow ? ThemeColor.DangerLight : isWorkflowRow ? ThemeColor.PrimaryLight : ThemeColor.FillMuted,
                               padding: '8px 12px',
                               fontSize: 12,
                               fontWeight: isBlockedRow || isWorkflowRow ? 600 : 400,
-                              color: isBlockedRow ? '#ff4d4f' : isWorkflowRow ? '#5865f2' : '#666',
-                              borderRight: '2px solid #d0d0d0',
+                              color: isBlockedRow ? ThemeColor.Danger : isWorkflowRow ? ThemeColor.AccentPurple : ThemeColor.TextSecondary,
+                              borderRight: `2px solid ${ThemeColor.BorderStrong}`,
                               whiteSpace: 'nowrap',
                               overflow: 'hidden',
                               textOverflow: 'ellipsis',
@@ -1241,7 +1242,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                                 <span style={{
                                   marginLeft: 8,
                                   fontSize: 11,
-                                  color: '#999',
+                                  color: ThemeColor.TextTertiary,
                                   backgroundColor: 'rgba(0,0,0,0.05)',
                                   padding: '2px 6px',
                                   borderRadius: 10,
@@ -1258,7 +1259,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                                   <span style={{
                                     marginLeft: 8,
                                     fontSize: 11,
-                                    color: '#999',
+                                    color: ThemeColor.TextTertiary,
                                     backgroundColor: 'rgba(0,0,0,0.05)',
                                     padding: '2px 6px',
                                     borderRadius: 10,
@@ -1285,8 +1286,8 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                       top: dropTarget.row * rowHeight + 5,
                       width: `${getDurationPx(draggedItem.duration)}px`,
                       height: rowHeight - 10,
-                      background: 'rgba(51, 112, 255, 0.2)',
-                      border: '2px dashed #3370ff',
+                      background: withAlpha(ThemeColor.Primary, 20),
+                      border: `2px dashed ${ThemeColor.Primary}`,
                       borderRadius: 4,
                       pointerEvents: 'none',
                       zIndex: 100,
@@ -1296,7 +1297,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                       style={{
                         padding: '4px 8px',
                         fontSize: 11,
-                        color: '#3370ff',
+                        color: ThemeColor.Primary,
                         fontWeight: 600,
                       }}
                     >
@@ -1320,7 +1321,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                         top: 0,
                         bottom: 0,
                         width: 1,
-                        background: '#f0f0f0',
+                        background: ThemeColor.BorderSubtle,
                         zIndex: 0,
                       }}
                     />
@@ -1337,7 +1338,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                       top: 0,
                       bottom: 0,
                       width: 2,
-                      background: '#e0e0e0',
+                      background: ThemeColor.Border,
                       zIndex: 1,
                     }}
                   />
@@ -1352,7 +1353,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                       top: 0,
                       bottom: 0,
                       width: 2,
-                      background: '#ff4d4f',
+                      background: ThemeColor.Danger,
                       zIndex: 5,
                     }}
                   >
@@ -1362,8 +1363,8 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                         top: -10,
                         left: '50%',
                         transform: 'translateX(-50%)',
-                        background: '#ff4d4f',
-                        color: 'white',
+                        background: ThemeColor.Danger,
+                        color: ThemeColor.TextOnAccent,
                         padding: '2px 8px',
                         borderRadius: 4,
                         fontSize: 12,
@@ -1638,13 +1639,13 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                             background: isSleep
                               ? 'linear-gradient(135deg, #1a1a2e 0%, #0f0f1e 100%)'
                               : isBlocked
-                                ? `repeating-linear-gradient(45deg, ${item.color}, ${item.color} 10px, ${item.color}88 10px, ${item.color}88 20px)`
+                                ? `repeating-linear-gradient(45deg, ${item.color}, ${item.color} 10px, ${withAlpha(item.color, 53)} 10px, ${withAlpha(item.color, 53)} 20px)`
                                 : isWaitTime
-                                  ? `repeating-linear-gradient(45deg, ${item.color}44, ${item.color}44 5px, transparent 5px, transparent 10px)`
+                                  ? `repeating-linear-gradient(45deg, ${withAlpha(item.color, 27)}, ${withAlpha(item.color, 27)} 5px, transparent 5px, transparent 10px)`
                                   : item.color,
                             opacity: isBlocked ? 0.7 : isWaitTime ? 0.5 : (isHovered ? 1 : 0.85),
                             borderRadius: 4,
-                            border: isDeadlineViolated ? '3px solid #ff4d4f' : `1px solid ${item.color}`,
+                            border: isDeadlineViolated ? `3px solid ${ThemeColor.Danger}` : `1px solid ${item.color}`,
                             borderStyle: isBlocked ? 'solid' : isWaitTime ? 'dashed' : 'solid',
                             display: 'flex',
                             alignItems: 'center',
@@ -1690,9 +1691,9 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                                 right: 4,
                                 top: '50%',
                                 transform: 'translateY(-50%)',
-                                background: dayjs(item.deadline).isBefore(dayjs()) ? '#ff4d4f' :
-                                  dayjs(item.deadline).isBefore(dayjs().add(1, 'day')) ? '#ff7d00' : '#3370ff',
-                                color: '#fff',
+                                background: dayjs(item.deadline).isBefore(dayjs()) ? ThemeColor.Danger :
+                                  dayjs(item.deadline).isBefore(dayjs().add(1, 'day')) ? ThemeColor.Warning : ThemeColor.Primary,
+                                color: ThemeColor.TextOnAccent,
                                 padding: '2px 6px',
                                 borderRadius: 3,
                                 fontSize: 10,
@@ -1707,7 +1708,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
 
                           {/* Sleep icon for sleep blocks */}
                           {isSleep && widthPx > 20 && (
-                            <IconMoon style={{ color: '#fff', marginRight: 4, fontSize: 16 }} />
+                            <IconMoon style={{ color: ThemeColor.TextOnAccent, marginRight: 4, fontSize: 16 }} />
                           )}
 
                           {/* Wait time countdown overlay */}
@@ -1721,15 +1722,15 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                                     top: '50%',
                                     left: '50%',
                                     transform: 'translate(-50%, -50%)',
-                                    background: countdown.remaining > 0 ? 'rgba(255, 255, 255, 0.95)' : 'rgba(76, 175, 80, 0.95)',
-                                    color: countdown.remaining > 0 ? '#333' : '#fff',
+                                    background: countdown.remaining > 0 ? 'rgba(255, 255, 255, 0.95)' : withAlpha(ThemeColor.Success, 95),
+                                    color: countdown.remaining > 0 ? ThemeColor.TextPrimary : ThemeColor.TextOnAccent,
                                     padding: '4px 10px',
                                     borderRadius: 4,
                                     fontSize: 11,
                                     fontWeight: 600,
                                     whiteSpace: 'nowrap',
                                     boxShadow: '0 2px 6px rgba(0,0,0,0.15)',
-                                    border: countdown.remaining > 0 ? '1px solid #ddd' : '1px solid #4caf50',
+                                    border: countdown.remaining > 0 ? `1px solid ${ThemeColor.Border}` : `1px solid ${ThemeColor.Success}`,
                                   }}
                                 >
                                   {countdown.remaining > 0 ? (
@@ -1747,7 +1748,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                           {widthPx > 30 && (
                             <Text
                               style={{
-                                color: '#fff',
+                                color: ThemeColor.TextOnAccent,
                                 fontSize: pixelsPerHour < 60 ? 11 : 13,
                                 fontWeight: isWaitTime ? 400 : 500,
                                 whiteSpace: 'nowrap',
@@ -1782,7 +1783,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
           </div>
 
           {/* Legend - responsive wrapping for mobile */}
-          <div style={{ marginTop: 20, borderTop: '1px solid #e5e5e5', paddingTop: 16 }}>
+          <div style={{ marginTop: 20, borderTop: `1px solid ${ThemeColor.Border}`, paddingTop: 16 }}>
             <Space direction="vertical" size="small" style={{ width: '100%' }}>
               <Space wrap size="small">
                 <Tag color="red">Critical Priority (64+)</Tag>
@@ -1796,7 +1797,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                     display: 'inline-block',
                     width: 20,
                     height: 2,
-                    backgroundColor: '#999',
+                    backgroundColor: ThemeColor.BorderEmphasis,
                     verticalAlign: 'middle',
                   }} />
                   Dependencies
@@ -1812,7 +1813,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                     backgroundColor: 'rgba(0,0,0,0.1)',
                     padding: '0 4px',
                     borderRadius: 3,
-                    color: '#666',
+                    color: ThemeColor.TextSecondary,
                   }}>1</span>
                   Step number
                 </Text>
@@ -1842,7 +1843,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
               minWidth: isMobile ? 600 : 'auto',
             }}>
               <thead>
-                <tr style={{ borderBottom: '2px solid #f0f0f0' }}>
+                <tr style={{ borderBottom: `2px solid ${ThemeColor.BorderSubtle}` }}>
                   <th style={{ padding: isMobile ? '4px 6px' : '8px', textAlign: 'left', whiteSpace: 'nowrap' }}>Date</th>
                   <th style={{ padding: isMobile ? '4px 6px' : '8px', textAlign: 'left', whiteSpace: 'nowrap' }}>Block ID</th>
                   <th style={{ padding: isMobile ? '4px 6px' : '8px', textAlign: 'left', whiteSpace: 'nowrap' }}>Time</th>
@@ -1854,7 +1855,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
               </thead>
               <tbody>
                 {debugInfo.blockUtilization.map((block: BlockUtilizationInfo, index: number) => (
-                  <tr key={`${block.blockId}-${index}`} style={{ borderBottom: '1px solid #f0f0f0' }}>
+                  <tr key={`${block.blockId}-${index}`} style={{ borderBottom: `1px solid ${ThemeColor.BorderSubtle}` }}>
                     <td style={{ padding: isMobile ? '4px 6px' : '8px', whiteSpace: 'nowrap' }}>{block.date}</td>
                     <td style={{ padding: isMobile ? '4px 6px' : '8px', fontFamily: 'monospace', fontSize: '0.85em', whiteSpace: 'nowrap' }}>
                       {block.blockId}

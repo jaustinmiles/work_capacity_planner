@@ -4,6 +4,7 @@ import { TaskStep } from '@shared/sequencing-types'
 import { useSortedUserTaskTypes } from '../../store/useUserTaskTypeStore'
 import { getWaitStatus } from '@shared/time-utils'
 import { getCurrentTime } from '@shared/time-provider'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -46,10 +47,10 @@ export function TaskStepItem({
   }
 
   const getStatusColor = () => {
-    if (isCompleted) return '#00B42A'
-    if (isWaiting) return '#FF7D00'  // Orange for waiting
-    if (isActive) return '#165DFF'
-    return '#86909C'
+    if (isCompleted) return ThemeColor.Success
+    if (isWaiting) return ThemeColor.Warning  // Orange for waiting
+    if (isActive) return ThemeColor.Primary
+    return ThemeColor.BorderEmphasis
   }
 
   const getStatusIcon = () => {
@@ -60,7 +61,7 @@ export function TaskStepItem({
       height: 16,
       borderRadius: '50%',
       background: getStatusColor(),
-      color: 'white',
+      color: ThemeColor.TextOnAccent,
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -93,7 +94,7 @@ export function TaskStepItem({
         position: 'absolute',
         left: -9,
         top: 12,
-        background: '#fff',
+        background: ThemeColor.BgSurface,
         padding: 1,
       }}>
         {getStatusIcon()}
@@ -105,7 +106,7 @@ export function TaskStepItem({
             style={{
               fontSize: 15,
               fontWeight: isActive ? 600 : 500,
-              color: isCompleted ? '#86909C' : '#1D2129',
+              color: isCompleted ? ThemeColor.TextTertiary : ThemeColor.TextPrimary,
               textDecoration: isCompleted ? 'line-through' : 'none',
             }}
           >

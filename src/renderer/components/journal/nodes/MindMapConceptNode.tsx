@@ -15,6 +15,7 @@ import { MindMapNodeKind } from '@shared/enums'
 import { parseEnum } from '@shared/enum-utils'
 import { MIND_MAP_NODE_KIND_CONFIG } from '@shared/mindmap-types'
 import type { MindMapNodeRow } from '../../../store/useJournalStore'
+import { ThemeColor, withAlpha } from '../../../theme/theme-tokens'
 
 export interface MindMapConceptNodeData {
   node: MindMapNodeRow
@@ -24,8 +25,8 @@ export interface MindMapConceptNodeData {
 const handleStyle: React.CSSProperties = {
   width: 8,
   height: 8,
-  background: 'var(--color-bg-1)',
-  border: '2px solid var(--color-text-3)',
+  background: ThemeColor.BgPage,
+  border: `2px solid ${ThemeColor.TextTertiary}`,
 }
 
 function MindMapConceptNodeInner({ data, selected }: NodeProps<MindMapConceptNodeData>) {
@@ -43,11 +44,11 @@ function MindMapConceptNodeInner({ data, selected }: NodeProps<MindMapConceptNod
         padding: '12px 14px',
         borderRadius: 16,
         // Color wash from the node's kind color, with a solid colored border.
-        background: `linear-gradient(135deg, ${color}26, ${color}0D)`,
+        background: `linear-gradient(135deg, ${withAlpha(color, 15)}, ${withAlpha(color, 5)})`,
         border: `2px solid ${color}`,
         boxShadow: selected
-          ? `0 0 0 3px ${color}55, 0 6px 18px ${color}33`
-          : `0 4px 14px ${color}22`,
+          ? `0 0 0 3px ${withAlpha(color, 33)}, 0 6px 18px ${withAlpha(color, 20)}`
+          : `0 4px 14px ${withAlpha(color, 13)}`,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',

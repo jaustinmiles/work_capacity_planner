@@ -4,6 +4,7 @@ import { IconClockCircle, IconCalendar, IconMoon } from '@arco-design/web-react/
 import { DailyWorkPattern } from '@shared/work-blocks-types'
 import { isComboBlock, isSystemBlock, isAnyBlock } from '@shared/user-task-types'
 import { logger } from '@/logger'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 // UI representation of a scheduled item - different from the adapter's ScheduledItem
 // which wraps a Task object. This is a flattened structure for UI components.
@@ -138,7 +139,7 @@ export function DailyScheduleView({ date, scheduledItems, workPattern, style }: 
         <Space>
           <Badge
             count={`${formatDuration(getTotalMinutes(sortedItems))}`}
-            style={{ backgroundColor: '#165DFF' }}
+            style={{ backgroundColor: ThemeColor.Primary }}
           />
           <Text type="secondary">Total Time</Text>
         </Space>
@@ -201,7 +202,7 @@ export function DailyScheduleView({ date, scheduledItems, workPattern, style }: 
                           style={{
                             padding: '8px 12px',
                             marginBottom: 8,
-                            background: '#f5f5f5',
+                            background: ThemeColor.FillSubtle,
                             borderRadius: 4,
                             borderLeft: `3px solid ${item.color}`,
                           }}
@@ -264,7 +265,7 @@ export function DailyScheduleView({ date, scheduledItems, workPattern, style }: 
                   style={{
                     padding: '8px 12px',
                     marginBottom: 8,
-                    background: '#fff7e8',
+                    background: ThemeColor.WarningLight,
                     borderRadius: 4,
                     borderLeft: `3px solid ${item.color}`,
                   }}

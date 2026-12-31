@@ -12,6 +12,7 @@ import { Button, Typography, Tag } from '@arco-design/web-react'
 import { ComparisonType } from '@/shared/constants'
 import type { ComparisonResult, ItemId } from '../../utils/comparison-graph'
 import { getItemLabel, type TournamentItem } from './tournament-utils'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -156,7 +157,7 @@ export function BracketTournament({
 
   if (rounds.length === 0) {
     return (
-      <div style={{ padding: 24, textAlign: 'center', color: '#86909C' }}>
+      <div style={{ padding: 24, textAlign: 'center', color: ThemeColor.TextTertiary }}>
         No tournament to display.
       </div>
     )
@@ -189,7 +190,7 @@ export function BracketTournament({
             style={{
               fontSize: 11,
               fontWeight: 600,
-              color: '#86909C',
+              color: ThemeColor.TextTertiary,
               textTransform: 'uppercase',
               letterSpacing: 0.5,
               textAlign: 'center',
@@ -229,10 +230,10 @@ export function BracketTournament({
             justifyContent: 'center',
             minWidth: 140,
             padding: 16,
-            background: '#F6FFED',
-            border: '2px solid #00B42A',
+            background: ThemeColor.SuccessLight,
+            border: `2px solid ${ThemeColor.Success}`,
             borderRadius: 8,
-            color: '#137C31',
+            color: ThemeColor.SuccessStrong,
             fontWeight: 600,
             textAlign: 'center',
           }}
@@ -271,8 +272,8 @@ function MatchCard({ match, titleById, isActive, onPick, isCompact }: MatchCardP
   const isEqual = winner === 'equal'
   const isPending = itemA === null || itemB === null
 
-  const cardBg = isActive ? '#FFF7E6' : isDecided || isEqual ? '#F7F8FA' : '#FFFFFF'
-  const cardBorder = isActive ? '#FF7D00' : '#E5E6EB'
+  const cardBg = isActive ? ThemeColor.WarningLight : isDecided || isEqual ? ThemeColor.FillSubtle : ThemeColor.BgSurface
+  const cardBorder = isActive ? ThemeColor.Warning : ThemeColor.Border
   const cardBorderWidth = isActive ? 2 : 1
 
   return (
@@ -305,13 +306,13 @@ function MatchCard({ match, titleById, isActive, onPick, isCompact }: MatchCardP
           alignItems: 'center',
           justifyContent: 'center',
           padding: '2px 0',
-          background: '#FFFFFF',
-          borderTop: '1px solid #F2F3F5',
-          borderBottom: '1px solid #F2F3F5',
+          background: ThemeColor.BgSurface,
+          borderTop: `1px solid ${ThemeColor.BorderSubtle}`,
+          borderBottom: `1px solid ${ThemeColor.BorderSubtle}`,
         }}
       >
         {isPending ? (
-          <Text style={{ fontSize: 10, color: '#C9CDD4' }}>vs</Text>
+          <Text style={{ fontSize: 10, color: ThemeColor.TextDisabled }}>vs</Text>
         ) : (
           <Button
             size="mini"
@@ -321,7 +322,7 @@ function MatchCard({ match, titleById, isActive, onPick, isCompact }: MatchCardP
               fontSize: 10,
               height: 18,
               padding: '0 8px',
-              color: isEqual ? '#00B42A' : '#86909C',
+              color: isEqual ? ThemeColor.Success : ThemeColor.TextTertiary,
               fontWeight: isEqual ? 600 : 400,
             }}
             onClick={() => {
@@ -359,11 +360,11 @@ interface SlotProps {
   isCompact: boolean
 }
 function Slot({ title, isWinner, isLoser, isPending, canPick, onClick, isCompact }: SlotProps) {
-  const bg = isWinner ? '#E8F3FF' : '#FFFFFF'
-  const fg = isPending ? '#C9CDD4' : isLoser ? '#86909C' : '#1D2129'
+  const bg = isWinner ? ThemeColor.PrimaryLight : ThemeColor.BgSurface
+  const fg = isPending ? ThemeColor.TextDisabled : isLoser ? ThemeColor.TextTertiary : ThemeColor.TextPrimary
   const fontWeight = isWinner ? 700 : 500
   const textDecoration = isLoser ? 'line-through' : 'none'
-  const leftBar = isWinner ? '#3491FA' : 'transparent'
+  const leftBar = isWinner ? ThemeColor.Primary : 'transparent'
 
   return (
     <button
@@ -389,7 +390,7 @@ function Slot({ title, isWinner, isLoser, isPending, canPick, onClick, isCompact
         font: 'inherit',
       }}
       onMouseEnter={(e) => {
-        if (canPick && !isWinner) e.currentTarget.style.background = '#F2F3F5'
+        if (canPick && !isWinner) e.currentTarget.style.background = ThemeColor.FillMuted
       }}
       onMouseLeave={(e) => {
         if (canPick && !isWinner) e.currentTarget.style.background = bg

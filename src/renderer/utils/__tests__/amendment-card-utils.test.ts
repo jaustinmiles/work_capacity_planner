@@ -13,8 +13,11 @@ import {
   getCardBorderColor,
   getCardBackgroundColor,
   getCardOpacity,
+  getAccentColorToken,
+  getAccentLightBorderColor,
   MAX_PREVIEW_STEPS,
 } from '../amendment-card-utils'
+import { ThemeColor, withAlpha } from '../../theme/theme-tokens'
 
 describe('amendment-card-utils', () => {
   describe('getAmendmentIconType', () => {
@@ -243,29 +246,50 @@ describe('amendment-card-utils', () => {
 
   describe('getCardBorderColor', () => {
     it('should return success color for applied', () => {
-      expect(getCardBorderColor('applied')).toBe('var(--color-success-light-4)')
+      expect(getCardBorderColor('applied')).toBe(ThemeColor.SuccessLightStrong)
     })
 
-    it('should return border-2 for skipped', () => {
-      expect(getCardBorderColor('skipped')).toBe('var(--color-border-2)')
+    it('should return border for skipped', () => {
+      expect(getCardBorderColor('skipped')).toBe(ThemeColor.Border)
     })
 
     it('should return default border for pending', () => {
-      expect(getCardBorderColor('pending')).toBe('var(--color-border)')
+      expect(getCardBorderColor('pending')).toBe(ThemeColor.Border)
     })
   })
 
   describe('getCardBackgroundColor', () => {
     it('should return success background for applied', () => {
-      expect(getCardBackgroundColor('applied')).toBe('var(--color-success-light-1)')
+      expect(getCardBackgroundColor('applied')).toBe(ThemeColor.SuccessLight)
     })
 
     it('should return fill background for skipped', () => {
-      expect(getCardBackgroundColor('skipped')).toBe('var(--color-fill-2)')
+      expect(getCardBackgroundColor('skipped')).toBe(ThemeColor.FillMuted)
     })
 
     it('should return default background for pending', () => {
-      expect(getCardBackgroundColor('pending')).toBe('var(--color-bg-1)')
+      expect(getCardBackgroundColor('pending')).toBe(ThemeColor.BgPage)
+    })
+  })
+
+  describe('getAccentColorToken', () => {
+    it('maps Arco preset color names to theme tokens', () => {
+      expect(getAccentColorToken('arcoblue')).toBe(ThemeColor.Primary)
+      expect(getAccentColorToken('green')).toBe(ThemeColor.Success)
+      expect(getAccentColorToken('purple')).toBe(ThemeColor.AccentPurple)
+      expect(getAccentColorToken('orangered')).toBe(ThemeColor.AccentOrangeRed)
+      expect(getAccentColorToken('gray')).toBe(ThemeColor.TextTertiary)
+      expect(getAccentColorToken('gold')).toBe(ThemeColor.AccentGold)
+    })
+
+    it('never returns a non-existent Arco -6 semantic variable', () => {
+      expect(getAccentColorToken('arcoblue')).not.toContain('--color-arcoblue-6')
+    })
+  })
+
+  describe('getAccentLightBorderColor', () => {
+    it('returns a translucent version of the accent token', () => {
+      expect(getAccentLightBorderColor('green')).toBe(withAlpha(ThemeColor.Success, 40))
     })
   })
 

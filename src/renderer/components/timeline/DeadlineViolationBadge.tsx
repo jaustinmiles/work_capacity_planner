@@ -1,6 +1,7 @@
 import { Tag, Tooltip } from '@arco-design/web-react'
 import { IconExclamationCircleFill } from '@arco-design/web-react/icon'
 import dayjs from 'dayjs'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 interface DeadlineViolationBadgeProps {
   deadline: Date
@@ -57,7 +58,7 @@ export function DeadlineViolationBadge({
           fontSize: '10px',
           fontWeight: 'bold',
           padding: '2px 6px',
-          border: '2px solid #fff',
+          border: `2px solid ${ThemeColor.BgSurface}`,
           boxShadow: '0 2px 8px rgba(245, 63, 63, 0.4)',
           animation: 'pulse 2s infinite',
           cursor: 'help',

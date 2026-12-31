@@ -12,6 +12,7 @@ import dayjs from 'dayjs'
 import { useResponsive } from '../../providers/ResponsiveProvider'
 import { AnimationPlayState, AnimationSpeed } from '@shared/enums'
 import { DateString } from '@shared/work-blocks-types'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -112,7 +113,7 @@ export function RadarPlaybackControls({
         flexDirection: 'column',
         gap: 12,
         padding: '12px 0',
-        borderTop: '1px solid var(--color-border-2)',
+        borderTop: `1px solid ${ThemeColor.Border}`,
         marginTop: 16,
       }}
     >
@@ -186,7 +187,7 @@ export function RadarPlaybackControls({
           <Text
             style={{
               marginLeft: 8,
-              color: 'var(--color-text-3)',
+              color: ThemeColor.TextTertiary,
               fontSize: isMobile ? 11 : 12,
             }}
           >
@@ -196,7 +197,7 @@ export function RadarPlaybackControls({
             <Text
               style={{
                 marginLeft: 12,
-                color: 'var(--color-primary-6)',
+                color: ThemeColor.Primary,
                 fontSize: isMobile ? 11 : 12,
                 fontWeight: 600,
               }}

@@ -17,6 +17,7 @@ import {
 import { MemorySource } from '@shared/enums'
 import type { AgentMemory } from '@shared/memory-types'
 import { useMemoryStore } from '../../store/useMemoryStore'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -53,8 +54,8 @@ export function MemoryEntryCard({ memory }: MemoryEntryCardProps): React.ReactEl
       size="small"
       style={{
         borderRadius: 8,
-        borderLeft: memory.pinned ? '3px solid var(--color-warning-6)' : undefined,
-        background: 'var(--color-bg-1)',
+        borderLeft: memory.pinned ? `3px solid ${ThemeColor.Warning}` : undefined,
+        background: ThemeColor.BgPage,
       }}
     >
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
@@ -98,7 +99,7 @@ export function MemoryEntryCard({ memory }: MemoryEntryCardProps): React.ReactEl
             <Button
               size="mini"
               type="text"
-              icon={memory.pinned ? <IconStarFill style={{ color: 'var(--color-warning-6)' }} /> : <IconStar />}
+              icon={memory.pinned ? <IconStarFill style={{ color: ThemeColor.Warning }} /> : <IconStar />}
               onClick={handleTogglePin}
             />
             <Button

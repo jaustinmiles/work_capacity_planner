@@ -14,6 +14,7 @@ import { useSortedUserTaskTypes } from '../../store/useUserTaskTypeStore'
 import dayjs from 'dayjs'
 import relativeTime from 'dayjs/plugin/relativeTime'
 import { logger } from '@/logger'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 
 dayjs.extend(relativeTime)
@@ -113,21 +114,21 @@ export function TaskItem({ task, showUnarchive = false, matchedStepIds }: TaskIt
     <div
       style={{
         padding: '16px',
-        background: task.completed ? '#F7F8FA' : '#fff',
+        background: task.completed ? ThemeColor.FillSubtle : ThemeColor.BgSurface,
         borderRadius: '8px',
-        border: '1px solid #E5E8EF',
+        border: `1px solid ${ThemeColor.Border}`,
         transition: 'all 0.2s',
         opacity: task.completed ? 0.7 : 1,
       }}
       onMouseEnter={(e) => {
         if (!task.completed) {
           e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.08)'
-          e.currentTarget.style.borderColor = '#C9CDD4'
+          e.currentTarget.style.borderColor = ThemeColor.BorderStrong
         }
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.boxShadow = 'none'
-        e.currentTarget.style.borderColor = '#E5E8EF'
+        e.currentTarget.style.borderColor = ThemeColor.Border
       }}
     >
       <Space style={{ width: '100%', justifyContent: 'space-between' }} align="start">

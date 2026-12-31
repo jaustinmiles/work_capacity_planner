@@ -20,6 +20,13 @@ import { AmendmentCard as AmendmentCardType } from '@shared/conversation-types'
 import { AmendmentCardStatus, AmendmentType } from '@shared/enums'
 import { formatTimeLogDate, formatTimeLogTime } from '../../utils/amendment-display-formatters'
 import { hasDependencyChanges } from '../../utils/dependency-utils'
+import {
+  getAccentColorToken,
+  getAmendmentColor,
+  getCardBackgroundColor,
+  getCardBorderColor,
+} from '../../utils/amendment-card-utils'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Text, Title } = Typography
 
@@ -57,26 +64,6 @@ function getAmendmentIcon(type: AmendmentType): React.ReactNode {
   }
 }
 
-/**
- * Get color for amendment type
- */
-function getAmendmentColor(type: AmendmentType): string {
-  switch (type) {
-    case AmendmentType.TaskCreation:
-    case AmendmentType.WorkflowCreation:
-      return 'arcoblue'
-    case AmendmentType.StatusUpdate:
-      return 'green'
-    case AmendmentType.WorkPatternModification:
-      return 'purple'
-    case AmendmentType.DurationChange:
-    case AmendmentType.TimeLog:
-      return 'orangered'
-    default:
-      return 'gray'
-  }
-}
-
 export function AmendmentCard({
   card,
   onApply,
@@ -103,18 +90,8 @@ export function AmendmentCard({
       size="small"
       style={{
         borderRadius: 8,
-        border: `1px solid ${
-          isApplied
-            ? 'var(--color-success-light-4)'
-            : isSkipped
-            ? 'var(--color-border-2)'
-            : 'var(--color-border)'
-        }`,
-        background: isApplied
-          ? 'var(--color-success-light-1)'
-          : isSkipped
-          ? 'var(--color-fill-2)'
-          : 'var(--color-bg-1)',
+        border: `1px solid ${getCardBorderColor(status)}`,
+        background: getCardBackgroundColor(status),
         opacity: isSkipped ? 0.7 : 1,
       }}
     >
@@ -128,7 +105,7 @@ export function AmendmentCard({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <span style={{ color: `var(--color-${getAmendmentColor(amendment.type)}-6)` }}>
+          <span style={{ color: getAccentColorToken(getAmendmentColor(amendment.type)) }}>
             {getAmendmentIcon(amendment.type)}
           </span>
           <Title heading={6} style={{ margin: 0, fontSize: 14 }}>
@@ -149,7 +126,7 @@ export function AmendmentCard({
       </div>
 
       {/* Preview description */}
-      <Text style={{ color: 'var(--color-text-2)', fontSize: 13 }}>
+      <Text style={{ color: ThemeColor.TextSecondary, fontSize: 13 }}>
         {preview.description}
       </Text>
 
@@ -211,23 +188,23 @@ function PreviewDetails({ details, type }: PreviewDetailsProps): React.ReactElem
       return (
         <div
           style={{
-            background: 'var(--color-fill-2)',
+            background: ThemeColor.FillMuted,
             borderRadius: 4,
             padding: '8px 12px',
             fontSize: 12,
           }}
         >
-          <Text bold style={{ fontSize: 11, color: 'var(--color-text-3)' }}>
+          <Text bold style={{ fontSize: 11, color: ThemeColor.TextTertiary }}>
             STEPS
           </Text>
           <ol style={{ margin: '4px 0 0 0', paddingLeft: 16 }}>
             {steps.slice(0, 5).map((step, i) => (
-              <li key={i} style={{ color: 'var(--color-text-2)' }}>
+              <li key={i} style={{ color: ThemeColor.TextSecondary }}>
                 {step}
               </li>
             ))}
             {steps.length > 5 && (
-              <li style={{ color: 'var(--color-text-3)', fontStyle: 'italic' }}>
+              <li style={{ color: ThemeColor.TextTertiary, fontStyle: 'italic' }}>
                 +{steps.length - 5} more steps
               </li>
             )}
@@ -260,7 +237,7 @@ function PreviewDetails({ details, type }: PreviewDetailsProps): React.ReactElem
       return (
         <div
           style={{
-            background: 'var(--color-fill-2)',
+            background: ThemeColor.FillMuted,
             borderRadius: 4,
             padding: '8px 12px',
             fontSize: 12,
@@ -268,40 +245,40 @@ function PreviewDetails({ details, type }: PreviewDetailsProps): React.ReactElem
         >
           {addDeps && addDeps.length > 0 && (
             <div style={{ marginBottom: 4 }}>
-              <Text bold style={{ fontSize: 11, color: 'var(--color-success-6)' }}>
+              <Text bold style={{ fontSize: 11, color: ThemeColor.Success }}>
                 + DEPENDS ON
               </Text>
-              <div style={{ color: 'var(--color-text-2)', marginLeft: 8 }}>
+              <div style={{ color: ThemeColor.TextSecondary, marginLeft: 8 }}>
                 {addDeps.join(', ')}
               </div>
             </div>
           )}
           {removeDeps && removeDeps.length > 0 && (
             <div style={{ marginBottom: 4 }}>
-              <Text bold style={{ fontSize: 11, color: 'var(--color-danger-6)' }}>
+              <Text bold style={{ fontSize: 11, color: ThemeColor.Danger }}>
                 − REMOVE DEPENDENCIES
               </Text>
-              <div style={{ color: 'var(--color-text-2)', marginLeft: 8 }}>
+              <div style={{ color: ThemeColor.TextSecondary, marginLeft: 8 }}>
                 {removeDeps.join(', ')}
               </div>
             </div>
           )}
           {addDependents && addDependents.length > 0 && (
             <div style={{ marginBottom: 4 }}>
-              <Text bold style={{ fontSize: 11, color: 'var(--color-success-6)' }}>
+              <Text bold style={{ fontSize: 11, color: ThemeColor.Success }}>
                 + BLOCKS
               </Text>
-              <div style={{ color: 'var(--color-text-2)', marginLeft: 8 }}>
+              <div style={{ color: ThemeColor.TextSecondary, marginLeft: 8 }}>
                 {addDependents.join(', ')}
               </div>
             </div>
           )}
           {removeDependents && removeDependents.length > 0 && (
             <div>
-              <Text bold style={{ fontSize: 11, color: 'var(--color-danger-6)' }}>
+              <Text bold style={{ fontSize: 11, color: ThemeColor.Danger }}>
                 − UNBLOCKS
               </Text>
-              <div style={{ color: 'var(--color-text-2)', marginLeft: 8 }}>
+              <div style={{ color: ThemeColor.TextSecondary, marginLeft: 8 }}>
                 {removeDependents.join(', ')}
               </div>
             </div>

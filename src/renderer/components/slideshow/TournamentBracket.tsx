@@ -33,6 +33,7 @@ import {
   topologicalSort,
   type ItemId,
 } from '../../utils/comparison-graph'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 export interface BracketItem {
   id: ItemId
@@ -143,8 +144,8 @@ export function TournamentBracket({
         const losses = state.lossCount.get(id) ?? 0
         const rank = isPlaced ? rankById.get(id) : undefined
 
-        const borderColor = isActive ? '#FF7D00' : isPlaced ? '#00B42A' : '#C9CDD4'
-        const bg = isActive ? '#FFF7E6' : isPlaced ? '#F6FFED' : '#FFFFFF'
+        const borderColor = isActive ? ThemeColor.Warning : isPlaced ? ThemeColor.Success : ThemeColor.BorderStrong
+        const bg = isActive ? ThemeColor.WarningLight : isPlaced ? ThemeColor.SuccessLight : ThemeColor.BgSurface
         const borderWidth = isActive ? 3 : isPlaced ? 2 : 1
 
         newNodes.push({
@@ -154,10 +155,10 @@ export function TournamentBracket({
             label: (
               <div style={{ textAlign: 'left', lineHeight: 1.35, padding: 2 }}>
                 <div style={{ fontWeight: 600, fontSize: 12 }}>
-                  {rank !== undefined && <span style={{ color: '#00B42A', marginRight: 4 }}>#{rank}</span>}
+                  {rank !== undefined && <span style={{ color: ThemeColor.Success, marginRight: 4 }}>#{rank}</span>}
                   {truncate(titleById.get(id) ?? id)}
                 </div>
-                <div style={{ fontSize: 10, color: '#86909C', marginTop: 2 }}>
+                <div style={{ fontSize: 10, color: ThemeColor.TextTertiary, marginTop: 2 }}>
                   {wins}W · {losses}L{isActive ? ' · current' : ''}
                 </div>
               </div>
@@ -193,12 +194,12 @@ export function TournamentBracket({
           type: 'default',
           animated: isOnActiveMatch,
           style: {
-            stroke: isOnActiveMatch ? '#FF7D00' : '#86909C',
+            stroke: isOnActiveMatch ? ThemeColor.Warning : ThemeColor.BorderEmphasis,
             strokeWidth: isOnActiveMatch ? 2 : 1.2,
           },
           markerEnd: {
             type: MarkerType.ArrowClosed,
-            color: isOnActiveMatch ? '#FF7D00' : '#86909C',
+            color: isOnActiveMatch ? ThemeColor.Warning : ThemeColor.BorderEmphasis,
             width: 14,
             height: 14,
           },
@@ -215,12 +216,12 @@ export function TournamentBracket({
         style={{
           width,
           height,
-          border: '1px dashed #E5E6EB',
+          border: `1px dashed ${ThemeColor.Border}`,
           borderRadius: 4,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: '#86909C',
+          color: ThemeColor.TextTertiary,
           fontSize: 12,
         }}
       >
@@ -230,7 +231,7 @@ export function TournamentBracket({
   }
 
   return (
-    <div style={{ width, height, border: '1px solid #E5E6EB', borderRadius: 4, position: 'relative' }}>
+    <div style={{ width, height, border: `1px solid ${ThemeColor.Border}`, borderRadius: 4, position: 'relative' }}>
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -251,7 +252,7 @@ export function TournamentBracket({
           nodeStrokeWidth={2}
           nodeColor={(node) => {
             const isActive = !!currentPair && (currentPair[0] === node.id || currentPair[1] === node.id)
-            return isActive ? '#FF7D00' : '#C9CDD4'
+            return isActive ? ThemeColor.Warning : ThemeColor.BorderStrong
           }}
           style={{ width: 140, height: 80 }}
         />

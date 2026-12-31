@@ -5,6 +5,7 @@ import { formatDuration } from '../../utils/dateUtils'
 import { IconPlayArrow, IconPause, IconCheckCircle, IconClockCircle, IconExclamationCircle, IconDown } from '@arco-design/web-react/icon'
 import { Button, Progress, Card, Space, Typography, Tag, Grid, Statistic, Slider, Alert } from '@arco-design/web-react'
 import { TimeLoggingModal } from './TimeLoggingModal'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Title, Text } = Typography
 const { Row, Col } = Grid
@@ -76,17 +77,17 @@ export const WorkflowProgressTracker: React.FC<WorkflowProgressTrackerProps> = (
 
     const getStepStatusColor = () => {
       switch (step.status) {
-        case 'completed': return '#00B42A'
-        case 'in_progress': return '#165DFF'
-        default: return '#86909C'
+        case 'completed': return ThemeColor.Success
+        case 'in_progress': return ThemeColor.Primary
+        default: return ThemeColor.BorderEmphasis
       }
     }
 
     // Highlighted background takes precedence for search results visibility
     const getBackgroundColor = () => {
-      if (isHighlighted) return '#FFFBE6' // Yellow highlight for search matches
-      if (step.status === 'completed') return '#F6FFED'
-      if (step.status === 'in_progress') return '#F0F9FF'
+      if (isHighlighted) return ThemeColor.WarningLight // Yellow highlight for search matches
+      if (step.status === 'completed') return ThemeColor.SuccessLight
+      if (step.status === 'in_progress') return ThemeColor.PrimaryLight
       return undefined
     }
 
@@ -95,7 +96,7 @@ export const WorkflowProgressTracker: React.FC<WorkflowProgressTrackerProps> = (
         key={step.id}
         style={{
           marginBottom: 8,
-          borderColor: isHighlighted ? '#FAAD14' : getStepStatusColor(),
+          borderColor: isHighlighted ? ThemeColor.Warning : getStepStatusColor(),
           borderWidth: isHighlighted ? 2 : 1,
           backgroundColor: getBackgroundColor(),
         }}
@@ -114,7 +115,7 @@ export const WorkflowProgressTracker: React.FC<WorkflowProgressTrackerProps> = (
                 />
                 <Title heading={6} style={{ margin: 0 }}>{step.name}</Title>
                 {step.status === 'completed' && (
-                  <IconCheckCircle style={{ color: '#00B42A' }} />
+                  <IconCheckCircle style={{ color: ThemeColor.Success }} />
                 )}
                 {step.status === 'in_progress' && (
                   <Tag color="blue">
@@ -205,7 +206,7 @@ export const WorkflowProgressTracker: React.FC<WorkflowProgressTrackerProps> = (
 
               {/* Time tracking details */}
               {(stepStats.actualMinutes > 0 || progress.elapsedMinutes > 0) && (
-                <Card style={{ backgroundColor: '#F7F8FA' }}>
+                <Card style={{ backgroundColor: ThemeColor.FillSubtle }}>
                   <Space direction="vertical" size="small" style={{ width: '100%' }}>
                     <Row justify="space-between">
                       <Text type="secondary">Time spent:</Text>
@@ -218,8 +219,8 @@ export const WorkflowProgressTracker: React.FC<WorkflowProgressTrackerProps> = (
                         <Text type="secondary">Accuracy:</Text>
                         <Text style={{ fontWeight: 'bold',
                           color: Math.abs(stepStats.actualMinutes - step.duration) / step.duration > 0.2
-                            ? '#FF7D00'
-                            : '#00B42A',
+                            ? ThemeColor.Warning
+                            : ThemeColor.Success,
                         }}>
                           {Math.round((stepStats.actualMinutes / step.duration) * 100)}%
                         </Text>

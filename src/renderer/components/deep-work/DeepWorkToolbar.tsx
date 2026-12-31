@@ -10,6 +10,7 @@ import { IconPlus, IconImport, IconMenuFold, IconMenuUnfold, IconSync } from '@a
 import { useDeepWorkBoardStore, BoardLoadStatus } from '../../store/useDeepWorkBoardStore'
 import { Message } from '../common/Message'
 import { SprintImporter } from './SprintImporter'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 export function DeepWorkToolbar() {
   const boards = useDeepWorkBoardStore((s) => s.boards)
@@ -67,8 +68,8 @@ export function DeepWorkToolbar() {
         display: 'flex',
         alignItems: 'center',
         padding: '8px 16px',
-        borderBottom: '1px solid #e5e6eb',
-        background: '#fff',
+        borderBottom: `1px solid ${ThemeColor.Border}`,
+        background: ThemeColor.BgSurface,
         gap: 12,
         minHeight: 48,
       }}

@@ -29,6 +29,7 @@ import { MindMapConceptNode, type MindMapConceptNodeData } from './nodes/MindMap
 import { logger } from '@/logger'
 
 import 'reactflow/dist/style.css'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 export function MindMapSceneView() {
   const scene = useJournalStore((s) => s.scene)
@@ -74,7 +75,7 @@ export function MindMapSceneView() {
           type: GraphEdgeType.SmoothStep,
           label: edge.label ?? config.label,
           labelStyle: { fill: config.color, fontWeight: 600, fontSize: 11 },
-          labelBgStyle: { fill: 'var(--color-bg-1)', fillOpacity: 0.85 },
+          labelBgStyle: { fill: ThemeColor.BgPage, fillOpacity: 0.85 },
           labelBgPadding: [4, 2] as [number, number],
           labelBgBorderRadius: 4,
           style: { stroke: config.color, strokeWidth: 2 },
@@ -177,10 +178,10 @@ export function MindMapSceneView() {
         proOptions={{ hideAttribution: true }}
       >
         <Controls position="bottom-left" showInteractive={false} />
-        <Background variant={BackgroundVariant.Dots} gap={24} size={1} color="var(--color-fill-3)" />
+        <Background variant={BackgroundVariant.Dots} gap={24} size={1} color={ThemeColor.FillStrong} />
         <MiniMap
           nodeStrokeWidth={3}
-          nodeColor={(node) => (node.data as MindMapConceptNodeData | undefined)?.node.color ?? '#86909C'}
+          nodeColor={(node) => (node.data as MindMapConceptNodeData | undefined)?.node.color ?? ThemeColor.TextTertiary}
           style={{ borderRadius: 8 }}
         />
         <Panel position="top-right">
@@ -217,8 +218,8 @@ function RelationshipLegend() {
   return (
     <div
       style={{
-        background: 'var(--color-bg-2)',
-        border: '1px solid var(--color-border-2)',
+        background: ThemeColor.BgSurface,
+        border: `1px solid ${ThemeColor.Border}`,
         borderRadius: 8,
         padding: '8px 10px',
         boxShadow: '0 2px 8px rgba(0,0,0,0.08)',

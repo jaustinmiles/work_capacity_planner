@@ -5,6 +5,7 @@ import { TaskStep } from '@shared/sequencing-types'
 import dayjs from 'dayjs'
 import { generateRandomStepId, mapDependenciesToIds } from '@shared/step-id-utils'
 import { useSortedUserTaskTypes } from '@renderer/store/useUserTaskTypeStore'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { TextArea } = Input
 const { Title, Text } = Typography
@@ -246,7 +247,7 @@ export function SequencedTaskForm({ visible, onClose, onSubmit }: SequencedTaskF
 
               <Space>
                 <div>
-                  <Text style={{ fontSize: 12, color: '#86909C' }}>Duration (minutes)</Text>
+                  <Text style={{ fontSize: 12, color: ThemeColor.TextTertiary }}>Duration (minutes)</Text>
                   <InputNumber
                     min={5}
                     step={5}
@@ -257,7 +258,7 @@ export function SequencedTaskForm({ visible, onClose, onSubmit }: SequencedTaskF
                 </div>
 
                 <div>
-                  <Text style={{ fontSize: 12, color: '#86909C' }}>Type</Text>
+                  <Text style={{ fontSize: 12, color: ThemeColor.TextTertiary }}>Type</Text>
                   <Select
                     value={step.type}
                     onChange={(value) => updateStep(index, 'type', value)}
@@ -273,7 +274,7 @@ export function SequencedTaskForm({ visible, onClose, onSubmit }: SequencedTaskF
                 </div>
 
                 <div>
-                  <Text style={{ fontSize: 12, color: '#86909C' }}>Async Wait (minutes)</Text>
+                  <Text style={{ fontSize: 12, color: ThemeColor.TextTertiary }}>Async Wait (minutes)</Text>
                   <InputNumber
                     min={0}
                     step={5}
@@ -286,7 +287,7 @@ export function SequencedTaskForm({ visible, onClose, onSubmit }: SequencedTaskF
 
               {index > 0 && (
                 <div>
-                  <Text style={{ fontSize: 12, color: '#86909C' }}>Depends on steps:</Text>
+                  <Text style={{ fontSize: 12, color: ThemeColor.TextTertiary }}>Depends on steps:</Text>
                   <Select
                     mode="multiple"
                     placeholder="Select prerequisite steps"

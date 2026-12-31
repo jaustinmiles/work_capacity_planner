@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import ReactDOM from 'react-dom/client'
 import { Space } from '@arco-design/web-react'
 import { IconCheck, IconClose, IconExclamationCircle, IconInfo } from '@arco-design/web-react/icon'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 type NotificationType = 'success' | 'error' | 'warning' | 'info'
 
@@ -36,39 +37,39 @@ const NotificationItem: React.FC<NotificationProps> = ({ type, content, title, d
   const getIcon = (): React.ReactElement => {
     switch (type) {
       case 'success':
-        return <IconCheck style={{ color: '#52c41a' }} />
+        return <IconCheck style={{ color: ThemeColor.Success }} />
       case 'error':
-        return <IconClose style={{ color: '#ff4d4f' }} />
+        return <IconClose style={{ color: ThemeColor.Danger }} />
       case 'warning':
-        return <IconExclamationCircle style={{ color: '#faad14' }} />
+        return <IconExclamationCircle style={{ color: ThemeColor.Warning }} />
       case 'info':
-        return <IconInfo style={{ color: '#1890ff' }} />
+        return <IconInfo style={{ color: ThemeColor.Primary }} />
     }
   }
 
-  const getBackgroundColor = (): string => {
+  const getBackgroundColor = (): ThemeColor => {
     switch (type) {
       case 'success':
-        return '#f6ffed'
+        return ThemeColor.SuccessLight
       case 'error':
-        return '#fff2f0'
+        return ThemeColor.DangerLight
       case 'warning':
-        return '#fffbe6'
+        return ThemeColor.WarningLight
       case 'info':
-        return '#e6f7ff'
+        return ThemeColor.PrimaryLight
     }
   }
 
-  const getBorderColor = (): string => {
+  const getBorderColor = (): ThemeColor => {
     switch (type) {
       case 'success':
-        return '#b7eb8f'
+        return ThemeColor.SuccessLightBorder
       case 'error':
-        return '#ffccc7'
+        return ThemeColor.DangerLightBorder
       case 'warning':
-        return '#ffe58f'
+        return ThemeColor.WarningLightBorder
       case 'info':
-        return '#91d5ff'
+        return ThemeColor.PrimaryLightBorder
     }
   }
 
@@ -97,7 +98,7 @@ const NotificationItem: React.FC<NotificationProps> = ({ type, content, title, d
           {title && (
             <span style={{ fontWeight: 600, fontSize: 14 }}>{title}</span>
           )}
-          <span style={{ fontSize: 13, color: title ? '#666' : 'inherit' }}>{content}</span>
+          <span style={{ fontSize: 13, color: title ? ThemeColor.TextSecondary : 'inherit' }}>{content}</span>
         </div>
       </Space>
     </div>

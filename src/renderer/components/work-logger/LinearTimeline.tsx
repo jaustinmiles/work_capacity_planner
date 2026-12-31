@@ -37,6 +37,7 @@ import {
   timelineXToMinutes,
   isDragReleased,
 } from '../../utils/work-logger-drag'
+import { ThemeColor, withAlpha } from '../../theme/theme-tokens'
 
 // ============================================================================
 // Types
@@ -128,12 +129,12 @@ function getBlockColor(block: WorkBlock, userTypes: UserTaskType[]): string {
   if (typeConfig.kind === BlockConfigKind.Single) {
     return getTypeColor(userTypes, typeConfig.typeId)
   } else if (typeConfig.kind === BlockConfigKind.Combo) {
-    return '#722ED1' // Purple for combo blocks
+    return ThemeColor.AccentPurple // Purple for combo blocks
   } else if (typeConfig.kind === BlockConfigKind.Any) {
-    return '#3491FA' // Blue for any-type blocks
+    return ThemeColor.Primary // Blue for any-type blocks
   } else {
     // System blocks (sleep, blocked)
-    return typeConfig.systemType === WorkBlockType.Sleep ? '#86909c' : '#F53F3F'
+    return typeConfig.systemType === WorkBlockType.Sleep ? ThemeColor.TextTertiary : ThemeColor.Danger
   }
 }
 
@@ -538,7 +539,7 @@ export function LinearTimeline({
             startMinutes: range.startMinutes,
             endMinutes: range.endMinutes,
             type: '',
-            color: '#ccc',
+            color: ThemeColor.BorderStrong,
           }
 
           if (!checkOverlap(newSession, sessions)) {
@@ -623,7 +624,7 @@ export function LinearTimeline({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
       {/* Zoom Control & Planned Overlay Toggle */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, paddingLeft: 8, flexWrap: 'wrap' }}>
-        <span style={{ fontSize: 12, color: '#86909c' }}>Zoom:</span>
+        <span style={{ fontSize: 12, color: ThemeColor.TextTertiary }}>Zoom:</span>
         <Slider
           value={hourWidth}
           min={MIN_ZOOM}
@@ -635,20 +636,20 @@ export function LinearTimeline({
             window.localStorage.setItem(ZOOM_STORAGE_KEY, String(newVal))
           }}
         />
-        <span style={{ fontSize: 11, color: '#c9cdd4', minWidth: 45 }}>
+        <span style={{ fontSize: 11, color: ThemeColor.TextDisabled, minWidth: 45 }}>
           {Math.round(hourWidth)}px/hr
         </span>
 
         {/* Planned vs Actual toggle - only show if we have planned items */}
         {plannedItems.length > 0 && onTogglePlannedOverlay && (
           <>
-            <div style={{ width: 1, height: 16, backgroundColor: '#e5e6eb', margin: '0 4px' }} />
+            <div style={{ width: 1, height: 16, backgroundColor: ThemeColor.Border, margin: '0 4px' }} />
             <Switch
               size="small"
               checked={showPlannedOverlay}
               onChange={onTogglePlannedOverlay}
             />
-            <span style={{ fontSize: 11, color: showPlannedOverlay ? '#165DFF' : '#86909c' }}>
+            <span style={{ fontSize: 11, color: showPlannedOverlay ? ThemeColor.Primary : ThemeColor.TextTertiary }}>
               Planned
             </span>
           </>
@@ -662,17 +663,17 @@ export function LinearTimeline({
             fontSize: 11,
             marginLeft: 8,
             padding: '4px 10px',
-            backgroundColor: '#f7f8fa',
+            backgroundColor: ThemeColor.FillSubtle,
             borderRadius: 4,
           }}>
-            <span style={{ color: '#86909c' }}>
+            <span style={{ color: ThemeColor.TextTertiary }}>
               Planned: <strong>{Math.round(varianceMetrics.planned / 60 * 10) / 10}h</strong>
             </span>
-            <span style={{ color: '#86909c' }}>
+            <span style={{ color: ThemeColor.TextTertiary }}>
               Actual: <strong>{Math.round(varianceMetrics.actual / 60 * 10) / 10}h</strong>
             </span>
             <span style={{
-              color: varianceMetrics.isOver ? '#F53F3F' : '#00B42A',
+              color: varianceMetrics.isOver ? ThemeColor.Danger : ThemeColor.Success,
               fontWeight: 600,
             }}>
               {varianceMetrics.isOver ? '+' : ''}{varianceMetrics.variancePercent}%
@@ -683,7 +684,7 @@ export function LinearTimeline({
         {/* Split controls */}
         {onSessionSplit && (
           <>
-            <div style={{ width: 1, height: 16, backgroundColor: '#e5e6eb', margin: '0 4px' }} />
+            <div style={{ width: 1, height: 16, backgroundColor: ThemeColor.Border, margin: '0 4px' }} />
             {splitCursor.mode === SplitMode.Frozen ? (
               <>
                 <Tooltip content="Cancel split">
@@ -749,8 +750,8 @@ export function LinearTimeline({
               style={{
                 width: totalWidth,
                 height: SCRUBBER_HEIGHT,
-                backgroundColor: '#f7f8fa',
-                borderBottom: '1px solid #e5e6eb',
+                backgroundColor: ThemeColor.FillSubtle,
+                borderBottom: `1px solid ${ThemeColor.Border}`,
                 position: 'relative',
                 pointerEvents: 'none',
               }}
@@ -761,7 +762,7 @@ export function LinearTimeline({
               left: 4,
               top: 3,
               fontSize: 9,
-              color: '#86909c',
+              color: ThemeColor.TextTertiary,
               pointerEvents: 'none',
             }}>
               ✂️ Split
@@ -776,7 +777,7 @@ export function LinearTimeline({
                   bottom: 0,
                   width: 1,
                   height: 8,
-                  backgroundColor: '#c9cdd4',
+                  backgroundColor: ThemeColor.BorderStrong,
                   pointerEvents: 'none',
                 }}
               />
@@ -790,7 +791,7 @@ export function LinearTimeline({
                   top: 0,
                   bottom: 0,
                   width: splitCursor.mode === SplitMode.Frozen ? 2 : 1,
-                  backgroundColor: '#165DFF',
+                  backgroundColor: ThemeColor.Primary,
                   opacity: splitCursor.mode === SplitMode.Frozen ? 1 : 0.6,
                   pointerEvents: 'none',
                 }}
@@ -810,7 +811,7 @@ export function LinearTimeline({
             <pattern id="planned-stripes" patternUnits="userSpaceOnUse" width="6" height="6">
               <path
                 d="M0,6 l6,-6 M-1.5,1.5 l3,-3 M4.5,7.5 l3,-3"
-                stroke="#666"
+                stroke={ThemeColor.TextSecondary}
                 strokeWidth="1"
                 opacity="0.5"
               />
@@ -835,7 +836,7 @@ export function LinearTimeline({
                 y1={HOUR_LABEL_HEIGHT}
                 x2={minutesToX(hour * 60)}
                 y2={TIMELINE_HEIGHT}
-                stroke="#e5e6eb"
+                stroke={ThemeColor.Border}
                 strokeWidth={hour % 6 === 0 ? 2 : 1}
               />
               {hour < 24 && (
@@ -843,7 +844,7 @@ export function LinearTimeline({
                   x={minutesToX(hour * 60) + 4}
                   y={14}
                   fontSize={10}
-                  fill="#86909c"
+                  fill={ThemeColor.TextTertiary}
                 >
                   {hour.toString().padStart(2, '0')}:00
                 </text>
@@ -858,7 +859,7 @@ export function LinearTimeline({
             y={SESSION_LANE_Y}
             width={totalWidth}
             height={SESSION_LANE_HEIGHT}
-            fill="#165DFF"
+            fill={ThemeColor.Primary}
             opacity={0.03}
           />
           {/* Time sink lane - subtle purple tint (only if time sinks exist) */}
@@ -868,7 +869,7 @@ export function LinearTimeline({
               y={TIME_SINK_LANE_Y}
               width={totalWidth}
               height={TIME_SINK_LANE_HEIGHT}
-              fill="#9B59B6"
+              fill={ThemeColor.AccentPurple}
               opacity={0.05}
             />
           )}
@@ -943,9 +944,9 @@ export function LinearTimeline({
                   y={SESSION_LANE_Y}
                   width={width}
                   height={SESSION_LANE_HEIGHT}
-                  fill="#F77234"
+                  fill={ThemeColor.AccentOrangeRed}
                   opacity={0.15}
-                  stroke="#F77234"
+                  stroke={ThemeColor.AccentOrangeRed}
                   strokeDasharray="4,2"
                   rx={4}
                 />
@@ -954,7 +955,7 @@ export function LinearTimeline({
                     x={minutesToX(startMin) + 6}
                     y={SESSION_LANE_Y + SESSION_LANE_HEIGHT / 2 + 4}
                     fontSize={10}
-                    fill="#F77234"
+                    fill={ThemeColor.AccentOrangeRed}
                     style={{ pointerEvents: 'none' }}
                   >
                     {meeting.name}
@@ -1033,8 +1034,8 @@ export function LinearTimeline({
                   y={SESSION_LANE_Y}
                   width={width}
                   height={SESSION_LANE_HEIGHT}
-                  fill={session.color || '#8c8c8c'}
-                  stroke={isSelected ? '#165DFF' : 'none'}
+                  fill={session.color || ThemeColor.TextTertiary}
+                  stroke={isSelected ? ThemeColor.Primary : 'none'}
                   strokeWidth={isSelected ? 2 : 0}
                   rx={4}
                   style={{ cursor: 'grab' }}
@@ -1069,7 +1070,7 @@ export function LinearTimeline({
                     x={x + 6}
                     y={SESSION_LANE_Y + SESSION_LANE_HEIGHT / 2 + 4}
                     fontSize={11}
-                    fill="#fff"
+                    fill={ThemeColor.TextOnAccent}
                     style={{ pointerEvents: 'none' }}
                   >
                     {session.taskName.length > width / 8
@@ -1091,9 +1092,9 @@ export function LinearTimeline({
                 minutesToX(creatingSession.startMinutes),
               )}
               height={SESSION_LANE_HEIGHT}
-              fill="#165DFF"
+              fill={ThemeColor.Primary}
               opacity={0.3}
-              stroke="#165DFF"
+              stroke={ThemeColor.Primary}
               strokeDasharray="4,2"
               rx={4}
             />
@@ -1105,7 +1106,7 @@ export function LinearTimeline({
               x={4}
               y={TIME_SINK_LABEL_Y}
               fontSize={10}
-              fill="#86909c"
+              fill={ThemeColor.TextTertiary}
               fontWeight={500}
             >
               ⏱️ Time Sinks
@@ -1127,8 +1128,8 @@ export function LinearTimeline({
                   y={TIME_SINK_LANE_Y}
                   width={width}
                   height={TIME_SINK_LANE_HEIGHT}
-                  fill={session.color || '#9B59B6'}
-                  stroke={isSelected ? '#165DFF' : 'none'}
+                  fill={session.color || ThemeColor.AccentPurple}
+                  stroke={isSelected ? ThemeColor.Primary : 'none'}
                   strokeWidth={isSelected ? 2 : 0}
                   opacity={0.7}
                   rx={4}
@@ -1142,7 +1143,7 @@ export function LinearTimeline({
                     x={x + 6}
                     y={TIME_SINK_LANE_Y + TIME_SINK_LANE_HEIGHT / 2 + 4}
                     fontSize={10}
-                    fill="#fff"
+                    fill={ThemeColor.TextOnAccent}
                     style={{ pointerEvents: 'none' }}
                   >
                     {session.taskName.length > Math.floor(width / 7)
@@ -1164,9 +1165,9 @@ export function LinearTimeline({
                 minutesToX(creatingTimeSinkSession.startMinutes),
               )}
               height={TIME_SINK_LANE_HEIGHT}
-              fill="#9B59B6"
+              fill={ThemeColor.AccentPurple}
               opacity={0.3}
-              stroke="#9B59B6"
+              stroke={ThemeColor.AccentPurple}
               strokeDasharray="4,2"
               rx={4}
             />
@@ -1191,7 +1192,7 @@ export function LinearTimeline({
                   y1={laneY - 5}
                   x2={minutesToX(splitPos)}
                   y2={laneY + laneHeight + 5}
-                  stroke="#165DFF"
+                  stroke={ThemeColor.Primary}
                   strokeWidth={splitCursor.mode === SplitMode.Frozen ? 2 : 1}
                   strokeDasharray={splitCursor.mode === SplitMode.Frozen ? 'none' : '4,2'}
                   opacity={splitCursor.mode === SplitMode.Frozen ? 1 : 0.6}
@@ -1201,7 +1202,7 @@ export function LinearTimeline({
                   x={minutesToX(splitPos)}
                   y={laneY - 10}
                   fontSize={12}
-                  fill="#165DFF"
+                  fill={ThemeColor.Primary}
                   textAnchor="middle"
                   opacity={splitCursor.mode === SplitMode.Frozen ? 1 : 0.6}
                 >
@@ -1212,7 +1213,7 @@ export function LinearTimeline({
                   x={minutesToX(splitPos) + 4}
                   y={laneY + laneHeight + 15}
                   fontSize={10}
-                  fill="#165DFF"
+                  fill={ThemeColor.Primary}
                   opacity={0.8}
                 >
                   {minutesToTime(splitPos)}
@@ -1227,14 +1228,14 @@ export function LinearTimeline({
             y1={HOUR_LABEL_HEIGHT}
             x2={minutesToX(currentMinutes)}
             y2={TIMELINE_HEIGHT}
-            stroke="#F53F3F"
+            stroke={ThemeColor.Danger}
             strokeWidth={2}
           />
           <circle
             cx={minutesToX(currentMinutes)}
             cy={HOUR_LABEL_HEIGHT}
             r={4}
-            fill="#F53F3F"
+            fill={ThemeColor.Danger}
           />
         </svg>
         </div>{/* Close wrapper div */}
@@ -1252,7 +1253,7 @@ export function LinearTimeline({
         style={{ maxWidth: 400 }}
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <p style={{ margin: '0 0 8px', color: '#86909c', fontSize: 13 }}>
+          <p style={{ margin: '0 0 8px', color: ThemeColor.TextTertiary, fontSize: 13 }}>
             Choose which time sink to log this time to:
           </p>
           {timeSinks.map(sink => (
@@ -1271,23 +1272,23 @@ export function LinearTimeline({
                 gap: 12,
                 padding: '12px 16px',
                 borderRadius: 8,
-                backgroundColor: '#f7f8fa',
+                backgroundColor: ThemeColor.FillSubtle,
                 cursor: 'pointer',
                 transition: 'all 0.2s',
               }}
               onMouseEnter={e => {
-                e.currentTarget.style.backgroundColor = sink.color + '20'
+                e.currentTarget.style.backgroundColor = withAlpha(sink.color, 13)
                 e.currentTarget.style.borderColor = sink.color
               }}
               onMouseLeave={e => {
-                e.currentTarget.style.backgroundColor = '#f7f8fa'
+                e.currentTarget.style.backgroundColor = ThemeColor.FillSubtle
                 e.currentTarget.style.borderColor = 'transparent'
               }}
             >
               <span style={{ fontSize: 24 }}>{sink.emoji}</span>
               <div>
                 <div style={{ fontWeight: 500 }}>{sink.name}</div>
-                <div style={{ fontSize: 11, color: '#86909c' }}>
+                <div style={{ fontSize: 11, color: ThemeColor.TextTertiary }}>
                   {pendingTimeSinkRange
                     ? `${pendingTimeSinkRange.end - pendingTimeSinkRange.start} minutes`
                     : ''}

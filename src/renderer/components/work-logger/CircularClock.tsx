@@ -14,6 +14,7 @@ import { resolveDragCreateRange, isDragReleased } from '../../utils/work-logger-
 import { Meeting } from '@shared/work-blocks-types'
 import { MeetingType } from '@shared/enums'
 import { parseTimeString } from '@shared/time-utils'
+import { ThemeColor, withAlpha } from '../../theme/theme-tokens'
 
 interface CircularClockProps {
   sessions: WorkSessionData[]
@@ -404,8 +405,8 @@ export function CircularClock({
           cx={center}
           cy={center}
           r={outerRadius}
-          fill="#f5f7fa"
-          stroke="#e5e6eb"
+          fill={ThemeColor.FillSubtle}
+          stroke={ThemeColor.Border}
           strokeWidth={2}
           onMouseDown={handleClockFaceMouseDown}
         />
@@ -415,8 +416,8 @@ export function CircularClock({
           cx={center}
           cy={center}
           r={innerRadius}
-          fill="white"
-          stroke="#e5e6eb"
+          fill={ThemeColor.BgSurface}
+          stroke={ThemeColor.Border}
           strokeWidth={1}
         />
 
@@ -445,7 +446,7 @@ export function CircularClock({
                 y1={y1}
                 x2={x2}
                 y2={y2}
-                stroke={isCircadianPoint ? '#165DFF' : '#86909c'}
+                stroke={isCircadianPoint ? ThemeColor.Primary : ThemeColor.BorderEmphasis}
                 strokeWidth={isMainHour ? 2 : 1}
               />
 
@@ -456,7 +457,7 @@ export function CircularClock({
                   y={labelY + 4}
                   textAnchor="middle"
                   fontSize={fontSize.hours}
-                  fill={isCircadianPoint ? '#165DFF' : '#4e5969'}
+                  fill={isCircadianPoint ? ThemeColor.Primary : ThemeColor.TextSecondary}
                   fontWeight="bold"
                 >
                   {hour > 12 ? hour - 12 : hour}
@@ -471,7 +472,7 @@ export function CircularClock({
         {(() => {
           const currentHour = currentTime.getHours()
           let energyLevel = 'Normal'
-          let energyColor = '#86909c'
+          let energyColor = ThemeColor.TextTertiary
 
           // Determine energy level based on proximity to peaks/dips
           const hourDiff = (a: number, b: number) => {
@@ -481,16 +482,16 @@ export function CircularClock({
 
           if (hourDiff(currentHour, morningPeak) <= 1 || hourDiff(currentHour, eveningPeak) <= 1) {
             energyLevel = 'Peak Focus'
-            energyColor = '#165DFF'
+            energyColor = ThemeColor.Primary
           } else if (hourDiff(currentHour, afternoonDip) <= 1) {
             energyLevel = 'Low Energy'
-            energyColor = '#FF7D00'
+            energyColor = ThemeColor.Warning
           } else if (hourDiff(currentHour, wakeTimeHour) <= 1) {
             energyLevel = 'Waking Up'
-            energyColor = '#52C41A'
+            energyColor = ThemeColor.Success
           } else if (hourDiff(currentHour, bedtimeHour) <= 1) {
             energyLevel = 'Winding Down'
-            energyColor = '#722ED1'
+            energyColor = ThemeColor.AccentPurple
           }
 
           return (
@@ -573,7 +574,7 @@ export function CircularClock({
                     cx={center + ((arcInnerRadius + arcOuterRadius) / 2) * Math.cos(minutesToAngle(session.startMinutes) * Math.PI / 180)}
                     cy={center + ((arcInnerRadius + arcOuterRadius) / 2) * Math.sin(minutesToAngle(session.startMinutes) * Math.PI / 180)}
                     r={10}  // Increased from 6 to 10
-                    fill="white"
+                    fill={ThemeColor.BgSurface}
                     stroke={session.color}
                     strokeWidth={3}  // Increased from 2 to 3
                     style={{ cursor: 'ew-resize' }}
@@ -585,7 +586,7 @@ export function CircularClock({
                     cx={center + ((arcInnerRadius + arcOuterRadius) / 2) * Math.cos(minutesToAngle(session.endMinutes) * Math.PI / 180)}
                     cy={center + ((arcInnerRadius + arcOuterRadius) / 2) * Math.sin(minutesToAngle(session.endMinutes) * Math.PI / 180)}
                     r={10}  // Increased from 6 to 10
-                    fill="white"
+                    fill={ThemeColor.BgSurface}
                     stroke={session.color}
                     strokeWidth={3}  // Increased from 2 to 3
                     style={{ cursor: 'ew-resize' }}
@@ -606,9 +607,9 @@ export function CircularClock({
           const endMinutes = endH * 60 + endM
 
           // Color based on meeting type (same as SwimLaneTimeline)
-          const color = meeting.type === MeetingType.Meeting ? '#722ed1' :
-                        meeting.type === MeetingType.Break ? '#13c2c2' :
-                        meeting.type === MeetingType.Personal ? '#52c41a' : '#8c8c8c'
+          const color = meeting.type === MeetingType.Meeting ? ThemeColor.AccentPurple :
+                        meeting.type === MeetingType.Break ? ThemeColor.AccentCyan :
+                        meeting.type === MeetingType.Personal ? ThemeColor.Success : ThemeColor.TextTertiary
 
           const path = generateArcPath(
             startMinutes,
@@ -634,7 +635,7 @@ export function CircularClock({
             >
               <path
                 d={path}
-                fill={color + '33'}
+                fill={withAlpha(color, 20)}
                 stroke={color}
                 strokeWidth={2}
                 strokeDasharray="4 2"
@@ -657,8 +658,8 @@ export function CircularClock({
               WORKDAY_START,
               WORKDAY_HOURS,
             )}
-            fill="#165DFF22"
-            stroke="#165DFF"
+            fill={withAlpha(ThemeColor.Primary, 13)}
+            stroke={ThemeColor.Primary}
             strokeWidth={2}
             strokeDasharray="4 2"
             pointerEvents="none"
@@ -672,7 +673,7 @@ export function CircularClock({
             y1={center}
             x2={center + (outerRadius - 20) * Math.cos(minutesToAngle(currentMinutes) * Math.PI / 180)}
             y2={center + (outerRadius - 20) * Math.sin(minutesToAngle(currentMinutes) * Math.PI / 180)}
-            stroke="#f53f3f"
+            stroke={ThemeColor.Danger}
             strokeWidth={2}
             strokeLinecap="round"
           />
@@ -683,7 +684,7 @@ export function CircularClock({
           cx={center}
           cy={center}
           r={4}
-          fill="#f53f3f"
+          fill={ThemeColor.Danger}
         />
 
         {/* Current time text */}
@@ -692,7 +693,7 @@ export function CircularClock({
           y={center + 50}
           textAnchor="middle"
           fontSize={fontSize.hours}
-          fill="#1d2129"
+          fill={ThemeColor.TextPrimary}
           fontWeight="bold"
         >
           {currentTime.toLocaleTimeString('en-US', {
