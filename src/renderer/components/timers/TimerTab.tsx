@@ -12,6 +12,7 @@ import { useTimerStore, useActiveTimers, useExpiredTimers } from '../../store/us
 import { TimerCard } from './TimerCard'
 import { TIMER_DEFAULTS } from '@shared/constants'
 import { TimerStatus } from '@shared/enums'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Title, Text } = Typography
 
@@ -72,9 +73,9 @@ export function TimerTab(): React.ReactElement {
           style={{
             padding: 16,
             marginBottom: 16,
-            background: 'var(--color-bg-2)',
+            background: ThemeColor.BgSurface,
             borderRadius: 8,
-            border: '1px solid var(--color-border)',
+            border: `1px solid ${ThemeColor.Border}`,
           }}
         >
           <Space direction="vertical" size={12} style={{ width: '100%' }}>
@@ -123,7 +124,7 @@ export function TimerTab(): React.ReactElement {
       {/* Expired timers (needs attention) */}
       {expiredTimers.length > 0 && (
         <>
-          <Title heading={6} style={{ color: 'var(--color-danger-6)', marginBottom: 8 }}>
+          <Title heading={6} style={{ color: ThemeColor.Danger, marginBottom: 8 }}>
             Expired ({expiredTimers.length})
           </Title>
           <Space direction="vertical" size={8} style={{ width: '100%', marginBottom: 16 }}>
@@ -137,7 +138,7 @@ export function TimerTab(): React.ReactElement {
       {/* Expiring soon */}
       {expiringSoon.length > 0 && (
         <>
-          <Title heading={6} style={{ color: 'var(--color-orangered-6)', marginBottom: 8 }}>
+          <Title heading={6} style={{ color: ThemeColor.AccentOrangeRed, marginBottom: 8 }}>
             Expiring Soon ({expiringSoon.length})
           </Title>
           <Space direction="vertical" size={8} style={{ width: '100%', marginBottom: 16 }}>
@@ -154,7 +155,7 @@ export function TimerTab(): React.ReactElement {
           {(expiringSoon.length > 0 || expiredTimers.length > 0) && (
             <Divider style={{ margin: '8px 0' }} />
           )}
-          <Title heading={6} style={{ color: 'var(--color-text-2)', marginBottom: 8 }}>
+          <Title heading={6} style={{ color: ThemeColor.TextSecondary, marginBottom: 8 }}>
             Active ({normalActive.length})
           </Title>
           <Space direction="vertical" size={8} style={{ width: '100%' }}>

@@ -20,6 +20,7 @@ import {
 import { getCurrentTime } from '@shared/time-provider'
 import { MeetingType } from '@shared/enums'
 import { MOBILE_LAYOUT } from '@shared/constants'
+import { ThemeColor, withAlpha } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -357,9 +358,9 @@ export function SwimLaneTimeline({
         endMinutes,
         type: MeetingType.Meeting, // System type for meetings
         isDragging: false,
-        color: meeting.type === MeetingType.Meeting ? '#722ed1' :
-          meeting.type === MeetingType.Break ? '#13c2c2' :
-            meeting.type === MeetingType.Personal ? '#52c41a' : '#8c8c8c',
+        color: meeting.type === MeetingType.Meeting ? ThemeColor.AccentPurple :
+          meeting.type === MeetingType.Break ? ThemeColor.AccentCyan :
+            meeting.type === MeetingType.Personal ? ThemeColor.Success : ThemeColor.TextTertiary,
       }
     })
 
@@ -686,8 +687,8 @@ export function SwimLaneTimeline({
         top: 8,
         right: 8,
         zIndex: 100,
-        background: 'rgba(255, 255, 255, 0.95)',
-        border: '1px solid #e5e6eb',
+        background: withAlpha(ThemeColor.BgSurface, 95),
+        border: `1px solid ${ThemeColor.Border}`,
         borderRadius: 6,
         padding: '4px 8px',
         display: 'flex',
@@ -704,7 +705,7 @@ export function SwimLaneTimeline({
             disabled={baseHourWidth <= MIN_HOUR_WIDTH}
           />
         </Tooltip>
-        <Text style={{ fontSize: 11, color: '#86909c' }}>
+        <Text style={{ fontSize: 11, color: ThemeColor.TextTertiary }}>
           Zoom: {Math.round(zoomFactor * 100)}% | W:{Math.round(hourWidth)}px
         </Text>
         <Tooltip content="Zoom In (Horizontal)">
@@ -715,7 +716,7 @@ export function SwimLaneTimeline({
             disabled={baseHourWidth >= MAX_HOUR_WIDTH}
           />
         </Tooltip>
-        <div style={{ width: 1, height: 16, background: '#e5e6eb' }} />
+        <div style={{ width: 1, height: 16, background: ThemeColor.Border }} />
         <Tooltip content="Circadian Rhythm">
           <Switch
             checked={showCircadianRhythm}
@@ -732,7 +733,7 @@ export function SwimLaneTimeline({
           position: 'relative',
           overflowX: 'auto', // Allow horizontal scroll for 3-day timeline
           overflowY: 'auto', // Always allow vertical scroll when content overflows
-          background: '#fafbfc',
+          background: ThemeColor.FillSubtle,
           borderRadius: 8,
           height: snappedHeight, // Use explicit pixel height instead of 100%
           maxHeight: snappedHeight, // Cap at the same height to enable scrolling
@@ -746,8 +747,8 @@ export function SwimLaneTimeline({
             position: 'sticky',
             top: 0,
             zIndex: 10,
-            background: 'white',
-            borderBottom: '1px solid #e5e6eb',
+            background: ThemeColor.BgSurface,
+            borderBottom: `1px solid ${ThemeColor.Border}`,
             height: 40,
             display: 'flex',
           }}
@@ -756,7 +757,7 @@ export function SwimLaneTimeline({
             style={{
               width: responsiveTimeLabelWidth,
               minWidth: responsiveTimeLabelWidth,
-              borderRight: '1px solid #e5e6eb',
+              borderRight: `1px solid ${ThemeColor.Border}`,
               display: 'flex',
               alignItems: 'center',
               paddingLeft: 8,
@@ -793,21 +794,21 @@ export function SwimLaneTimeline({
                     top: 0,
                     height: '100%',
                     width: Math.max(hourWidth, 40), // Ensure minimum column width
-                    borderLeft: i % HOURS_PER_DAY === 0 ? '2px solid #165DFF' : '1px solid #e5e6eb',
+                    borderLeft: i % HOURS_PER_DAY === 0 ? `2px solid ${ThemeColor.Primary}` : `1px solid ${ThemeColor.Border}`,
                     paddingLeft: 4,
                     display: 'flex',
                     alignItems: 'center',
                     flexDirection: 'column',
-                    background: i % HOURS_PER_DAY === 0 ? '#f5f7fa' : 'transparent',
+                    background: i % HOURS_PER_DAY === 0 ? ThemeColor.FillSubtle : 'transparent',
                     boxSizing: 'border-box',
                   }}
                 >
                   {i % HOURS_PER_DAY === 0 && (
-                    <Text style={{ fontSize: headerFontSize, color: '#165DFF', fontWeight: 'bold', whiteSpace: 'nowrap' }}>
+                    <Text style={{ fontSize: headerFontSize, color: ThemeColor.Primary, fontWeight: 'bold', whiteSpace: 'nowrap' }}>
                       {dayLabel}
                     </Text>
                   )}
-                  <Text style={{ fontSize: timeFontSize, color: '#86909c', whiteSpace: 'nowrap' }}>
+                  <Text style={{ fontSize: timeFontSize, color: ThemeColor.TextTertiary, whiteSpace: 'nowrap' }}>
                     {actualHour.toString().padStart(2, '0')}:00
                   </Text>
                 </div>
@@ -832,7 +833,7 @@ export function SwimLaneTimeline({
                     top: 0,
                     bottom: 0,
                     width: 2,
-                    backgroundColor: '#ff4d4f',
+                    backgroundColor: ThemeColor.Danger,
                     zIndex: 20,
                     pointerEvents: 'none',
                   }}
@@ -845,7 +846,7 @@ export function SwimLaneTimeline({
                       width: 10,
                       height: 10,
                       borderRadius: '50%',
-                      backgroundColor: '#ff4d4f',
+                      backgroundColor: ThemeColor.Danger,
                     }}
                   />
                 </div>
@@ -861,7 +862,7 @@ export function SwimLaneTimeline({
                 height: laneHeight,
                 minHeight: laneHeight,
                 maxHeight: laneHeight,
-                borderBottom: '1px solid #e5e6eb',
+                borderBottom: `1px solid ${ThemeColor.Border}`,
                 display: 'flex',
                 position: 'relative',
                 width: responsiveTimeLabelWidth + TOTAL_HOURS * hourWidth,
@@ -873,11 +874,11 @@ export function SwimLaneTimeline({
                 style={{
                   width: responsiveTimeLabelWidth,
                   minWidth: responsiveTimeLabelWidth,
-                  borderRight: '1px solid #e5e6eb',
+                  borderRight: `1px solid ${ThemeColor.Border}`,
                   padding: '4px',
                   display: 'flex',
                   alignItems: 'center',
-                  background: lane.isWorkflow ? '#f5f7fa' : 'white',
+                  background: lane.isWorkflow ? ThemeColor.FillSubtle : ThemeColor.BgSurface,
                   position: 'sticky',
                   left: 0,
                   zIndex: 5,
@@ -958,8 +959,8 @@ export function SwimLaneTimeline({
                   >
                     <defs>
                       <linearGradient id="circadianGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stopColor="#FFD700" stopOpacity="0.3" />
-                        <stop offset="100%" stopColor="#FFD700" stopOpacity="0.05" />
+                        <stop offset="0%" stopColor={ThemeColor.AccentGold} stopOpacity="0.3" />
+                        <stop offset="100%" stopColor={ThemeColor.AccentGold} stopOpacity="0.05" />
                       </linearGradient>
                     </defs>
 
@@ -993,7 +994,7 @@ export function SwimLaneTimeline({
                         return points.join(' ')
                       })()}
                       fill="url(#circadianGradient)"
-                      stroke="#FFD700"
+                      stroke={ThemeColor.AccentGold}
                       strokeWidth="2"
                       opacity="0.7"
                     />
@@ -1021,7 +1022,7 @@ export function SwimLaneTimeline({
                         return points.join(' ')
                       })()}
                       fill="none"
-                      stroke="#FFA500"
+                      stroke={ThemeColor.Warning}
                       strokeWidth="2"
                       opacity="0.8"
                     />
@@ -1030,7 +1031,7 @@ export function SwimLaneTimeline({
                     <text
                       x={4 * hourWidth}
                       y={20}
-                      fill="#FF8C00"
+                      fill={ThemeColor.Warning}
                       fontSize="11"
                       fontWeight="bold"
                       textAnchor="middle"
@@ -1040,7 +1041,7 @@ export function SwimLaneTimeline({
                     <text
                       x={10 * hourWidth}
                       y={20}
-                      fill="#FF8C00"
+                      fill={ThemeColor.Warning}
                       fontSize="11"
                       fontWeight="bold"
                       textAnchor="middle"
@@ -1050,7 +1051,7 @@ export function SwimLaneTimeline({
                     <text
                       x={7.5 * hourWidth}
                       y={380}
-                      fill="#4169E1"
+                      fill={ThemeColor.Primary}
                       fontSize="11"
                       textAnchor="middle"
                     >
@@ -1069,7 +1070,7 @@ export function SwimLaneTimeline({
                       top: 0,
                       bottom: 0,
                       width: 0,
-                      borderLeft: '1px solid #f0f0f0',
+                      borderLeft: `1px solid ${ThemeColor.BorderSubtle}`,
                     }}
                   />
                 ))}
@@ -1098,11 +1099,11 @@ export function SwimLaneTimeline({
                         bottom: Math.max(2, 4 * zoomFactor),
                         width,
                         background: isMeetingSession
-                          ? '#722ed1aa'
+                          ? withAlpha(ThemeColor.AccentPurple, 67)
                           : session.completed
-                            ? `repeating-linear-gradient(45deg, ${session.color}33, ${session.color}33 10px, ${session.color}55 10px, ${session.color}55 20px)`
-                            : session.color + (isSelected ? '33' : '22'),
-                        border: `${Math.max(1, 2 * zoomFactor)}px solid ${isMeetingSession ? '#722ed1' : session.color}`,
+                            ? `repeating-linear-gradient(45deg, ${withAlpha(session.color, 20)}, ${withAlpha(session.color, 20)} 10px, ${withAlpha(session.color, 33)} 10px, ${withAlpha(session.color, 33)} 20px)`
+                            : withAlpha(session.color, isSelected ? 20 : 13),
+                        border: `${Math.max(1, 2 * zoomFactor)}px solid ${isMeetingSession ? ThemeColor.AccentPurple : session.color}`,
                         borderRadius: isMeetingSession ? 8 : Math.max(2, 4 * zoomFactor),
                         cursor: isMeetingSession ? 'default' : 'move',
                         display: 'flex',
@@ -1132,7 +1133,7 @@ export function SwimLaneTimeline({
                               bottom: 0,
                               width: 8,
                               cursor: 'ew-resize',
-                              background: 'rgba(255,255,255,0.5)',
+                              background: withAlpha(ThemeColor.TextOnAccent, 50),
                               borderLeft: `2px solid ${session.color}`,
                               zIndex: 10,
                             }}
@@ -1146,7 +1147,7 @@ export function SwimLaneTimeline({
                               bottom: 0,
                               width: 8,
                               cursor: 'ew-resize',
-                              background: 'rgba(255,255,255,0.5)',
+                              background: withAlpha(ThemeColor.TextOnAccent, 50),
                               borderRight: `2px solid ${session.color}`,
                               zIndex: 10,
                             }}
@@ -1169,7 +1170,7 @@ export function SwimLaneTimeline({
                               ({Math.round((session.endMinutes - session.startMinutes) / 60 * 10) / 10} hours)
                             </div>
                             {width > actualWidth && (
-                              <div style={{ color: '#faad14', marginTop: 4, fontSize: 11 }}>
+                              <div style={{ color: ThemeColor.Warning, marginTop: 4, fontSize: 11 }}>
                                 ℹ️ Expanded for visibility (zoom in to see actual size)
                               </div>
                             )}
@@ -1181,7 +1182,7 @@ export function SwimLaneTimeline({
                         <Text
                           style={{
                             fontSize: sessionFontSize,
-                            color: isMeetingSession ? 'white' : 'white',
+                            color: ThemeColor.TextOnAccent,
                             fontWeight: isMeetingSession ? 600 : 500,
                             whiteSpace: 'nowrap',
                             overflow: 'hidden',
@@ -1222,8 +1223,8 @@ export function SwimLaneTimeline({
                         top: 4,
                         bottom: 4,
                         width: Math.abs(creatingSession.currentX - creatingSession.startX),
-                        background: '#165DFF22',
-                        border: '2px dashed #165DFF',
+                        background: withAlpha(ThemeColor.Primary, 13),
+                        border: `2px dashed ${ThemeColor.Primary}`,
                         borderRadius: 4,
                         pointerEvents: 'none',
                       }}
@@ -1237,26 +1238,26 @@ export function SwimLaneTimeline({
           {onQuickCreateTask && (
             <div
               style={{
-                borderBottom: '1px solid #e5e6eb',
+                borderBottom: `1px solid ${ThemeColor.Border}`,
                 display: 'flex',
                 position: 'relative',
                 width: responsiveTimeLabelWidth + TOTAL_HOURS * hourWidth,
                 minWidth: responsiveTimeLabelWidth + TOTAL_HOURS * hourWidth,
                 minHeight: showQuickCreate ? 'auto' : laneHeight,
                 height: showQuickCreate ? 'auto' : laneHeight,
-                background: showQuickCreate ? '#f7f8fa' : 'transparent',
+                background: showQuickCreate ? ThemeColor.FillSubtle : 'transparent',
               }}
             >
               <div
                 style={{
                   width: responsiveTimeLabelWidth,
                   minWidth: responsiveTimeLabelWidth,
-                  borderRight: '1px solid #e5e6eb',
+                  borderRight: `1px solid ${ThemeColor.Border}`,
                   padding: '4px',
                   display: 'flex',
                   alignItems: showQuickCreate ? 'flex-start' : 'center',
                   justifyContent: showQuickCreate ? 'flex-start' : 'center',
-                  background: '#f7f8fa',
+                  background: ThemeColor.FillSubtle,
                   position: 'sticky',
                   left: 0,
                   zIndex: 5,
@@ -1326,7 +1327,7 @@ export function SwimLaneTimeline({
                     type="text"
                     icon={<IconPlus />}
                     onClick={() => setShowQuickCreate(true)}
-                    style={{ color: '#86909c' }}
+                    style={{ color: ThemeColor.TextTertiary }}
                   >
                     Add Task
                   </Button>

@@ -20,6 +20,7 @@ import {
   mergeAndStyleEdges,
   computeCrossEndeavorEdges,
 } from '../graph-layout-utils'
+import { ThemeColor } from '../../../../theme/theme-tokens'
 
 // --- Factories ---
 
@@ -438,7 +439,7 @@ describe('mergeAndStyleEdges', () => {
 
     const result = mergeAndStyleEdges(edges, [], new Set(['edge-s1-s2']))
 
-    expect(result[0].style!.stroke).toBe('#FAAD14')
+    expect(result[0].style!.stroke).toBe(ThemeColor.Warning)
     expect(result[0].style!.strokeWidth).toBe(3)
     expect(result[0].animated).toBe(true)
     // Non-critical edge unchanged
@@ -515,8 +516,8 @@ describe('computeCrossEndeavorEdges', () => {
     const hardEdge = edges.find(e => e.id === 'dep-dep-hard')!
     const softEdge = edges.find(e => e.id === 'dep-dep-soft')!
 
-    expect((hardEdge.markerEnd as { color: string }).color).toBe('#F77234')
-    expect((softEdge.markerEnd as { color: string }).color).toBe('#F7BA1E')
+    expect((hardEdge.markerEnd as { color: string }).color).toBe(ThemeColor.AccentOrangeRed)
+    expect((softEdge.markerEnd as { color: string }).color).toBe(ThemeColor.AccentGold)
   })
 
   it('should skip dependencies without target node', () => {

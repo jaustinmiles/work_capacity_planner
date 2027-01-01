@@ -4,6 +4,7 @@ import { IconExclamationCircle, IconInfoCircle } from '@arco-design/web-react/ic
 import type { SchedulingDebugInfo } from '@shared/unified-scheduler'
 import { getBlockTypeDisplayColor } from '@shared/user-task-types'
 import { useSortedUserTaskTypes } from '../../store/useUserTaskTypeStore'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Title, Text } = Typography
 
@@ -30,9 +31,9 @@ export const SchedulingDebugPanel: React.FC<SchedulingDebugPanelProps> = ({ debu
           header={
             <Space>
               {hasIssues ? (
-                <IconExclamationCircle style={{ color: '#ff7d00' }} />
+                <IconExclamationCircle style={{ color: ThemeColor.Warning }} />
               ) : (
-                <IconInfoCircle style={{ color: '#3370ff' }} />
+                <IconInfoCircle style={{ color: ThemeColor.Primary }} />
               )}
               <Text>Scheduling Debug Info</Text>
               {hasIssues && (
@@ -78,7 +79,7 @@ export const SchedulingDebugPanel: React.FC<SchedulingDebugPanelProps> = ({ debu
                         return (
                           <div style={{ fontSize: 11 }}>
                             <div>Total: {Math.round(p.total)}</div>
-                            <div style={{ color: '#666' }}>
+                            <div style={{ color: ThemeColor.TextSecondary }}>
                               E:{Math.round(p.eisenhower)}
                               {p.deadlineBoost !== undefined && p.deadlineBoost > 0 && ` D:+${Math.round(p.deadlineBoost)}`}
                               {p.asyncBoost !== undefined && p.asyncBoost > 0 && ` A:+${Math.round(p.asyncBoost)}`}
@@ -125,7 +126,7 @@ export const SchedulingDebugPanel: React.FC<SchedulingDebugPanelProps> = ({ debu
                         return (
                           <div style={{ fontSize: 11 }}>
                             <div>Total: {Math.round(p.total)}</div>
-                            <div style={{ color: '#666' }}>
+                            <div style={{ color: ThemeColor.TextSecondary }}>
                               E:{Math.round(p.eisenhower)}
                               {p.deadlineBoost !== undefined && p.deadlineBoost > 0 && ` D:+${Math.round(p.deadlineBoost)}`}
                               {p.asyncBoost !== undefined && p.asyncBoost > 0 && ` A:+${Math.round(p.asyncBoost)}`}

@@ -43,6 +43,7 @@ import { useSortedUserTaskTypes } from '../../store/useUserTaskTypeStore'
 import { useTaskStore } from '../../store/useTaskStore'
 import { useDeepWorkBoardStore } from '../../store/useDeepWorkBoardStore'
 import { logger } from '@/logger'
+import { ThemeColor, withAlpha } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 const { TextArea } = Input
@@ -184,7 +185,7 @@ export function DeepWorkNodeDetailPanel() {
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 }}>
         <div style={{ flex: 1 }}>
-          <Text style={{ fontSize: 11, color: '#86909c', textTransform: 'uppercase', letterSpacing: 1 }}>
+          <Text style={{ fontSize: 11, color: ThemeColor.TextTertiary, textTransform: 'uppercase', letterSpacing: 1 }}>
             {isStep ? 'Workflow Step' : 'Task'}
           </Text>
           <StatusBadge status={status} />
@@ -199,7 +200,7 @@ export function DeepWorkNodeDetailPanel() {
 
       {/* Name */}
       <div style={{ marginBottom: 12 }}>
-        <Text style={{ fontSize: 12, color: '#86909c', marginBottom: 4, display: 'block' }}>Name</Text>
+        <Text style={{ fontSize: 12, color: ThemeColor.TextTertiary, marginBottom: 4, display: 'block' }}>Name</Text>
         <Input
           value={fields.name}
           onChange={(v) => updateField('name', v)}
@@ -211,7 +212,7 @@ export function DeepWorkNodeDetailPanel() {
 
       {/* Type selector */}
       <div style={{ marginBottom: 12 }}>
-        <Text style={{ fontSize: 12, color: '#86909c', marginBottom: 4, display: 'block' }}>Type</Text>
+        <Text style={{ fontSize: 12, color: ThemeColor.TextTertiary, marginBottom: 4, display: 'block' }}>Type</Text>
         <Select
           value={fields.type}
           onChange={(v) => {
@@ -231,7 +232,7 @@ export function DeepWorkNodeDetailPanel() {
 
       {/* Duration */}
       <div style={{ marginBottom: 12 }}>
-        <Text style={{ fontSize: 12, color: '#86909c', marginBottom: 4, display: 'block' }}>
+        <Text style={{ fontSize: 12, color: ThemeColor.TextTertiary, marginBottom: 4, display: 'block' }}>
           <IconClockCircle style={{ marginRight: 4 }} />
           Duration
         </Text>
@@ -251,7 +252,7 @@ export function DeepWorkNodeDetailPanel() {
             onBlur={handleSave}
             style={{ width: 120 }}
           />
-          <Text style={{ fontSize: 12, color: '#86909c' }}>
+          <Text style={{ fontSize: 12, color: ThemeColor.TextTertiary }}>
             {formatMinutes(fields.duration)}
           </Text>
         </Space>
@@ -261,7 +262,7 @@ export function DeepWorkNodeDetailPanel() {
 
       {/* Importance & Urgency */}
       <div style={{ marginBottom: 12 }}>
-        <Text style={{ fontSize: 12, color: '#86909c', marginBottom: 4, display: 'block' }}>
+        <Text style={{ fontSize: 12, color: ThemeColor.TextTertiary, marginBottom: 4, display: 'block' }}>
           <IconStar style={{ marginRight: 4 }} />
           Importance
         </Text>
@@ -276,7 +277,7 @@ export function DeepWorkNodeDetailPanel() {
       </div>
 
       <div style={{ marginBottom: 12 }}>
-        <Text style={{ fontSize: 12, color: '#86909c', marginBottom: 4, display: 'block' }}>
+        <Text style={{ fontSize: 12, color: ThemeColor.TextTertiary, marginBottom: 4, display: 'block' }}>
           <IconFire style={{ marginRight: 4 }} />
           Urgency
         </Text>
@@ -292,7 +293,7 @@ export function DeepWorkNodeDetailPanel() {
 
       {/* Cognitive Complexity */}
       <div style={{ marginBottom: 12 }}>
-        <Text style={{ fontSize: 12, color: '#86909c', marginBottom: 4, display: 'block' }}>
+        <Text style={{ fontSize: 12, color: ThemeColor.TextTertiary, marginBottom: 4, display: 'block' }}>
           Cognitive Complexity
         </Text>
         <Space>
@@ -315,7 +316,7 @@ export function DeepWorkNodeDetailPanel() {
 
       {/* Async Wait Time */}
       <div style={{ marginBottom: 12 }}>
-        <Text style={{ fontSize: 12, color: '#86909c', marginBottom: 4, display: 'block' }}>
+        <Text style={{ fontSize: 12, color: ThemeColor.TextTertiary, marginBottom: 4, display: 'block' }}>
           Async Wait Time
         </Text>
         <InputNumber
@@ -334,7 +335,7 @@ export function DeepWorkNodeDetailPanel() {
       {/* Deadline (tasks only) */}
       {!isStep && (
         <div style={{ marginBottom: 12 }}>
-          <Text style={{ fontSize: 12, color: '#86909c', marginBottom: 4, display: 'block' }}>
+          <Text style={{ fontSize: 12, color: ThemeColor.TextTertiary, marginBottom: 4, display: 'block' }}>
             Deadline
           </Text>
           <DatePicker
@@ -353,7 +354,7 @@ export function DeepWorkNodeDetailPanel() {
 
       {/* Notes */}
       <div style={{ marginBottom: 12 }}>
-        <Text style={{ fontSize: 12, color: '#86909c', marginBottom: 4, display: 'block' }}>
+        <Text style={{ fontSize: 12, color: ThemeColor.TextTertiary, marginBottom: 4, display: 'block' }}>
           <IconEdit style={{ marginRight: 4 }} />
           Notes
         </Text>
@@ -371,7 +372,7 @@ export function DeepWorkNodeDetailPanel() {
       {isStep && parentTask && (
         <>
           <Divider style={{ margin: '12px 0' }} />
-          <Text style={{ fontSize: 12, color: '#86909c', marginBottom: 4, display: 'block' }}>
+          <Text style={{ fontSize: 12, color: ThemeColor.TextTertiary, marginBottom: 4, display: 'block' }}>
             Workflow
           </Text>
           <Tag color="arcoblue" style={{ fontSize: 12 }}>
@@ -408,9 +409,9 @@ function StatusBadge({ status }: { status: DeepWorkNodeStatus }) {
     <Tag
       size="small"
       style={{
-        backgroundColor: `${color}15`,
+        backgroundColor: withAlpha(color, 8),
         color,
-        border: `1px solid ${color}40`,
+        border: `1px solid ${withAlpha(color, 25)}`,
         marginLeft: 8,
         fontSize: 11,
       }}

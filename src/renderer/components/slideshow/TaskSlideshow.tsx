@@ -21,6 +21,7 @@ import {
   type ItemId,
 } from '../../utils/comparison-graph'
 import { ComparisonGraphMinimap } from './ComparisonGraphMinimap'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 /**
  * Fold persisted DB rows (one per dimension per pair) into the UI's
@@ -617,8 +618,8 @@ export function TaskSlideshow({ visible, onClose }: TaskSlideshowProps) {
         }}
       >
         <Space direction="vertical" style={{ width: '100%' }} size="large">
-          <Card style={{ background: '#f0fff0', textAlign: 'center' }}>
-            <Title heading={4} style={{ margin: '8px 0', color: '#52c41a' }}>
+          <Card style={{ background: ThemeColor.SuccessLight, textAlign: 'center' }}>
+            <Title heading={4} style={{ margin: '8px 0', color: ThemeColor.Success }}>
               Graph Complete! 🎉
             </Title>
             <Text>
@@ -825,7 +826,7 @@ export function TaskSlideshow({ visible, onClose }: TaskSlideshowProps) {
     >
       <Space direction="vertical" style={{ width: '100%' }} size="large">
         {/* Current Question */}
-        <Card style={{ background: '#f0f5ff', textAlign: 'center' }}>
+        <Card style={{ background: ThemeColor.PrimaryLight, textAlign: 'center' }}>
           <Title heading={4} style={{ margin: '8px 0' }}>
             Which item has higher {currentQuestion === ComparisonType.Priority ? 'IMPORTANCE' : 'URGENCY'}?
           </Title>

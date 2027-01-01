@@ -3,6 +3,7 @@ import { Card, Button, TimePicker, DatePicker, Space, Typography, Tag, Switch, I
 import { IconClockCircle, IconForward, IconRefresh, IconCalendar } from '@arco-design/web-react/icon'
 import { timeProvider, getCurrentTime, isTimeOverridden } from '@shared/time-provider'
 import dayjs from 'dayjs'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Text, Title } = Typography
 
@@ -104,7 +105,7 @@ export function TimeControlPanel() {
     >
       <Space direction="vertical" style={{ width: '100%' }} size="medium">
         {/* Current Time Display */}
-        <div style={{ padding: '12px', background: 'var(--color-fill-2)', borderRadius: '4px' }}>
+        <div style={{ padding: '12px', background: ThemeColor.FillMuted, borderRadius: '4px' }}>
           <Text type="secondary">Current Application Time:</Text>
           <Title heading={4} style={{ margin: '4px 0' }}>
             {dayjs(currentTime).format('YYYY-MM-DD HH:mm:ss')}
@@ -183,7 +184,7 @@ export function TimeControlPanel() {
           <summary style={{ cursor: 'pointer', userSelect: 'none' }}>
             <Text type="secondary">Console Commands</Text>
           </summary>
-          <div style={{ marginTop: 8, padding: 8, background: 'var(--color-fill-1)', borderRadius: 4 }}>
+          <div style={{ marginTop: 8, padding: 8, background: ThemeColor.FillSubtle, borderRadius: 4 }}>
             <pre style={{ margin: 0, fontSize: 12 }}>
 {`window.setTime(21, 0)    // Set to 9:00 PM today
 window.advanceTime(30)   // Advance by 30 minutes

@@ -32,6 +32,7 @@ import { useResponsive } from '../../providers/ResponsiveProvider'
 import { Message } from '../common/Message'
 import { logger } from '@/logger'
 import type { Task, Endeavor } from '@shared/types'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Title, Text } = Typography
 
@@ -261,7 +262,7 @@ export function SprintBoard(): React.ReactElement {
       }}>
         <div>
           <Title heading={4} style={{ margin: 0 }}>
-            <IconThunderbolt style={{ marginRight: 8, color: '#165DFF' }} />
+            <IconThunderbolt style={{ marginRight: 8, color: ThemeColor.Primary }} />
             Sprint Board
           </Title>
           <Text type="secondary" style={{ marginTop: 4, display: 'block' }}>

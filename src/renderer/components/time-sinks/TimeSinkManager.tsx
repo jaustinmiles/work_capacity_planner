@@ -22,6 +22,7 @@ import {
 import { IconPlus, IconEdit, IconDelete } from '@arco-design/web-react/icon'
 import { useTimeSinkStore, useSortedTimeSinks } from '../../store/useTimeSinkStore'
 import { TimeSink, SUGGESTED_TIME_SINKS, validateSinkName, validateSinkColor, validateSinkEmoji } from '@shared/time-sink-types'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Title, Text } = Typography
 const FormItem = Form.Item
@@ -75,7 +76,7 @@ function ColorPicker({ value, onChange }: ColorPickerProps): React.ReactElement 
             borderRadius: 4,
             backgroundColor: color,
             cursor: 'pointer',
-            border: value === color ? '3px solid #165DFF' : '2px solid transparent',
+            border: value === color ? `3px solid ${ThemeColor.Primary}` : '2px solid transparent',
             transition: 'border 0.2s',
           }}
         />

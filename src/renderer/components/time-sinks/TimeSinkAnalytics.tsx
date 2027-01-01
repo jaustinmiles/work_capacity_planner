@@ -23,6 +23,7 @@ import { TimeSinkAccumulatedResult } from '@shared/time-sink-types'
 import { getCurrentTime } from '@shared/time-provider'
 import { dateToYYYYMMDD } from '@shared/time-utils'
 import { formatMinutes } from '@shared/time-utils'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Title, Text } = Typography
 const Option = Select.Option
@@ -165,7 +166,7 @@ export function TimeSinkAnalytics(): React.ReactElement {
         ) : accumulated && accumulated.total > 0 ? (
           <>
             {/* Total Summary */}
-            <div style={{ background: '#f5f5f5', padding: 12, borderRadius: 4 }}>
+            <div style={{ background: ThemeColor.FillSubtle, padding: 12, borderRadius: 4 }}>
               <Statistic
                 title={`Total Time (${DATE_RANGE_OPTIONS.find((o) => o.value === dateRange)?.label})`}
                 value={accumulated.total}

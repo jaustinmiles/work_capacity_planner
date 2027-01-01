@@ -3,6 +3,7 @@ import { Card, Grid, Typography, Space, Tag, Button, Slider } from '@arco-design
 import { IconFire, IconCalendar, IconUser, IconClose, IconPlus, IconZoomIn, IconZoomOut } from '@arco-design/web-react/icon'
 import { Task } from '@shared/types'
 import { useSortedUserTaskTypes } from '../../store/useUserTaskTypeStore'
+import { ThemeColor } from '../../theme/theme-tokens'
 // import { useResponsive } from '../../providers/ResponsiveProvider' // Not used
 
 const { Row, Col } = Grid
@@ -44,40 +45,40 @@ export function EisenhowerGrid({ tasks, onAddTask, onSelectTask, containerWidth 
         case 'do-first':
           return {
             title: 'Do First',
-            color: '#ff4757',
-            bgColor: '#fff5f5',
+            color: ThemeColor.Danger,
+            bgColor: ThemeColor.DangerLight,
             description: 'Urgent & Important',
-            icon: <IconFire style={{ color: '#ff4757' }} />,
+            icon: <IconFire style={{ color: ThemeColor.Danger }} />,
           }
         case 'schedule':
           return {
             title: 'Schedule',
-            color: '#3742fa',
-            bgColor: '#f5f6ff',
+            color: ThemeColor.Primary,
+            bgColor: ThemeColor.PrimaryLight,
             description: 'Important, Not Urgent',
-            icon: <IconCalendar style={{ color: '#3742fa' }} />,
+            icon: <IconCalendar style={{ color: ThemeColor.Primary }} />,
           }
         case 'delegate':
           return {
             title: 'Delegate',
-            color: '#ffa502',
-            bgColor: '#fffbf5',
+            color: ThemeColor.Warning,
+            bgColor: ThemeColor.WarningLight,
             description: 'Urgent, Not Important',
-            icon: <IconUser style={{ color: '#ffa502' }} />,
+            icon: <IconUser style={{ color: ThemeColor.Warning }} />,
           }
         case 'eliminate':
           return {
             title: 'Eliminate',
-            color: '#747d8c',
-            bgColor: '#f8f9fa',
+            color: ThemeColor.TextTertiary,
+            bgColor: ThemeColor.FillSubtle,
             description: 'Neither Urgent Nor Important',
-            icon: <IconClose style={{ color: '#747d8c' }} />,
+            icon: <IconClose style={{ color: ThemeColor.TextTertiary }} />,
           }
         default:
           return {
             title: 'Unknown',
-            color: '#000',
-            bgColor: '#fff',
+            color: ThemeColor.TextPrimary,
+            bgColor: ThemeColor.BgSurface,
             description: '',
             icon: null,
           }
@@ -114,8 +115,8 @@ export function EisenhowerGrid({ tasks, onAddTask, onSelectTask, containerWidth 
               size="small"
               style={{
                 cursor: 'pointer',
-                borderColor: userTypes.find(t => t.id === task.type)?.color || '#165DFF',
-                backgroundColor: '#fff',
+                borderColor: userTypes.find(t => t.id === task.type)?.color || ThemeColor.Primary,
+                backgroundColor: ThemeColor.BgSurface,
                 transform: `scale(${Math.min(zoom, 1.2)})`,
                 transformOrigin: 'top left',
               }}
@@ -177,7 +178,7 @@ export function EisenhowerGrid({ tasks, onAddTask, onSelectTask, containerWidth 
       {/* Matrix Grid */}
       <div style={{
         position: 'relative',
-        border: '1px solid #e5e6eb',
+        border: `1px solid ${ThemeColor.Border}`,
         borderRadius: 4,
         padding: 16,
       }}>

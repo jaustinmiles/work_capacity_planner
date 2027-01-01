@@ -15,6 +15,7 @@ import { JournalCalendarView } from './JournalCalendarView'
 import { MindMapSceneView } from './MindMapSceneView'
 
 import './journal.css'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 export function JournalView() {
   const viewMode = useJournalStore((s) => s.viewMode)
@@ -28,7 +29,7 @@ export function JournalView() {
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '10px 16px',
-          borderBottom: '1px solid var(--color-border-2)',
+          borderBottom: `1px solid ${ThemeColor.Border}`,
           flexShrink: 0,
         }}
       >

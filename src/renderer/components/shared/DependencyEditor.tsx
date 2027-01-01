@@ -2,6 +2,7 @@ import React, { useMemo } from 'react'
 import { Space, Typography, Select, Divider, Tag, Alert } from '@arco-design/web-react'
 import { DependencyChange } from '@shared/amendment-types'
 import { logger } from '@/logger'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 
 const { Text } = Typography
@@ -354,7 +355,7 @@ export const DependencyEditor: React.FC<DependencyEditorProps> = (props) => {
           <Space direction="vertical" style={{
             width: '100%',
             padding: 12,
-            background: '#f5f5f5',
+            background: ThemeColor.FillSubtle,
             borderRadius: 4,
           }}>
             <Text style={{ fontWeight: 'bold' }}>Summary of changes:</Text>

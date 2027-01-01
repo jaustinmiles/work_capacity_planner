@@ -35,6 +35,7 @@ import { Message } from '../../common/Message'
 import { logger } from '@/logger'
 
 import 'reactflow/dist/style.css'
+import { ThemeColor } from '../../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -168,7 +169,7 @@ export function EndeavorGraphView({ onBackToList, onSelectEndeavor, onOpenInWhit
     if (node.type === GraphNodeType.EndeavorRegion && node.data?.color) {
       return hexToRgba(node.data.color, 0.4)
     }
-    return '#e2e2e2'
+    return ThemeColor.Border
   }, [])
 
   // Drag-and-drop: allow task drops onto the canvas
@@ -255,8 +256,8 @@ export function EndeavorGraphView({ onBackToList, onSelectEndeavor, onOpenInWhit
       <div
         style={{
           padding: '8px 16px',
-          background: '#fff',
-          borderBottom: '1px solid #e5e6eb',
+          background: ThemeColor.BgSurface,
+          borderBottom: `1px solid ${ThemeColor.Border}`,
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -337,11 +338,11 @@ export function EndeavorGraphView({ onBackToList, onSelectEndeavor, onOpenInWhit
           elementsSelectable={true}
           proOptions={{ hideAttribution: true }}
         >
-          <Background variant={'dots' as any} gap={16} size={1} color="#ddd" />
+          <Background variant={'dots' as any} gap={16} size={1} color={ThemeColor.Border} />
           <MiniMap
             nodeColor={miniMapNodeColor}
             maskColor="rgba(0, 0, 0, 0.08)"
-            style={{ border: '1px solid #e5e6eb' }}
+            style={{ border: `1px solid ${ThemeColor.Border}` }}
           />
           <Controls />
         </ReactFlow>

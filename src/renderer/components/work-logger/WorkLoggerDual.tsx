@@ -60,6 +60,7 @@ import {
   TaskCompleteMidCycleModal,
   PomodoroSettingsModal,
 } from '../pomodoro'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 const { Row, Col } = Grid
@@ -294,7 +295,7 @@ export function WorkLoggerDual({ visible, onClose }: WorkLoggerDualProps) {
         const sink = timeSinks.find(s => s.id === session.timeSinkId)
         const sinkName = sink?.name || 'Time Sink'
         const sinkEmoji = sink?.emoji || '⏱️'
-        const sinkColor = sink?.color || '#9B59B6'
+        const sinkColor = sink?.color || ThemeColor.AccentPurple
 
         return {
           id: `sink-${session.id}`, // Prefix to identify as time sink
@@ -440,7 +441,7 @@ export function WorkLoggerDual({ visible, onClose }: WorkLoggerDualProps) {
         startMinutes,
         endMinutes,
         type: 'time-sink',
-        color: sink?.color || '#9B59B6',
+        color: sink?.color || ThemeColor.AccentPurple,
         isNew: false,
         isDirty: false,
       }
@@ -797,9 +798,9 @@ export function WorkLoggerDual({ visible, onClose }: WorkLoggerDualProps) {
         const duration = item.duration || 30 // Default 30 min if missing
 
         // Get color based on item type
-        let color = '#86909c'
+        let color: string = ThemeColor.TextTertiary
         if (item.type === 'meeting') {
-          color = '#F77234'
+          color = ThemeColor.AccentOrangeRed
         } else {
           // Try to find task type color
           const task = [...tasks, ...sequencedTasks].find(t => t.id === item.id)
@@ -864,7 +865,7 @@ export function WorkLoggerDual({ visible, onClose }: WorkLoggerDualProps) {
               icon={<IconClockCircle />}
               onClick={() => setShowPomodoroSettings(true)}
               title="Pomodoro Settings"
-              style={{ color: isPomodoroActive ? '#1890ff' : undefined }}
+              style={{ color: isPomodoroActive ? ThemeColor.Primary : undefined }}
             />
             <Button
               type="text"
@@ -954,11 +955,11 @@ export function WorkLoggerDual({ visible, onClose }: WorkLoggerDualProps) {
               : currentSegmentText
 
             return (
-              <Card style={{ background: '#e6f7ff', border: '1px solid #91d5ff' }}>
+              <Card style={{ background: ThemeColor.PrimaryLight, border: `1px solid ${ThemeColor.PrimaryLightBorder}` }}>
                 <Space direction="vertical" style={{ width: '100%' }}>
                   <Space style={{ width: '100%', justifyContent: 'space-between' }}>
                     <Space>
-                      <IconClockCircle style={{ color: '#1890ff' }} />
+                      <IconClockCircle style={{ color: ThemeColor.Primary }} />
                       <Text style={{ fontWeight: 600 }}>Currently Working:</Text>
                     </Space>
                     <Tag color="blue">{elapsedText} elapsed</Tag>
@@ -982,13 +983,13 @@ export function WorkLoggerDual({ visible, onClose }: WorkLoggerDualProps) {
             const sink = timeSinks.find(s => s.id === activeSinkSession.timeSinkId)
             const sinkName = sink?.name || 'Unknown Time Sink'
             const sinkEmoji = sink?.emoji || '⏱️'
-            const sinkColor = sink?.color || '#9B59B6'
+            const sinkColor = sink?.color || ThemeColor.AccentPurple
 
             // Show real-time elapsed with seconds for active time sinks
             const elapsedText = formatElapsedWithSeconds(activeSinkSession.startTime, getCurrentTime())
 
             return (
-              <Card style={{ background: '#f9f0ff', border: `1px solid ${sinkColor}` }}>
+              <Card style={{ background: ThemeColor.AccentPurpleLight, border: `1px solid ${sinkColor}` }}>
                 <Space direction="vertical" style={{ width: '100%' }}>
                   <Space style={{ width: '100%', justifyContent: 'space-between' }}>
                     <Space>
@@ -1007,9 +1008,9 @@ export function WorkLoggerDual({ visible, onClose }: WorkLoggerDualProps) {
 
           // No active session
           return (
-            <Card style={{ background: '#f7f8fa', border: '1px dashed #d9d9d9' }}>
+            <Card style={{ background: ThemeColor.FillSubtle, border: `1px dashed ${ThemeColor.BorderStrong}` }}>
               <Space>
-                <IconClockCircle style={{ color: '#86909c' }} />
+                <IconClockCircle style={{ color: ThemeColor.TextTertiary }} />
                 <Text type="secondary">No active session</Text>
               </Space>
             </Card>

@@ -13,6 +13,7 @@ import dayjs from 'dayjs'
 import { logger } from '@/logger'
 import { createEmptyAccumulatedTime } from '@shared/user-task-types'
 import { dateToYYYYMMDD } from '@shared/time-utils'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 
 const { Title, Text } = Typography
@@ -279,9 +280,9 @@ export function ScheduleGenerator({
                           key={item.id}
                           style={{
                             padding: '8px 12px',
-                            background: '#f5f5f5',
+                            background: ThemeColor.FillSubtle,
                             borderRadius: 4,
-                            borderLeft: '3px solid #1890ff',
+                            borderLeft: `3px solid ${ThemeColor.Primary}`,
                           }}
                         >
                           <Space style={{ width: '100%', justifyContent: 'space-between' }}>
@@ -425,7 +426,7 @@ export function ScheduleGenerator({
                   hoverable
                   style={{
                     cursor: 'pointer',
-                    border: selectedOption === option.id ? '2px solid #3370ff' : undefined,
+                    border: selectedOption === option.id ? `2px solid ${ThemeColor.Primary}` : undefined,
                   }}
                   onClick={() => setSelectedOption(option.id)}
                 >
@@ -556,9 +557,9 @@ export function ScheduleGenerator({
   )
 }
 
-function getScoreColor(score: number): string {
-  if (score >= 90) return '#52c41a'
-  if (score >= 70) return '#faad14'
-  if (score >= 50) return '#ff7d00'
-  return '#ff4d4f'
+function getScoreColor(score: number): ThemeColor {
+  if (score >= 90) return ThemeColor.Success
+  if (score >= 70) return ThemeColor.AccentGold
+  if (score >= 50) return ThemeColor.Warning
+  return ThemeColor.Danger
 }

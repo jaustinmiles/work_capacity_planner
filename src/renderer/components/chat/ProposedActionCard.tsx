@@ -20,6 +20,12 @@ import {
 } from '@arco-design/web-react/icon'
 import type { AgentProposedActionEvent } from '@shared/agent-types'
 import { ProposedActionStatus } from '@shared/enums'
+import {
+  getAccentColorToken,
+  getAccentLightBorderColor,
+  type ChatAccentColorName,
+} from '../../utils/amendment-card-utils'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Text, Title } = Typography
 
@@ -63,7 +69,7 @@ function getToolIcon(toolName: string): React.ReactNode {
 /**
  * Get color for a tool name
  */
-function getToolColor(toolName: string): string {
+function getToolColor(toolName: string): ChatAccentColorName {
   switch (toolName) {
     case 'create_task':
     case 'create_workflow':
@@ -124,21 +130,21 @@ export function ProposedActionCard({
       size="small"
       style={{
         borderRadius: 8,
-        borderLeft: `3px solid var(--color-${color}-6)`,
+        borderLeft: `3px solid ${getAccentColorToken(color)}`,
         border: `1px solid ${
           isApplied
-            ? 'var(--color-success-light-4)'
+            ? ThemeColor.SuccessLightStrong
             : isRejected
-            ? 'var(--color-border-2)'
-            : `var(--color-${color}-3)`
+            ? ThemeColor.Border
+            : getAccentLightBorderColor(color)
         }`,
         borderLeftWidth: 3,
-        borderLeftColor: `var(--color-${color}-6)`,
+        borderLeftColor: getAccentColorToken(color),
         background: isApplied
-          ? 'var(--color-success-light-1)'
+          ? ThemeColor.SuccessLight
           : isRejected
-          ? 'var(--color-fill-2)'
-          : 'var(--color-bg-1)',
+          ? ThemeColor.FillMuted
+          : ThemeColor.BgPage,
         opacity: isRejected ? 0.7 : 1,
       }}
     >
@@ -159,7 +165,7 @@ export function ProposedActionCard({
           >
             AGENT
           </Tag>
-          <span style={{ color: `var(--color-${color}-6)` }}>
+          <span style={{ color: getAccentColorToken(color) }}>
             {getToolIcon(toolName)}
           </span>
           <Title heading={6} style={{ margin: 0, fontSize: 14 }}>
@@ -190,7 +196,7 @@ export function ProposedActionCard({
       </div>
 
       {/* Preview description */}
-      <Text style={{ color: 'var(--color-text-2)', fontSize: 13 }}>
+      <Text style={{ color: ThemeColor.TextSecondary, fontSize: 13 }}>
         {preview.description}
       </Text>
 

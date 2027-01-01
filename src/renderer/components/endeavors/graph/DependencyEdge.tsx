@@ -9,6 +9,7 @@
 import React, { useState } from 'react'
 import { getBezierPath } from 'reactflow'
 import type { EdgeProps } from 'reactflow'
+import { ThemeColor } from '../../../theme/theme-tokens'
 
 interface DependencyEdgeData {
   isHardBlock: boolean
@@ -40,7 +41,7 @@ export const DependencyEdge = React.memo(({
     targetPosition,
   })
 
-  const color = data?.isHardBlock ? '#F77234' : '#F7BA1E'
+  const color = data?.isHardBlock ? ThemeColor.AccentOrangeRed : ThemeColor.AccentGold
   const label = data?.isHardBlock ? 'Hard Block' : 'Soft Block'
 
   const handleDoubleClick = (e: React.MouseEvent) => {
@@ -84,7 +85,7 @@ export const DependencyEdge = React.memo(({
           <div
             style={{
               background: 'rgba(0, 0, 0, 0.75)',
-              color: '#fff',
+              color: ThemeColor.TextOnAccent,
               padding: '4px 8px',
               borderRadius: 4,
               fontSize: 11,

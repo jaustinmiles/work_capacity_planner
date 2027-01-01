@@ -6,6 +6,7 @@
 import React from 'react'
 import { Progress, Typography } from '@arco-design/web-react'
 import type { ConnectivityScore } from '@shared/decision-types'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -25,7 +26,7 @@ export function ConnectivityMeter({ connectivity }: ConnectivityMeterProps): Rea
 
   const percent = Math.min(100, Math.round(connectivity.score * 200))
   const isReady = connectivity.ready
-  const color = isReady ? '#f59e0b' : '#6366f1'
+  const color = isReady ? ThemeColor.Warning : ThemeColor.Primary
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>

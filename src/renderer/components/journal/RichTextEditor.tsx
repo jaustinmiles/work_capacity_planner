@@ -11,6 +11,7 @@
 
 import { Fragment, useEffect, useRef, type ReactNode } from 'react'
 import { Space, Button, Divider } from '@arco-design/web-react'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 interface RichTextEditorProps {
   /** Initial HTML content (written once on mount). */
@@ -67,7 +68,7 @@ export function RichTextEditor({ defaultValue, onChange, placeholder }: RichText
   return (
     <div
       style={{
-        border: '1px solid var(--color-border-2)',
+        border: `1px solid ${ThemeColor.Border}`,
         borderRadius: 8,
         overflow: 'hidden',
         display: 'flex',
@@ -79,8 +80,8 @@ export function RichTextEditor({ defaultValue, onChange, placeholder }: RichText
       <div
         style={{
           padding: '6px 8px',
-          borderBottom: '1px solid var(--color-border-2)',
-          background: 'var(--color-fill-1)',
+          borderBottom: `1px solid ${ThemeColor.Border}`,
+          background: ThemeColor.FillSubtle,
           flexShrink: 0,
         }}
       >

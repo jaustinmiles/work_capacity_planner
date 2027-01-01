@@ -5,6 +5,7 @@ import { TaskStatus } from '@shared/enums'
 import { getDatabase } from '../../services/database'
 import { useTaskStore } from '../../store/useTaskStore'
 import { logger } from '@/logger'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 
 const { TextArea } = Input
@@ -320,10 +321,10 @@ export function TaskCreationFlow({ visible, onClose, extractedTasks }: TaskCreat
                           {getStatusText(task.status)}
                         </Text>
                         {task.needsMoreInfo && task.status === 'pending' && (
-                          <IconQuestionCircle style={{ color: '#ff7d00' }} />
+                          <IconQuestionCircle style={{ color: ThemeColor.Warning }} />
                         )}
                         {task.status === 'created' && (
-                          <IconCheckCircle style={{ color: '#00b42a' }} />
+                          <IconCheckCircle style={{ color: ThemeColor.Success }} />
                         )}
                       </Space>
                     </Space>

@@ -21,6 +21,7 @@ import { WorkSettings, BlockedTime, DEFAULT_WORK_SETTINGS } from '@shared/work-s
 import { useTaskStore } from '../../store/useTaskStore'
 import { Message } from '../common/Message'
 import { ClockTimePicker } from '../common/ClockTimePicker'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Title, Text } = Typography
 const { Row, Col } = Grid
@@ -337,7 +338,7 @@ export function WorkSettingsModal({ visible, onClose }: WorkSettingsModalProps) 
         </div>
 
         {blockedTimes.length === 0 ? (
-          <Card style={{ textAlign: 'center', color: '#86909c' }}>
+          <Card style={{ textAlign: 'center', color: ThemeColor.TextTertiary }}>
             <Text type="secondary">No blocked time slots configured</Text>
           </Card>
         ) : (

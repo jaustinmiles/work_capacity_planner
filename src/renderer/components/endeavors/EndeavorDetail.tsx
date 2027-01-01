@@ -48,6 +48,7 @@ import type { EndeavorWithTasks, Task, EndeavorItem, EndeavorDependencyWithNames
 import { useEndeavorStore } from '../../store/useEndeavorStore'
 import { useTaskStore } from '../../store/useTaskStore'
 import { AddDependencyModal } from './AddDependencyModal'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Title, Text } = Typography
 
@@ -229,7 +230,7 @@ export function EndeavorDetail({ endeavorId, onBack, onOpenInWhiteboard }: Endea
                 width: 8,
                 height: 32,
                 borderRadius: 4,
-                backgroundColor: endeavor.color || 'var(--color-fill-3)',
+                backgroundColor: endeavor.color || ThemeColor.FillStrong,
               }}
             />
             <div>
@@ -271,7 +272,7 @@ export function EndeavorDetail({ endeavorId, onBack, onOpenInWhiteboard }: Endea
         </Space>
 
         {/* Progress */}
-        <Card style={{ background: 'var(--color-fill-1)' }}>
+        <Card style={{ background: ThemeColor.FillSubtle }}>
           <Space direction="vertical" style={{ width: '100%' }}>
             <Space style={{ justifyContent: 'space-between', width: '100%' }}>
               <Text bold>Progress</Text>
@@ -365,11 +366,11 @@ export function EndeavorDetail({ endeavorId, onBack, onOpenInWhiteboard }: Endea
                           <Space>
                             {dep.isHardBlock ? (
                               <Tooltip content="Hard block - prevents scheduling">
-                                <IconLock style={{ color: isBlocking ? 'var(--color-danger-6)' : 'var(--color-success-6)' }} />
+                                <IconLock style={{ color: isBlocking ? ThemeColor.Danger : ThemeColor.Success }} />
                               </Tooltip>
                             ) : (
                               <Tooltip content="Soft block - warning only">
-                                <IconExclamationCircle style={{ color: 'var(--color-warning-6)' }} />
+                                <IconExclamationCircle style={{ color: ThemeColor.Warning }} />
                               </Tooltip>
                             )}
                             <Text>
@@ -401,7 +402,7 @@ export function EndeavorDetail({ endeavorId, onBack, onOpenInWhiteboard }: Endea
                     )
                   }}
                   bordered={false}
-                  style={{ background: 'var(--color-fill-1)', borderRadius: 4, padding: 8 }}
+                  style={{ background: ThemeColor.FillSubtle, borderRadius: 4, padding: 8 }}
                 />
               </Collapse.Item>
             </Collapse>
@@ -476,7 +477,7 @@ export function EndeavorDetail({ endeavorId, onBack, onOpenInWhiteboard }: Endea
                   <List.Item.Meta
                     avatar={
                       <IconDragDotVertical
-                        style={{ color: 'var(--color-text-3)', cursor: 'grab' }}
+                        style={{ color: ThemeColor.TextTertiary, cursor: 'grab' }}
                       />
                     }
                     title={

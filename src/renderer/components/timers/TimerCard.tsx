@@ -19,6 +19,7 @@ import { formatTimerDisplay, formatTimerDuration } from '@shared/timer-types'
 import type { TimerDisplayState } from '@shared/timer-types'
 import { TIMER_DEFAULTS } from '@shared/constants'
 import { useTimerStore } from '../../store/useTimerStore'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Text, Title } = Typography
 
@@ -26,11 +27,11 @@ interface TimerCardProps {
   timer: TimerDisplayState
 }
 
-function getStatusColor(status: TimerStatus, remainingSeconds: number): string {
-  if (status === TimerStatus.Expired) return 'var(--color-danger-6)'
-  if (status === TimerStatus.Paused) return 'var(--color-warning-6)'
-  if (remainingSeconds <= TIMER_DEFAULTS.EXPIRING_SOON_MINUTES * 60) return 'var(--color-orangered-6)'
-  return 'var(--color-primary-6)'
+function getStatusColor(status: TimerStatus, remainingSeconds: number): ThemeColor {
+  if (status === TimerStatus.Expired) return ThemeColor.Danger
+  if (status === TimerStatus.Paused) return ThemeColor.Warning
+  if (remainingSeconds <= TIMER_DEFAULTS.EXPIRING_SOON_MINUTES * 60) return ThemeColor.AccentOrangeRed
+  return ThemeColor.Primary
 }
 
 function getStatusTag(status: TimerStatus): React.ReactNode {
@@ -67,7 +68,7 @@ export function TimerCard({ timer }: TimerCardProps): React.ReactElement {
       style={{
         borderRadius: 12,
         borderLeft: `4px solid ${color}`,
-        background: isExpired ? 'var(--color-danger-light-1)' : 'var(--color-bg-1)',
+        background: isExpired ? ThemeColor.DangerLight : ThemeColor.BgPage,
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>

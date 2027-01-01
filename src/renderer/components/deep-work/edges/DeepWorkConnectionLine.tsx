@@ -11,14 +11,15 @@ import { memo } from 'react'
 import { BaseEdge, getSmoothStepPath } from 'reactflow'
 import type { EdgeProps } from 'reactflow'
 import { DeepWorkEdgeType } from '@shared/deep-work-board-types'
+import { ThemeColor } from '../../../theme/theme-tokens'
 
 export interface DeepWorkConnectionLineData {
   edgeType: DeepWorkEdgeType
 }
 
 const EDGE_COLORS: Record<DeepWorkEdgeType, string> = {
-  [DeepWorkEdgeType.IntraWorkflow]: '#86909c',
-  [DeepWorkEdgeType.CrossWorkflow]: '#ff7d00',
+  [DeepWorkEdgeType.IntraWorkflow]: ThemeColor.BorderEmphasis,
+  [DeepWorkEdgeType.CrossWorkflow]: ThemeColor.Warning,
 }
 
 function DeepWorkConnectionLineInner({
@@ -32,7 +33,7 @@ function DeepWorkConnectionLineInner({
   selected,
 }: EdgeProps<DeepWorkConnectionLineData>) {
   const edgeType = data?.edgeType ?? DeepWorkEdgeType.IntraWorkflow
-  const color = selected ? '#165DFF' : EDGE_COLORS[edgeType]
+  const color = selected ? ThemeColor.Primary : EDGE_COLORS[edgeType]
 
   const [edgePath] = getSmoothStepPath({
     sourceX,
@@ -74,7 +75,7 @@ export function DeepWorkEdgeMarkers() {
           markerHeight="8"
           orient="auto-start-reverse"
         >
-          <path d="M 0 0 L 10 5 L 0 10 Z" fill="#86909c" />
+          <path d="M 0 0 L 10 5 L 0 10 Z" fill={ThemeColor.BorderEmphasis} />
         </marker>
         <marker
           id={`arrow-${DeepWorkEdgeType.CrossWorkflow}`}
@@ -85,7 +86,7 @@ export function DeepWorkEdgeMarkers() {
           markerHeight="8"
           orient="auto-start-reverse"
         >
-          <path d="M 0 0 L 10 5 L 0 10 Z" fill="#ff7d00" />
+          <path d="M 0 0 L 10 5 L 0 10 Z" fill={ThemeColor.Warning} />
         </marker>
         <marker
           id={`arrow-${DeepWorkEdgeType.IntraWorkflow}-selected`}
@@ -96,7 +97,7 @@ export function DeepWorkEdgeMarkers() {
           markerHeight="8"
           orient="auto-start-reverse"
         >
-          <path d="M 0 0 L 10 5 L 0 10 Z" fill="#165DFF" />
+          <path d="M 0 0 L 10 5 L 0 10 Z" fill={ThemeColor.Primary} />
         </marker>
         <marker
           id={`arrow-${DeepWorkEdgeType.CrossWorkflow}-selected`}
@@ -107,7 +108,7 @@ export function DeepWorkEdgeMarkers() {
           markerHeight="8"
           orient="auto-start-reverse"
         >
-          <path d="M 0 0 L 10 5 L 0 10 Z" fill="#165DFF" />
+          <path d="M 0 0 L 10 5 L 0 10 Z" fill={ThemeColor.Primary} />
         </marker>
       </defs>
     </svg>

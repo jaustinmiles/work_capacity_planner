@@ -5,6 +5,7 @@ import { useSortedUserTaskTypes } from '@renderer/store/useUserTaskTypeStore'
 import { useResponsive } from '@renderer/providers/ResponsiveProvider'
 import { getCurrentTime } from '@shared/time-provider'
 import { parseTimeString } from '@shared/time-utils'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 interface TimelineVisualizerProps {
   blocks: WorkBlock[]
@@ -200,30 +201,30 @@ export function TimelineVisualizer({
 
   const getBlockColor = (typeConfig: WorkBlock['typeConfig']) => {
     if (isSystemBlock(typeConfig)) {
-      return '#86909C' // Gray for system blocks
+      return ThemeColor.BorderEmphasis // Gray for system blocks
     }
     if (isSingleTypeBlock(typeConfig)) {
       // Use dynamic color lookup from user types
       return getTypeColor(userTypes, typeConfig.typeId)
     }
     if (isComboBlock(typeConfig)) {
-      return '#722ED1' // Purple for combo blocks
+      return ThemeColor.AccentPurple // Purple for combo blocks
     }
-    return '#86909C'
+    return ThemeColor.BorderEmphasis
   }
 
   const getMeetingColor = (type: string) => {
     switch (type) {
       case 'meeting':
-        return '#F53F3F'
+        return ThemeColor.Danger
       case 'break':
-        return '#00B42A'
+        return ThemeColor.Success
       case 'personal':
-        return '#B71DE8'
+        return ThemeColor.AccentPurple
       case 'blocked':
-        return '#86909C'
+        return ThemeColor.BorderEmphasis
       default:
-        return '#F77234'
+        return ThemeColor.AccentOrangeRed
     }
   }
 
@@ -243,7 +244,7 @@ export function TimelineVisualizer({
             textAlign: 'right',
             paddingRight: 10,
             fontSize: 12,
-            color: '#86909C',
+            color: ThemeColor.TextTertiary,
           }}
         >
           {hour.toString().padStart(2, '0')}:00
@@ -269,7 +270,7 @@ export function TimelineVisualizer({
             left: TIME_LABELS_WIDTH,
             right: 0,
             height: 1,
-            backgroundColor: '#E5E8EF',
+            backgroundColor: ThemeColor.Border,
           }}
         />,
       )
@@ -285,7 +286,7 @@ export function TimelineVisualizer({
               left: TIME_LABELS_WIDTH,
               right: 0,
               height: 1,
-              backgroundColor: '#F2F3F5',
+              backgroundColor: ThemeColor.BorderSubtle,
               borderStyle: 'dashed',
             }}
           />,
@@ -321,7 +322,7 @@ export function TimelineVisualizer({
           opacity: 0.9,
           borderRadius: 4,
           padding: '8px 12px',
-          color: 'white',
+          color: ThemeColor.TextOnAccent,
           fontSize: 12,
           boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
           cursor: 'move',
@@ -413,9 +414,9 @@ export function TimelineVisualizer({
         position: 'relative',
         height,
         overflow: 'auto',
-        backgroundColor: '#FAFBFC',
+        backgroundColor: ThemeColor.FillSubtle,
         borderRadius: 4,
-        border: '1px solid #e5e8ef',
+        border: `1px solid ${ThemeColor.Border}`,
       }}
     >
         {/* Time labels */}
@@ -453,7 +454,7 @@ export function TimelineVisualizer({
                   left: TIME_LABELS_WIDTH,
                   right: 0,
                   height: 2,
-                  backgroundColor: '#F53F3F',
+                  backgroundColor: ThemeColor.Danger,
                   zIndex: 10,
                 }}
               >
@@ -465,7 +466,7 @@ export function TimelineVisualizer({
                     width: 10,
                     height: 10,
                     borderRadius: '50%',
-                    backgroundColor: '#F53F3F',
+                    backgroundColor: ThemeColor.Danger,
                   }}
                 />
               </div>

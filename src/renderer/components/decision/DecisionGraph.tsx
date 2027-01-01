@@ -10,6 +10,7 @@ import * as d3 from 'd3'
 import type { TreeNode, TreeEdge } from '@shared/decision-types'
 import { TreeNodeType } from '@shared/enums'
 import { Typography } from '@arco-design/web-react'
+import { ThemeColor, withAlpha } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -19,13 +20,13 @@ interface DecisionGraphProps {
 }
 
 // Color scheme by node type — preserved from Decision Helper
-const COLOR_MAP: Record<string, string> = {
-  [TreeNodeType.Option]: '#6366f1',   // indigo
-  [TreeNodeType.Factor]: '#f59e0b',   // amber
-  [TreeNodeType.Question]: '#10b981', // emerald
-  [TreeNodeType.Insight]: '#ec4899',  // pink
-  [TreeNodeType.Risk]: '#ef4444',     // red
-  [TreeNodeType.Milestone]: '#8b5cf6', // violet
+const COLOR_MAP: Record<string, ThemeColor> = {
+  [TreeNodeType.Option]: ThemeColor.Primary,
+  [TreeNodeType.Factor]: ThemeColor.Warning,
+  [TreeNodeType.Question]: ThemeColor.Success,
+  [TreeNodeType.Insight]: ThemeColor.AccentMagenta,
+  [TreeNodeType.Risk]: ThemeColor.Danger,
+  [TreeNodeType.Milestone]: ThemeColor.AccentPurple,
 }
 
 const TYPE_ICONS: Record<string, string> = {
@@ -80,7 +81,7 @@ export function DecisionGraph({ tree, topic }: DecisionGraphProps): React.ReactE
       .attr('orient', 'auto')
       .append('path')
       .attr('d', 'M0,-5L10,0L0,5')
-      .attr('fill', '#4a5568')
+      .attr('fill', ThemeColor.BorderEmphasis)
 
     const g = svg.append('g')
 
@@ -111,7 +112,7 @@ export function DecisionGraph({ tree, topic }: DecisionGraphProps): React.ReactE
       .attr('class', 'link')
 
     link.append('line')
-      .attr('stroke', '#4a5568')
+      .attr('stroke', ThemeColor.BorderEmphasis)
       .attr('stroke-width', 1.5)
       .attr('stroke-opacity', 0.6)
       .attr('marker-end', 'url(#arrowhead)')
@@ -119,7 +120,7 @@ export function DecisionGraph({ tree, topic }: DecisionGraphProps): React.ReactE
     link.append('text')
       .text(d => d.label || '')
       .attr('font-size', '10px')
-      .attr('fill', '#9ca3af')
+      .attr('fill', ThemeColor.TextTertiary)
       .attr('text-anchor', 'middle')
 
     // Nodes
@@ -147,8 +148,8 @@ export function DecisionGraph({ tree, topic }: DecisionGraphProps): React.ReactE
 
     node.append('circle')
       .attr('r', d => d.type === TreeNodeType.Option ? 20 : 14)
-      .attr('fill', d => (COLOR_MAP[d.type] ?? '#6b7280') + '33')
-      .attr('stroke', d => COLOR_MAP[d.type] ?? '#6b7280')
+      .attr('fill', d => withAlpha(COLOR_MAP[d.type] ?? ThemeColor.AccentSlate, 20))
+      .attr('stroke', d => COLOR_MAP[d.type] ?? ThemeColor.AccentSlate)
       .attr('stroke-width', 2)
       .attr('filter', 'url(#glow)')
 
@@ -157,7 +158,7 @@ export function DecisionGraph({ tree, topic }: DecisionGraphProps): React.ReactE
       .attr('dy', d => d.type === TreeNodeType.Option ? 32 : 26)
       .attr('text-anchor', 'middle')
       .attr('font-size', '11px')
-      .attr('fill', 'var(--color-text-2)')
+      .attr('fill', ThemeColor.TextSecondary)
       .attr('font-weight', d => d.type === TreeNodeType.Option ? '600' : '400')
 
     // Type icon inside circle
@@ -167,7 +168,7 @@ export function DecisionGraph({ tree, topic }: DecisionGraphProps): React.ReactE
       .attr('dy', '4px')
       .attr('font-size', '12px')
       .attr('font-weight', 'bold')
-      .attr('fill', d => COLOR_MAP[d.type] ?? '#6b7280')
+      .attr('fill', d => COLOR_MAP[d.type] ?? ThemeColor.AccentSlate)
 
     // Tick
     simulation.on('tick', () => {
@@ -196,21 +197,21 @@ export function DecisionGraph({ tree, topic }: DecisionGraphProps): React.ReactE
         width: '100%',
         height: '100%',
         minHeight: 400,
-        background: 'var(--color-bg-1)',
+        background: ThemeColor.BgPage,
         borderRadius: 8,
-        border: '1px solid var(--color-border)',
+        border: `1px solid ${ThemeColor.Border}`,
         position: 'relative',
       }}
     >
       {/* Header */}
-      <div style={{ padding: '8px 12px', borderBottom: '1px solid var(--color-border)', display: 'flex', alignItems: 'center', gap: 8 }}>
+      <div style={{ padding: '8px 12px', borderBottom: `1px solid ${ThemeColor.Border}`, display: 'flex', alignItems: 'center', gap: 8 }}>
         <span style={{ fontSize: 16 }}>★</span>
         <Text bold>Decision Map</Text>
         {topic && <Text type="secondary" style={{ fontSize: 12 }}>{topic}</Text>}
       </div>
 
       {empty ? (
-        <div style={{ padding: 40, textAlign: 'center', color: 'var(--color-text-3)' }}>
+        <div style={{ padding: 40, textAlign: 'center', color: ThemeColor.TextTertiary }}>
           Start talking — your decision space will map itself here
         </div>
       ) : (
@@ -223,7 +224,7 @@ export function DecisionGraph({ tree, topic }: DecisionGraphProps): React.ReactE
           {Object.entries(COLOR_MAP).slice(0, 4).map(([type, color]) => (
             <span key={type} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
               <span style={{ width: 8, height: 8, borderRadius: '50%', background: color, display: 'inline-block' }} />
-              <span style={{ color: 'var(--color-text-3)', textTransform: 'capitalize' }}>{type}</span>
+              <span style={{ color: ThemeColor.TextTertiary, textTransform: 'capitalize' }}>{type}</span>
             </span>
           ))}
         </div>

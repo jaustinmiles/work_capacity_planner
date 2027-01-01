@@ -32,6 +32,7 @@ import { useTaskStore } from '../../store/useTaskStore'
 import { logger } from '@/logger'
 
 import 'reactflow/dist/style.css'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 // =============================================================================
 // Types
@@ -365,15 +366,15 @@ export function DeepWorkCanvas({ onConnect, onDisconnect }: DeepWorkCanvasProps)
         proOptions={{ hideAttribution: true }}
       >
         <Controls position="bottom-left" showInteractive={false} />
-        <Background variant={BackgroundVariant.Dots} gap={20} size={1} color="#e5e6eb" />
+        <Background variant={BackgroundVariant.Dots} gap={20} size={1} color={ThemeColor.Border} />
         <MiniMap
           nodeStrokeWidth={3}
           nodeColor={(node) => {
             const data = node.data as DeepWorkTaskNodeData | undefined
             if (data?.nodeWithData?.task?.completed || data?.nodeWithData?.step?.status === 'completed') {
-              return '#c9cdd4'
+              return ThemeColor.BorderStrong
             }
-            return '#165DFF'
+            return ThemeColor.Primary
           }}
           style={{ borderRadius: 8 }}
         />

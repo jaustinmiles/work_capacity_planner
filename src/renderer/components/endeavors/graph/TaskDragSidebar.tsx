@@ -14,6 +14,7 @@ import type { UserTaskType } from '@shared/user-task-types'
 import { getTypeColor, getTypeEmoji, getTypeName } from '@shared/user-task-types'
 import { formatMinutes } from '@shared/time-utils'
 import { useTaskStore } from '../../../store/useTaskStore'
+import { ThemeColor, withAlpha } from '../../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -208,7 +209,7 @@ export function TaskDragSidebar({ endeavors, userTypes }: TaskDragSidebarProps) 
           )}
         </div>
 
-        <div style={{ flexShrink: 0, paddingTop: 6, borderTop: '1px solid #e5e6eb' }}>
+        <div style={{ flexShrink: 0, paddingTop: 6, borderTop: `1px solid ${ThemeColor.Border}` }}>
           <Text type="secondary" style={{ fontSize: 10 }}>
             Drag onto an endeavor to assign
           </Text>
@@ -225,7 +226,7 @@ interface DraggableTaskItemProps {
 }
 
 function DraggableTaskItem({ task, userTypes, onDragStart }: DraggableTaskItemProps) {
-  const typeColor = task.type ? getTypeColor(userTypes, task.type) : '#808080'
+  const typeColor = task.type ? getTypeColor(userTypes, task.type) : ThemeColor.TextTertiary
   const typeEmoji = task.type ? getTypeEmoji(userTypes, task.type) : ''
   const typeName = task.type ? getTypeName(userTypes, task.type) : ''
   const stepCount = task.hasSteps && task.steps ? task.steps.length : 0
@@ -237,23 +238,23 @@ function DraggableTaskItem({ task, userTypes, onDragStart }: DraggableTaskItemPr
       style={{
         padding: '6px 8px',
         borderRadius: 6,
-        border: '1px solid #e5e6eb',
-        background: '#fff',
+        border: `1px solid ${ThemeColor.Border}`,
+        background: ThemeColor.BgSurface,
         cursor: 'grab',
         fontSize: 12,
         transition: 'box-shadow 0.15s, border-color 0.15s',
       }}
       onMouseEnter={(e) => {
         e.currentTarget.style.borderColor = typeColor
-        e.currentTarget.style.boxShadow = `0 1px 4px ${typeColor}33`
+        e.currentTarget.style.boxShadow = `0 1px 4px ${withAlpha(typeColor, 20)}`
       }}
       onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = '#e5e6eb'
+        e.currentTarget.style.borderColor = ThemeColor.Border
         e.currentTarget.style.boxShadow = 'none'
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 2 }}>
-        {task.hasSteps && <IconBranch style={{ fontSize: 11, color: '#86909c' }} />}
+        {task.hasSteps && <IconBranch style={{ fontSize: 11, color: ThemeColor.TextTertiary }} />}
         <Text style={{ fontSize: 12, fontWeight: 500 }} ellipsis>
           {task.name}
         </Text>

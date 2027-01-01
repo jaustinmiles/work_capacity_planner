@@ -8,6 +8,7 @@
 
 import React from 'react'
 import { Spin } from '@arco-design/web-react'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 interface ToolStatusIndicatorProps {
   statuses: Array<{ toolName: string; label: string; toolCallId: string }>
@@ -34,8 +35,8 @@ export function ToolStatusIndicator({ statuses }: ToolStatusIndicatorProps): Rea
             gap: 6,
             padding: '3px 10px',
             borderRadius: 12,
-            background: 'var(--color-fill-2)',
-            color: 'var(--color-text-3)',
+            background: ThemeColor.FillMuted,
+            color: ThemeColor.TextTertiary,
             fontSize: 12,
           }}
         >

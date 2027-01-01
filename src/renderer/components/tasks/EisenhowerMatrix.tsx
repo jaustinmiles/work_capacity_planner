@@ -6,6 +6,7 @@ import { Task } from '@shared/types'
 import { useContainerQuery } from '../../hooks/useContainerQuery'
 import { EisenhowerGrid } from './EisenhowerGrid'
 import { EisenhowerScatter } from './EisenhowerScatter'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Title, Text } = Typography
 
@@ -149,7 +150,7 @@ export function EisenhowerMatrix({ onAddTask }: EisenhowerMatrixProps) {
       </div>
 
       {/* Info Footer */}
-      <Card style={{ background: '#F7F8FA' }}>
+      <Card style={{ background: ThemeColor.FillSubtle }}>
         <Text type="secondary">
           Tasks are automatically categorized based on their importance and urgency scores.
           Scores of 7 or higher are considered high priority.

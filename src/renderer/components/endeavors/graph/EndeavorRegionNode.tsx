@@ -13,6 +13,7 @@ import type { NodeProps } from 'reactflow'
 import { EndeavorStatus } from '@shared/enums'
 import type { EndeavorProgress } from '@shared/types'
 import { hexToRgba } from './graph-layout-utils'
+import { ThemeColor } from '../../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -68,7 +69,7 @@ export const EndeavorRegionNode = React.memo(({ data }: NodeProps<EndeavorRegion
         }}
       >
         <Space size={8}>
-          <Text style={{ fontWeight: 600, fontSize: 14, color: '#1D2129' }}>
+          <Text style={{ fontWeight: 600, fontSize: 14, color: ThemeColor.TextPrimary }}>
             {data.label}
           </Text>
           <Tag color={STATUS_COLORS[data.status]} size="small">
@@ -80,7 +81,7 @@ export const EndeavorRegionNode = React.memo(({ data }: NodeProps<EndeavorRegion
           {data.onOpenInWhiteboard && (
             <Tooltip content="Open in Whiteboard">
               <IconMindMapping
-                style={{ fontSize: 16, cursor: 'pointer', color: '#86909c' }}
+                style={{ fontSize: 16, cursor: 'pointer', color: ThemeColor.TextTertiary }}
                 onClick={(e) => {
                   e.stopPropagation()
                   data.onOpenInWhiteboard?.(data.endeavorId)

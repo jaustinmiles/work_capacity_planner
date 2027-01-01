@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Popover, Button, Space, Typography } from '@arco-design/web-react'
 import { IconClockCircle } from '@arco-design/web-react/icon'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -42,10 +43,10 @@ function ClockFace({
   return (
     <svg width={200} height={200} style={{ cursor: 'pointer' }}>
       {/* Clock face circle */}
-      <circle cx={100} cy={100} r={95} fill="#f5f5f5" stroke="#e5e6eb" strokeWidth={2} />
+      <circle cx={100} cy={100} r={95} fill={ThemeColor.FillSubtle} stroke={ThemeColor.Border} strokeWidth={2} />
 
       {/* Center dot */}
-      <circle cx={100} cy={100} r={3} fill="#165DFF" />
+      <circle cx={100} cy={100} r={3} fill={ThemeColor.Primary} />
 
       {/* Numbers */}
       {items.map((item, index) => {
@@ -67,7 +68,7 @@ function ClockFace({
                 cx={pos.x}
                 cy={pos.y}
                 r={18}
-                fill="#165DFF"
+                fill={ThemeColor.Primary}
               />
             )}
 
@@ -81,7 +82,7 @@ function ClockFace({
               onClick={() => onChange(actualValue)}
               onMouseEnter={(e) => {
                 if (!isSelected) {
-                  e.currentTarget.setAttribute('fill', '#E8F3FF')
+                  e.currentTarget.setAttribute('fill', ThemeColor.PrimaryLight)
                 }
               }}
               onMouseLeave={(e) => {
@@ -96,7 +97,7 @@ function ClockFace({
               x={pos.x}
               y={pos.y + 5}
               textAnchor="middle"
-              fill={isSelected ? 'white' : '#1D2129'}
+              fill={isSelected ? ThemeColor.TextOnAccent : ThemeColor.TextPrimary}
               fontSize={14}
               fontWeight={isSelected ? 'bold' : 'normal'}
               style={{ pointerEvents: 'none', userSelect: 'none' }}
@@ -119,7 +120,7 @@ function ClockFace({
                 cx={pos.x}
                 cy={pos.y}
                 r={15}
-                fill="#165DFF"
+                fill={ThemeColor.Primary}
               />
             )}
 
@@ -132,7 +133,7 @@ function ClockFace({
               onClick={() => onChange(hour)}
               onMouseEnter={(e) => {
                 if (!isSelected) {
-                  e.currentTarget.setAttribute('fill', '#E8F3FF')
+                  e.currentTarget.setAttribute('fill', ThemeColor.PrimaryLight)
                 }
               }}
               onMouseLeave={(e) => {
@@ -146,7 +147,7 @@ function ClockFace({
               x={pos.x}
               y={pos.y + 4}
               textAnchor="middle"
-              fill={isSelected ? 'white' : '#86909C'}
+              fill={isSelected ? ThemeColor.TextOnAccent : ThemeColor.TextTertiary}
               fontSize={12}
               style={{ pointerEvents: 'none', userSelect: 'none' }}
             >
@@ -171,7 +172,7 @@ function ClockFace({
             y1={100}
             x2={endX}
             y2={endY}
-            stroke="#165DFF"
+            stroke={ThemeColor.Primary}
             strokeWidth={2}
             strokeLinecap="round"
           />

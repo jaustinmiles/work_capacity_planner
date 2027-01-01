@@ -51,6 +51,7 @@ import { useSchedulerStore } from './store/useSchedulerStore'
 import { connectStores } from './store/storeConnector'
 import { getDatabase } from './services/database'
 import { logger } from '@/logger'
+import { ThemeColor } from './theme/theme-tokens'
 
 
 const { Header, Sider, Content } = Layout
@@ -508,7 +509,7 @@ function AppContent() {
             }
             trigger={null}
             style={{
-              background: '#fff',
+              background: ThemeColor.BgSurface,
               boxShadow: '2px 0 8px rgba(0,0,0,0.1)',
               overflow: 'hidden',
               // Fully hide on mobile when collapsed
@@ -524,7 +525,7 @@ function AppContent() {
           >
             <div style={{
               padding: '16px',
-              borderBottom: '1px solid #E5E8EF',
+              borderBottom: `1px solid ${ThemeColor.Border}`,
               display: 'flex',
               alignItems: 'center',
               gap: 12,
@@ -541,7 +542,7 @@ function AppContent() {
                 }}
               />
               {!sidebarCollapsed && (
-                <Title heading={5} style={{ margin: 0, color: '#1D2129', flex: 1 }}>
+                <Title heading={5} style={{ margin: 0, color: ThemeColor.TextPrimary, flex: 1 }}>
                   Work Capacity
                 </Title>
               )}
@@ -575,8 +576,8 @@ function AppContent() {
             transition: 'margin-right 0.2s ease',
           }}>
             <Header style={{
-              background: '#FAFBFC',
-              borderBottom: '1px solid #E5E8EF',
+              background: ThemeColor.FillSubtle,
+              borderBottom: `1px solid ${ThemeColor.Border}`,
               padding: '0 24px',
               height: 64,
               display: 'flex',
@@ -742,7 +743,7 @@ function AppContent() {
 
             <Content style={{
               padding: isFullCanvasMode ? 0 : (screenWidth < 768 ? 12 : 24),
-              background: '#F7F8FA',
+              background: ThemeColor.FillSubtle,
               overflow: isFullCanvasMode ? 'hidden' : 'auto',
               minWidth: 320, // CRITICAL FIX: Prevent extreme narrowing causing text breaking
               flex: 1, // Take remaining space
@@ -913,7 +914,7 @@ function AppContent() {
                             <div style={{
                               textAlign: 'center',
                               padding: '60px 20px',
-                              color: '#86909c',
+                              color: ThemeColor.TextTertiary,
                             }}>
                               <Typography.Text>
                                 No workflows yet. Click &quot;Add Sequenced Task&quot; to create your first workflow.

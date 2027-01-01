@@ -20,6 +20,7 @@ import { logger } from '@/logger'
 import { useSortedUserTaskTypes } from '../../../store/useUserTaskTypeStore'
 import { useDeepWorkBoardStore } from '../../../store/useDeepWorkBoardStore'
 import { useTaskStore } from '../../../store/useTaskStore'
+import { ThemeColor, withAlpha } from '../../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -77,7 +78,7 @@ function DeepWorkTaskNodeInner({ data, selected }: NodeProps<DeepWorkTaskNodeDat
         minWidth: 180,
         maxWidth: 260,
         boxShadow: selected
-          ? '0 0 0 2px #165DFF'
+          ? `0 0 0 2px ${ThemeColor.Primary}`
           : status === DeepWorkNodeStatus.Active
             ? '0 0 12px rgba(0, 180, 42, 0.4)'
             : '0 1px 4px rgba(0, 0, 0, 0.08)',
@@ -94,13 +95,13 @@ function DeepWorkTaskNodeInner({ data, selected }: NodeProps<DeepWorkTaskNodeDat
 
       {/* Status icon in top-right */}
       {status === DeepWorkNodeStatus.Completed && (
-        <IconCheck style={{ position: 'absolute', top: 6, right: 8, color: '#86909c', fontSize: 14 }} />
+        <IconCheck style={{ position: 'absolute', top: 6, right: 8, color: ThemeColor.TextTertiary, fontSize: 14 }} />
       )}
       {status === DeepWorkNodeStatus.Blocked && (
-        <IconLock style={{ position: 'absolute', top: 6, right: 8, color: '#f53f3f', fontSize: 14 }} />
+        <IconLock style={{ position: 'absolute', top: 6, right: 8, color: ThemeColor.Danger, fontSize: 14 }} />
       )}
       {status === DeepWorkNodeStatus.Waiting && (
-        <IconClockCircle style={{ position: 'absolute', top: 6, right: 8, color: '#ff7d00', fontSize: 14 }} />
+        <IconClockCircle style={{ position: 'absolute', top: 6, right: 8, color: ThemeColor.Warning, fontSize: 14 }} />
       )}
 
       {/* Delete button (hover-only, standalone tasks only) */}
@@ -154,7 +155,7 @@ function DeepWorkTaskNodeInner({ data, selected }: NodeProps<DeepWorkTaskNodeDat
           fontSize: 13,
           lineHeight: '18px',
           textDecoration: styles.textDecoration,
-          color: status === DeepWorkNodeStatus.Completed ? '#86909c' : '#1d2129',
+          color: status === DeepWorkNodeStatus.Completed ? ThemeColor.TextTertiary : ThemeColor.TextPrimary,
           marginBottom: 6,
           paddingLeft: showDeleteButton ? 20 : 0,
           paddingRight: 20,
@@ -173,9 +174,9 @@ function DeepWorkTaskNodeInner({ data, selected }: NodeProps<DeepWorkTaskNodeDat
           <Tag
             size="small"
             style={{
-              backgroundColor: `${typeColor}20`,
+              backgroundColor: withAlpha(typeColor, 13),
               color: typeColor,
-              border: `1px solid ${typeColor}40`,
+              border: `1px solid ${withAlpha(typeColor, 25)}`,
               fontSize: 11,
               lineHeight: '16px',
               padding: '0 4px',
@@ -187,14 +188,14 @@ function DeepWorkTaskNodeInner({ data, selected }: NodeProps<DeepWorkTaskNodeDat
 
         {/* Duration badge */}
         {duration > 0 && (
-          <Text style={{ fontSize: 11, color: '#86909c' }}>
+          <Text style={{ fontSize: 11, color: ThemeColor.TextTertiary }}>
             {formatMinutes(duration)}
           </Text>
         )}
 
         {/* Step indicator */}
         {nodeWithData.step && (
-          <Text style={{ fontSize: 10, color: '#c9cdd4' }}>
+          <Text style={{ fontSize: 10, color: ThemeColor.TextDisabled }}>
             Step
           </Text>
         )}
@@ -206,8 +207,8 @@ function DeepWorkTaskNodeInner({ data, selected }: NodeProps<DeepWorkTaskNodeDat
 const handleStyle: React.CSSProperties = {
   width: 8,
   height: 8,
-  background: '#c9cdd4',
-  border: '2px solid #fff',
+  background: ThemeColor.BorderStrong,
+  border: `2px solid ${ThemeColor.BgSurface}`,
   borderRadius: '50%',
 }
 

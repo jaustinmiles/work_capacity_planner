@@ -19,27 +19,28 @@ import { usePomodoroStore, usePomodoroTimer, usePomodoroSettings } from '../../s
 import { BreakActivityModal } from './BreakActivityModal'
 import { NextTaskModal } from './NextTaskModal'
 import { logger } from '@/logger'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
 interface PhaseStyle {
   label: string
-  color: string
-  bgColor: string
-  borderColor: string
+  color: ThemeColor
+  bgColor: ThemeColor
+  borderColor: ThemeColor
 }
 
-const DEFAULT_PHASE_STYLE: PhaseStyle = { label: 'Work', color: '#1890ff', bgColor: '#e6f7ff', borderColor: '#91d5ff' }
+const DEFAULT_PHASE_STYLE: PhaseStyle = { label: 'Work', color: ThemeColor.Primary, bgColor: ThemeColor.PrimaryLight, borderColor: ThemeColor.PrimaryLightBorder }
 
 const PHASE_CONFIG: Record<string, PhaseStyle> = {
   [PomodoroPhase.Work]: DEFAULT_PHASE_STYLE,
-  [PomodoroPhase.ShortBreak]: { label: 'Short Break', color: '#52c41a', bgColor: '#f6ffed', borderColor: '#b7eb8f' },
-  [PomodoroPhase.LongBreak]: { label: 'Long Break', color: '#722ed1', bgColor: '#f9f0ff', borderColor: '#d3adf7' },
-  [PomodoroPhase.Paused]: { label: 'Paused', color: '#faad14', bgColor: '#fffbe6', borderColor: '#ffe58f' },
-  [PomodoroPhase.Completed]: { label: 'Completed', color: '#8c8c8c', bgColor: '#f7f8fa', borderColor: '#d9d9d9' },
+  [PomodoroPhase.ShortBreak]: { label: 'Short Break', color: ThemeColor.Success, bgColor: ThemeColor.SuccessLight, borderColor: ThemeColor.SuccessLightBorder },
+  [PomodoroPhase.LongBreak]: { label: 'Long Break', color: ThemeColor.AccentPurple, bgColor: ThemeColor.AccentPurpleLight, borderColor: ThemeColor.AccentPurpleBorder },
+  [PomodoroPhase.Paused]: { label: 'Paused', color: ThemeColor.Warning, bgColor: ThemeColor.WarningLight, borderColor: ThemeColor.WarningLightBorder },
+  [PomodoroPhase.Completed]: { label: 'Completed', color: ThemeColor.TextTertiary, bgColor: ThemeColor.FillSubtle, borderColor: ThemeColor.BorderStrong },
 }
 
-const IDLE_STYLE: PhaseStyle = { label: 'Pomodoro', color: '#e8453c', bgColor: '#fff2f0', borderColor: '#ffccc7' }
+const IDLE_STYLE: PhaseStyle = { label: 'Pomodoro', color: ThemeColor.Danger, bgColor: ThemeColor.DangerLight, borderColor: ThemeColor.DangerLightBorder }
 
 export function PomodoroTimer() {
   const timerState = usePomodoroTimer()
@@ -152,7 +153,7 @@ export function PomodoroTimer() {
           <Button
             long
             type="primary"
-            style={{ background: '#52c41a', borderColor: '#52c41a' }}
+            style={{ background: ThemeColor.Success, borderColor: ThemeColor.Success }}
             onClick={() => transitionToBreak()}
           >
             Start Break ({settings.shortBreakMinutes} min)

@@ -20,6 +20,7 @@ import { TaskStatus, NextScheduledItemType, NotificationType, UnifiedScheduleIte
 import { isItemStartable } from '@shared/next-task-validation'
 import { processCompletion } from '@shared/task-completion-processor'
 import { logger } from '@/logger'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -271,15 +272,15 @@ export function StartNextTaskWidget(): ReactElement {
   return (
     <>
       <div style={{
-        background: 'var(--color-primary-light-1)',
+        background: ThemeColor.PrimaryLight,
         padding: 10,
         borderRadius: 6,
-        border: '1px solid var(--color-primary-light-3)',
+        border: `1px solid ${ThemeColor.PrimaryLightBorder}`,
         overflow: 'hidden',
       }}>
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-          <Text style={{ fontWeight: 600, color: 'var(--color-primary-6)', fontSize: 13 }}>
+          <Text style={{ fontWeight: 600, color: ThemeColor.Primary, fontSize: 13 }}>
             {activeSession ? (activeSession.isPaused ? '⏸ Paused' : '▶ Working') : '🚀 Next Task'}
           </Text>
           {!activeSession && (

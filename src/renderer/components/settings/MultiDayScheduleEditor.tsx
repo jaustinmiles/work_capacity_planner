@@ -29,6 +29,7 @@ import { logger } from '@/logger'
 import { getCurrentTime } from '@shared/time-provider'
 import { useWorkPatternStore } from '../../store/useWorkPatternStore'
 import { useResponsive } from '../../providers/ResponsiveProvider'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 
 dayjs.extend(isSameOrBefore)
@@ -395,7 +396,7 @@ export function MultiDayScheduleEditor({ visible, onClose: _onClose, onSave }: M
           justifyContent: 'space-between',
           padding: '12px 16px',
           marginBottom: 12,
-          background: 'var(--color-bg-2)',
+          background: ThemeColor.BgSurface,
           borderRadius: 8,
         }}
       >
@@ -456,7 +457,7 @@ export function MultiDayScheduleEditor({ visible, onClose: _onClose, onSave }: M
                 <Menu.Item key="apply-all" disabled={!hasBlocks}>All days in range</Menu.Item>
               </Menu.SubMenu>
               <Menu.Item key="clear" className="arco-menu-danger">
-                <IconDelete style={{ marginRight: 8, color: 'var(--color-danger-6)' }} />Clear All Future
+                <IconDelete style={{ marginRight: 8, color: ThemeColor.Danger }} />Clear All Future
               </Menu.Item>
             </Menu>
           }

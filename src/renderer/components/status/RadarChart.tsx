@@ -13,6 +13,7 @@
 import React, { useMemo } from 'react'
 import { Typography, Space, Progress } from '@arco-design/web-react'
 import { useContainerQuery } from '../../hooks/useContainerQuery'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -98,12 +99,18 @@ export function generatePolygonPoints(
 }
 
 /**
+ * Neutral gray for the averaged radar fill when no valid type color exists. Kept as hex
+ * (not a ThemeColor) because getAverageColor does hex arithmetic on it; matches getTypeColor's fallback.
+ */
+const FALLBACK_DATA_COLOR = '#808080'
+
+/**
  * Calculate average color from array of hex colors
  * Used for the fill color of the radar polygon
  */
 export function getAverageColor(colors: string[]): string {
-  if (colors.length === 0) return '#808080'
-  if (colors.length === 1) return colors[0] ?? '#808080'
+  if (colors.length === 0) return FALLBACK_DATA_COLOR
+  if (colors.length === 1) return colors[0] ?? FALLBACK_DATA_COLOR
 
   let r = 0, g = 0, b = 0
   let validCount = 0
@@ -118,7 +125,7 @@ export function getAverageColor(colors: string[]): string {
     }
   })
 
-  if (validCount === 0) return '#808080'
+  if (validCount === 0) return FALLBACK_DATA_COLOR
 
   r = Math.round(r / validCount)
   g = Math.round(g / validCount)
@@ -202,7 +209,7 @@ function RadarGrid({ levels, maxRadius, centerX, centerY, vertexCount }: GridPro
           cy={centerY}
           r={radius}
           fill="none"
-          stroke="#e5e5e5"
+          stroke={ThemeColor.Border}
           strokeWidth={1}
           strokeDasharray={i < levels ? '4,4' : undefined}
         />,
@@ -222,7 +229,7 @@ function RadarGrid({ levels, maxRadius, centerX, centerY, vertexCount }: GridPro
           y1={centerY}
           x2={pos.x}
           y2={pos.y}
-          stroke="#e5e5e5"
+          stroke={ThemeColor.Border}
           strokeWidth={1}
         />,
       )
@@ -274,7 +281,7 @@ function RadarLabels({ data, maxRadius, centerX, centerY, fontSize }: LabelsProp
           textAnchor={textAnchor}
           dy={dy}
           fontSize={fontSize}
-          fill="#4E5969"
+          fill={ThemeColor.TextSecondary}
         >
           {point.emoji} {point.label}
         </text>
@@ -370,7 +377,7 @@ export function RadarChart({
   // Calculate fill color (average of all colors with values > 0)
   const fillColor = useMemo(() => {
     const activeColors = data.filter(d => d.value > 0).map(d => d.color)
-    return activeColors.length > 0 ? getAverageColor(activeColors) : '#808080'
+    return activeColors.length > 0 ? getAverageColor(activeColors) : FALLBACK_DATA_COLOR
   }, [data])
 
   // Generate vertex dots for each data point
@@ -386,7 +393,7 @@ export function RadarChart({
             cy={pos.y}
             r={4}
             fill={point.color}
-            stroke="#fff"
+            stroke={ThemeColor.BgSurface}
             strokeWidth={2}
             style={{ transition: 'cx 0.3s ease-out, cy 0.3s ease-out' }}
           />

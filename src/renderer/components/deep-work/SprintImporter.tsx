@@ -18,6 +18,7 @@ import { getDatabase } from '../../services/database'
 import { logger } from '@/logger'
 import type { DeepWorkNodeWithData } from '@shared/deep-work-board-types'
 import { calculateGridPosition } from '@shared/deep-work-node-utils'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -249,9 +250,9 @@ export function SprintImporter({ visible, onClose }: SprintImporterProps) {
                     alignItems: 'center',
                     gap: 8,
                     padding: '8px 12px',
-                    borderBottom: '1px solid #f2f3f5',
+                    borderBottom: `1px solid ${ThemeColor.BorderSubtle}`,
                     cursor: 'pointer',
-                    background: selectedIds.has(candidate.id) ? '#f0f5ff' : 'transparent',
+                    background: selectedIds.has(candidate.id) ? ThemeColor.PrimaryLight : 'transparent',
                     borderRadius: 4,
                   }}
                 >
@@ -273,7 +274,7 @@ export function SprintImporter({ visible, onClose }: SprintImporterProps) {
                       {candidate.name}
                     </Text>
                     {candidate.workflowName && (
-                      <Text style={{ fontSize: 11, color: '#86909c' }}>
+                      <Text style={{ fontSize: 11, color: ThemeColor.TextTertiary }}>
                         {candidate.workflowName}
                       </Text>
                     )}
@@ -284,7 +285,7 @@ export function SprintImporter({ visible, onClose }: SprintImporterProps) {
                       <Tag size="small" color="arcoblue">{typeName}</Tag>
                     )}
                     {candidate.duration > 0 && (
-                      <Text style={{ fontSize: 11, color: '#86909c', whiteSpace: 'nowrap' }}>
+                      <Text style={{ fontSize: 11, color: ThemeColor.TextTertiary, whiteSpace: 'nowrap' }}>
                         {formatMinutes(candidate.duration)}
                       </Text>
                     )}

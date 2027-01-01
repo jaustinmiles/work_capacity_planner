@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 /**
  * Lightweight, secure markdown renderer for AI responses.
@@ -108,7 +109,7 @@ function parseInlineMarkdown(text: string, keyPrefix: string): React.ReactNode[]
         <code
           key={getKey()}
           style={{
-            backgroundColor: 'var(--color-fill-2)',
+            backgroundColor: ThemeColor.FillMuted,
             padding: '2px 6px',
             borderRadius: 3,
             fontFamily: 'monospace',
@@ -152,7 +153,7 @@ function parseInlineMarkdown(text: string, keyPrefix: string): React.ReactNode[]
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: 'var(--color-primary-6)' }}
+            style={{ color: ThemeColor.Primary }}
           >
             {linkText}
           </a>,
@@ -361,7 +362,7 @@ function renderBlock(block: ParsedBlock, index: number): React.ReactNode {
         <pre
           key={key}
           style={{
-            backgroundColor: 'var(--color-fill-2)',
+            backgroundColor: ThemeColor.FillMuted,
             padding: 12,
             borderRadius: 6,
             overflow: 'auto',
@@ -434,10 +435,10 @@ function renderBlock(block: ParsedBlock, index: number): React.ReactNode {
                     key={`${key}-header-${headerIndex}`}
                     style={{
                       padding: '8px 12px',
-                      borderBottom: '2px solid var(--color-border-2)',
+                      borderBottom: `2px solid ${ThemeColor.Border}`,
                       textAlign: 'left',
                       fontWeight: 600,
-                      backgroundColor: 'var(--color-fill-1)',
+                      backgroundColor: ThemeColor.FillSubtle,
                     }}
                   >
                     {parseInlineMarkdown(header, `${key}-header-${headerIndex}`)}
@@ -453,7 +454,7 @@ function renderBlock(block: ParsedBlock, index: number): React.ReactNode {
                       key={`${key}-row-${rowIndex}-cell-${cellIndex}`}
                       style={{
                         padding: '8px 12px',
-                        borderBottom: '1px solid var(--color-border-1)',
+                        borderBottom: `1px solid ${ThemeColor.BorderSubtle}`,
                       }}
                     >
                       {parseInlineMarkdown(cell, `${key}-row-${rowIndex}-cell-${cellIndex}`)}

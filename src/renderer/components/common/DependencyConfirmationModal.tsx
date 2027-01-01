@@ -23,6 +23,7 @@ import {
   IconClose,
 } from '@arco-design/web-react/icon'
 import type { DependencyResolutionReport } from '@shared/dependency-resolver'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Title, Text } = Typography
 
@@ -93,7 +94,7 @@ export function DependencyConfirmationModal({
       onCancel={onClose}
       title={
         <Space>
-          <IconExclamationCircle style={{ color: 'var(--color-warning-6)' }} />
+          <IconExclamationCircle style={{ color: ThemeColor.Warning }} />
           <span>Confirm Dependencies for &ldquo;{stepName}&rdquo;</span>
         </Space>
       }
@@ -141,7 +142,7 @@ export function DependencyConfirmationModal({
                   <List.Item
                     key={item.ref}
                     style={{
-                      background: 'var(--color-fill-1)',
+                      background: ThemeColor.FillSubtle,
                       borderRadius: 8,
                       padding: 16,
                       marginBottom: 8,
@@ -169,7 +170,7 @@ export function DependencyConfirmationModal({
                         {/* Best match */}
                         <Radio value={item.resolvedId}>
                           <Space>
-                            <IconCheckCircle style={{ color: 'var(--color-success-6)' }} />
+                            <IconCheckCircle style={{ color: ThemeColor.Success }} />
                             <Text>{result?.resolvedName || item.resolvedId}</Text>
                             <Tag size="small" color="arcoblue">Best match</Tag>
                           </Space>
@@ -190,7 +191,7 @@ export function DependencyConfirmationModal({
                         {/* Skip option */}
                         <Radio value={null}>
                           <Space>
-                            <IconClose style={{ color: 'var(--color-text-3)' }} />
+                            <IconClose style={{ color: ThemeColor.TextTertiary }} />
                             <Text type="secondary">Skip this dependency</Text>
                           </Space>
                         </Radio>
@@ -214,7 +215,7 @@ export function DependencyConfirmationModal({
                 render={(item) => (
                   <List.Item key={item.ref}>
                     <Space>
-                      <IconCheckCircle style={{ color: 'var(--color-success-6)' }} />
+                      <IconCheckCircle style={{ color: ThemeColor.Success }} />
                       <Text>&ldquo;{item.ref}&rdquo; → matched with {Math.round(item.confidence * 100)}% confidence</Text>
                     </Space>
                   </List.Item>

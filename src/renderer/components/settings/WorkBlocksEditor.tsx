@@ -43,6 +43,7 @@ import { useResponsive } from '../../providers/ResponsiveProvider'
 import { Message } from '../common/Message'
 import { ClockTimePicker } from '../common/ClockTimePicker'
 import { TimelineVisualizer } from '../schedule/TimelineVisualizer'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 
 const { Text } = Typography
@@ -384,7 +385,7 @@ export function WorkBlocksEditor({
                   alignItems: 'center',
                   gap: 6,
                   padding: '6px 8px',
-                  background: 'var(--color-fill-1)',
+                  background: ThemeColor.FillSubtle,
                   borderRadius: 6,
                   flexWrap: 'wrap',
                 }}
@@ -396,7 +397,7 @@ export function WorkBlocksEditor({
                     onChange={(value) => handleUpdateBlock(block.id, { startTime: value })}
                     style={{ width: 70 }}
                   />
-                  <span style={{ color: 'var(--color-text-4)', fontSize: 12 }}>→</span>
+                  <span style={{ color: ThemeColor.TextDisabled, fontSize: 12 }}>→</span>
                   <ClockTimePicker
                     value={block.endTime}
                     onChange={(value) => handleUpdateBlock(block.id, { endTime: value })}

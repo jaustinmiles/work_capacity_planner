@@ -37,6 +37,7 @@ import {
 import { UserTaskType } from '@/shared/user-task-types'
 import { Message } from '../common/Message'
 import { logger } from '@/logger'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Title, Text } = Typography
 const { Row, Col } = Grid
@@ -242,7 +243,7 @@ export function TaskTypeManager({ embedded = false, onTypesChange }: TaskTypeMan
               onClick={() => form.setFieldValue(TypeFormFields.color, color)}
               style={{
                 backgroundColor: color,
-                border: form.getFieldValue(TypeFormFields.color) === color ? '3px solid #000' : '1px solid #ccc',
+                border: form.getFieldValue(TypeFormFields.color) === color ? `3px solid ${ThemeColor.TextPrimary}` : `1px solid ${ThemeColor.BorderStrong}`,
                 width: 32,
                 height: 32,
                 padding: 0,
@@ -250,7 +251,7 @@ export function TaskTypeManager({ embedded = false, onTypesChange }: TaskTypeMan
               }}
             >
               {form.getFieldValue(TypeFormFields.color) === color && (
-                <IconCheck style={{ color: '#fff' }} />
+                <IconCheck style={{ color: ThemeColor.TextOnAccent }} />
               )}
             </Button>
           ))}
@@ -313,7 +314,7 @@ export function TaskTypeManager({ embedded = false, onTypesChange }: TaskTypeMan
               padding: '12px 16px',
               borderLeft: `4px solid ${type.color}`,
               marginBottom: 8,
-              backgroundColor: '#fafafa',
+              backgroundColor: ThemeColor.FillSubtle,
               borderRadius: 4,
             }}
             actions={[
@@ -343,7 +344,7 @@ export function TaskTypeManager({ embedded = false, onTypesChange }: TaskTypeMan
                   <Tag
                     style={{
                       backgroundColor: type.color,
-                      color: '#fff',
+                      color: ThemeColor.TextOnAccent,
                       border: 'none',
                     }}
                   >

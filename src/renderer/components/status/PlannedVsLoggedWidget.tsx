@@ -2,6 +2,7 @@ import { ReactElement } from 'react'
 import { Space, Typography, Tag, Progress } from '@arco-design/web-react'
 import { formatMinutes } from '@shared/time-utils'
 import { UserTaskType } from '@shared/user-task-types'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -40,7 +41,7 @@ export function PlannedVsLoggedWidget({
   isCompact = false,
 }: PlannedVsLoggedWidgetProps): ReactElement {
   return (
-    <div style={{ background: '#f5f5f5', padding: '12px', borderRadius: '4px' }}>
+    <div style={{ background: ThemeColor.FillSubtle, padding: '12px', borderRadius: '4px' }}>
       <Space direction="vertical" style={{ width: '100%' }} size="small">
         <Text style={{ fontWeight: 600 }}>
           {isCompact ? 'Capacity vs Logged' : 'Planned vs Logged Today'}
@@ -66,7 +67,7 @@ export function PlannedVsLoggedWidget({
                     <Tag
                       style={{
                         backgroundColor: taskType.color,
-                        color: '#fff',
+                        color: ThemeColor.TextOnAccent,
                         border: 'none',
                         fontSize: '11px',
                       }}
@@ -87,9 +88,9 @@ export function PlannedVsLoggedWidget({
                   size="small"
                   color={
                     hasUnplannedWork
-                      ? '#ff7d00' // Orange warning for unplanned work
+                      ? ThemeColor.Warning // Orange warning for unplanned work
                       : progress >= 100
-                        ? '#00b42a' // Green for complete
+                        ? ThemeColor.Success // Green for complete
                         : taskType.color
                   }
                   style={{ marginTop: 2 }}
@@ -111,12 +112,12 @@ export function PlannedVsLoggedWidget({
         </Space>
 
         {/* Totals row */}
-        <div style={{ borderTop: '1px solid #e5e5e5', marginTop: 8, paddingTop: 8 }}>
+        <div style={{ borderTop: `1px solid ${ThemeColor.Border}`, marginTop: 8, paddingTop: 8 }}>
           <Space style={{ width: '100%', justifyContent: 'space-between', flexWrap: 'wrap', gap: 4 }}>
-            <Text style={{ fontWeight: 600, color: '#1D2129' }}>
+            <Text style={{ fontWeight: 600, color: ThemeColor.TextPrimary }}>
               {isCompact ? 'Total' : 'Logged / Planned'}
             </Text>
-            <Text style={{ fontWeight: 600, color: '#1D2129' }}>
+            <Text style={{ fontWeight: 600, color: ThemeColor.TextPrimary }}>
               {formatMinutes(accumulatedTotal)}
               {!isCompact && ` / ${formatMinutes(totalPlannedMinutes + meetingMinutes)}`}
             </Text>

@@ -11,6 +11,7 @@ import { Card, Typography, Space, Tag } from '@arco-design/web-react'
 import { IconDragDotVertical, IconClockCircle, IconBranch } from '@arco-design/web-react/icon'
 import type { Task, Endeavor } from '@shared/types'
 import { useSortedUserTaskTypes } from '../../store/useUserTaskTypeStore'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -50,9 +51,9 @@ export function SprintTaskCard({ task, isDragging = false, endeavors }: SprintTa
 
   // Priority color based on importance × urgency
   const priorityScore = task.importance * task.urgency
-  const priorityColor = priorityScore >= 64 ? '#F53F3F' :
-    priorityScore >= 36 ? '#FF7D00' :
-    '#00B42A'
+  const priorityColor = priorityScore >= 64 ? ThemeColor.Danger :
+    priorityScore >= 36 ? ThemeColor.Warning :
+    ThemeColor.Success
 
   return (
     <div ref={setNodeRef} style={style}>
@@ -62,7 +63,7 @@ export function SprintTaskCard({ task, isDragging = false, endeavors }: SprintTa
           marginBottom: 8,
           cursor: 'grab',
           borderLeft: `3px solid ${priorityColor}`,
-          background: isDragging ? '#F7F8FA' : '#FFFFFF',
+          background: isDragging ? ThemeColor.FillSubtle : ThemeColor.BgSurface,
         }}
         bodyStyle={{ padding: '10px 12px' }}
       >
@@ -73,7 +74,7 @@ export function SprintTaskCard({ task, isDragging = false, endeavors }: SprintTa
             {...listeners}
             style={{
               cursor: 'grab',
-              color: '#C9CDD4',
+              color: ThemeColor.TextDisabled,
               display: 'flex',
               alignItems: 'center',
               paddingTop: 2,

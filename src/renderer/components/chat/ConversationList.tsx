@@ -13,6 +13,7 @@ import { Conversation } from '@shared/conversation-types'
 import { ConversationId } from '@shared/id-types'
 import dayjs from 'dayjs'
 import relativeTime from 'dayjs/plugin/relativeTime'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 dayjs.extend(relativeTime)
 
@@ -95,7 +96,7 @@ export function ConversationList(): React.ReactElement {
             style={{
               padding: '12px 16px',
               cursor: 'pointer',
-              borderBottom: '1px solid var(--color-border)',
+              borderBottom: `1px solid ${ThemeColor.Border}`,
             }}
             onClick={() => handleSelect(conversation)}
             actions={[
@@ -133,7 +134,7 @@ export function ConversationList(): React.ReactElement {
                     display: 'flex',
                     alignItems: 'center',
                     gap: 8,
-                    color: 'var(--color-text-3)',
+                    color: ThemeColor.TextTertiary,
                     fontSize: 12,
                   }}
                 >

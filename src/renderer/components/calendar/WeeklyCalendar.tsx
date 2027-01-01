@@ -11,6 +11,7 @@ import { DailyScheduleView } from '../schedule/DailyScheduleView'
 import dayjs from 'dayjs'
 import { dateToYYYYMMDD } from '@shared/time-utils'
 import { minutesBetween } from '../../utils/dateUtils'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 
 const { Title, Text } = Typography
@@ -117,16 +118,16 @@ export function WeeklyCalendar() {
       <div style={{
         padding: '4px',
         height: '100%',
-        background: isToday ? '#E8F3FF' :
-                   isPast ? '#F5F5F5' :
-                   isWeekend ? '#FAFAFA' : 'transparent',
+        background: isToday ? ThemeColor.PrimaryLight :
+                   isPast ? ThemeColor.FillMuted :
+                   isWeekend ? ThemeColor.FillSubtle : 'transparent',
         borderRadius: '4px',
         opacity: isPast && !isToday ? 0.7 : 1,
       }}>
         <div style={{
           fontSize: 16,
           fontWeight: isToday ? 600 : 400,
-          color: isWeekend ? '#86909C' : undefined,
+          color: isWeekend ? ThemeColor.TextTertiary : undefined,
         }}>
           {currentDate.date()}
         </div>
@@ -160,7 +161,7 @@ export function WeeklyCalendar() {
                 </Space>
               }
               value={`${focusedHours}h ${focusedMins > 0 ? `${focusedMins}m` : ''}`}
-              style={{ color: '#165DFF' }}
+              style={{ color: ThemeColor.Primary }}
             />
           </Col>
           <Col xs={24} sm={12} md={8}>
@@ -172,7 +173,7 @@ export function WeeklyCalendar() {
                 </Space>
               }
               value={`${adminHours}h ${adminMins > 0 ? `${adminMins}m` : ''}`}
-              style={{ color: '#00B42A' }}
+              style={{ color: ThemeColor.Success }}
             />
           </Col>
           <Col xs={24} sm={24} md={8}>
@@ -185,7 +186,7 @@ export function WeeklyCalendar() {
               }
               value={daysNeeded}
               suffix="days"
-              style={{ color: '#FF7D00' }}
+              style={{ color: ThemeColor.Warning }}
             />
           </Col>
         </Row>
@@ -213,12 +214,12 @@ export function WeeklyCalendar() {
                   key={task.id}
                   style={{
                     padding: '12px',
-                    background: daysUntil <= 1 ? '#FFF7E8' : '#F5F5F5',
+                    background: daysUntil <= 1 ? ThemeColor.WarningLight : ThemeColor.FillSubtle,
                     borderRadius: 6,
                     borderLeft: `3px solid ${
-                      daysUntil <= 1 ? '#FF7D00' :
-                      daysUntil <= 3 ? '#FAAD14' :
-                      '#52C41A'
+                      daysUntil <= 1 ? ThemeColor.Warning :
+                      daysUntil <= 3 ? ThemeColor.AccentGold :
+                      ThemeColor.Success
                     }`,
                   }}
                 >
@@ -289,13 +290,13 @@ export function WeeklyCalendar() {
                   panel
                   panelWidth={300}
                   style={{
-                    background: '#fff',
+                    background: ThemeColor.BgSurface,
                     borderRadius: '8px',
                     fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
                   }}
                 />
 
-                <div style={{ marginTop: 16, padding: 16, background: '#F7F8FA', borderRadius: 8 }}>
+                <div style={{ marginTop: 16, padding: 16, background: ThemeColor.FillSubtle, borderRadius: 8 }}>
                   <Space direction="vertical" size="small">
                     <Space>
                       <Tag color="blue">Focused Work</Tag>
@@ -331,7 +332,7 @@ export function WeeklyCalendar() {
                     duration: item.duration,
                     startTime: item.startTime!,
                     endTime: item.endTime!,
-                    color: item.color || '#6b7280',
+                    color: item.color || ThemeColor.BorderEmphasis,
                     workflowId: item.workflowId,
                     workflowName: item.workflowName,
                     originalItem: item.originalItem,

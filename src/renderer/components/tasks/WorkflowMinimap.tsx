@@ -4,6 +4,7 @@ import { SequencedTask } from '@shared/sequencing-types'
 import { useTaskStore } from '@renderer/store/useTaskStore'
 import { useSortedUserTaskTypes } from '../../store/useUserTaskTypeStore'
 import { calculateStepLevels } from '../endeavors/graph/graph-layout-utils'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 interface WorkflowMinimapProps {
   task: SequencedTask
@@ -63,7 +64,7 @@ export function WorkflowMinimap({ task, width = 280, height = 80 }: WorkflowMini
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        color: '#86909c',
+        color: ThemeColor.TextTertiary,
         fontSize: 12,
       }}>
         All steps completed
@@ -101,7 +102,7 @@ export function WorkflowMinimap({ task, width = 280, height = 80 }: WorkflowMini
               y1={depY + nodeSize / 2}
               x2={stepX - nodeSize / 2}
               y2={stepY + nodeSize / 2}
-              stroke="#d9d9d9"
+              stroke={ThemeColor.BorderStrong}
               strokeWidth="1"
             />
           )
@@ -117,9 +118,9 @@ export function WorkflowMinimap({ task, width = 280, height = 80 }: WorkflowMini
         const userType = userTypes.find(t => t.id === step.type)
 
         // Determine color based on status (use user type color or default blue)
-        let fillColor = userType?.color || '#165DFF'
-        if (isInProgress) fillColor = '#FF7D00'
-        else if (isWaiting) fillColor = '#FA8C16'  // Orange for waiting/timer active
+        let fillColor = userType?.color || ThemeColor.Primary
+        if (isInProgress) fillColor = ThemeColor.Warning
+        else if (isWaiting) fillColor = ThemeColor.Warning  // Orange for waiting/timer active
 
         return (
           <g key={step.id}>
@@ -137,7 +138,7 @@ export function WorkflowMinimap({ task, width = 280, height = 80 }: WorkflowMini
               y={y}
               textAnchor="middle"
               dominantBaseline="middle"
-              fill="white"
+              fill={ThemeColor.TextOnAccent}
               fontSize="10"
               fontWeight="bold"
             >
@@ -150,7 +151,7 @@ export function WorkflowMinimap({ task, width = 280, height = 80 }: WorkflowMini
                 cy={y}
                 r={nodeSize / 2 + 3}
                 fill="none"
-                stroke="#FF7D00"
+                stroke={ThemeColor.Warning}
                 strokeWidth="1"
                 strokeDasharray="2,2"
                 opacity="0.5"
@@ -170,8 +171,8 @@ export function WorkflowMinimap({ task, width = 280, height = 80 }: WorkflowMini
                   cx={x + nodeSize / 2}
                   cy={y - nodeSize / 2}
                   r="5"
-                  fill="#FA8C16"
-                  stroke="white"
+                  fill={ThemeColor.Warning}
+                  stroke={ThemeColor.BgSurface}
                   strokeWidth="1"
                 />
                 <text
@@ -179,7 +180,7 @@ export function WorkflowMinimap({ task, width = 280, height = 80 }: WorkflowMini
                   y={y - nodeSize / 2}
                   textAnchor="middle"
                   dominantBaseline="middle"
-                  fill="white"
+                  fill={ThemeColor.TextOnAccent}
                   fontSize="8"
                   fontWeight="bold"
                 >

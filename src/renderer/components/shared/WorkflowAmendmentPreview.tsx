@@ -6,6 +6,7 @@ import React from 'react'
 import { Space, Tag, Typography } from '@arco-design/web-react'
 import { WorkflowCreation } from '../../../shared/amendment-types'
 import { PreviewMode } from '../../../shared/enums'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -78,7 +79,7 @@ export function WorkflowAmendmentPreview({
         )}
       </div>
 
-      <div style={{ marginBottom: 8, paddingLeft: 8, borderLeft: '2px solid var(--color-border-2)' }}>
+      <div style={{ marginBottom: 8, paddingLeft: 8, borderLeft: `2px solid ${ThemeColor.Border}` }}>
         {amendment.steps.map((step, idx) => (
           <div key={idx} style={{ marginBottom: 4, fontSize: 13 }}>
             <Text>

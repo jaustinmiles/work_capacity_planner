@@ -7,6 +7,7 @@ import { Message } from '../common/Message'
 import { useState, useEffect } from 'react'
 import { UnifiedTaskEdit } from './UnifiedTaskEdit'
 import { logger } from '@/logger'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 
 const { Text } = Typography
@@ -86,9 +87,9 @@ export function TaskGridView({ tasks }: TaskGridViewProps) {
 
   const getStatusIcon = (task: Task) => {
     if (task.completed) {
-      return <IconCheckCircle style={{ color: '#00b42a' }} />
+      return <IconCheckCircle style={{ color: ThemeColor.Success }} />
     }
-    return <IconClockCircle style={{ color: '#86909c' }} />
+    return <IconClockCircle style={{ color: ThemeColor.TextTertiary }} />
   }
 
   const getPriorityScore = (importance: number, urgency: number) => {

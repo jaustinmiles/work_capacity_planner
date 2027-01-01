@@ -19,6 +19,7 @@ import { detectDependencyCycles } from '@shared/graph-utils'
 import { useEndeavorStore } from '../../../store/useEndeavorStore'
 import { useTaskStore } from '../../../store/useTaskStore'
 import { Message } from '../../common/Message'
+import { ThemeColor } from '../../../theme/theme-tokens'
 
 export interface NodeIdInfo {
   type: 'step' | 'task'
@@ -135,7 +136,7 @@ export function useGraphDependencies(
           target: targetNodeId,
           type: GraphEdgeType.Dependency,
           animated: true,
-          markerEnd: { type: MarkerType.ArrowClosed, color: dep.isHardBlock ? '#F77234' : '#F7BA1E' },
+          markerEnd: { type: MarkerType.ArrowClosed, color: dep.isHardBlock ? ThemeColor.AccentOrangeRed : ThemeColor.AccentGold },
           data: {
             isHardBlock: dep.isHardBlock,
             notes: dep.notes,

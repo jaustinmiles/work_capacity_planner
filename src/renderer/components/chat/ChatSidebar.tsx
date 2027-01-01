@@ -18,6 +18,7 @@ import { useResizable } from '../../hooks/useResizable'
 import { ConversationList } from './ConversationList'
 import { ChatView } from './ChatView'
 import { ViewType } from '@shared/enums'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Sider } = Layout
 const { Title } = Typography
@@ -85,8 +86,8 @@ export function ChatSidebar({ onNavigateToView }: ChatSidebarProps): React.React
     <Sider
       width={size}
       style={{
-        background: 'var(--color-bg-1)',
-        borderLeft: '1px solid var(--color-border)',
+        background: ThemeColor.BgPage,
+        borderLeft: `1px solid ${ThemeColor.Border}`,
         // Fixed position to stay pinned to viewport, independent of page scroll
         position: 'fixed',
         right: 0,
@@ -110,12 +111,12 @@ export function ChatSidebar({ onNavigateToView }: ChatSidebarProps): React.React
           bottom: 0,
           width: 4,
           zIndex: 10,
-          background: isResizing ? 'var(--color-primary-light-4)' : 'transparent',
+          background: isResizing ? ThemeColor.PrimaryLightStrong : 'transparent',
           transition: isResizing ? 'none' : 'background 0.2s',
         }}
         onMouseEnter={(e) => {
           if (!isResizing) {
-            e.currentTarget.style.background = 'var(--color-border-2)'
+            e.currentTarget.style.background = ThemeColor.Border
           }
         }}
         onMouseLeave={(e) => {
@@ -132,8 +133,8 @@ export function ChatSidebar({ onNavigateToView }: ChatSidebarProps): React.React
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '12px 16px',
-          borderBottom: '1px solid var(--color-border)',
-          background: 'var(--color-bg-2)',
+          borderBottom: `1px solid ${ThemeColor.Border}`,
+          background: ThemeColor.BgSurface,
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -145,7 +146,7 @@ export function ChatSidebar({ onNavigateToView }: ChatSidebarProps): React.React
               size="small"
             />
           )}
-          <IconMessage style={{ fontSize: 18, color: 'var(--color-text-2)' }} />
+          <IconMessage style={{ fontSize: 18, color: ThemeColor.TextSecondary }} />
           <Title heading={6} style={{ margin: 0 }}>
             {showingChat ? 'Chat' : 'Conversations'}
           </Title>

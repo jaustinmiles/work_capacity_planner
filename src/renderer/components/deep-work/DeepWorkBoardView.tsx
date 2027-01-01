@@ -20,6 +20,7 @@ import { DeepWorkToolbar } from './DeepWorkToolbar'
 import { DeepWorkActionPanel } from './DeepWorkActionPanel'
 import { QuickChatBar } from './QuickChatBar'
 import { logger } from '@/logger'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 // Width threshold below which the action panel auto-collapses
 const RESPONSIVE_COLLAPSE_WIDTH = 1024
@@ -153,7 +154,7 @@ export function DeepWorkBoardView() {
         >
           Create Your First Board
         </Button>
-        <span style={{ fontSize: 13, color: '#86909c', maxWidth: 400, textAlign: 'center' }}>
+        <span style={{ fontSize: 13, color: ThemeColor.TextTertiary, maxWidth: 400, textAlign: 'center' }}>
           Double-click anywhere on the canvas to create tasks.
           Drag from handles to connect dependencies.
         </span>

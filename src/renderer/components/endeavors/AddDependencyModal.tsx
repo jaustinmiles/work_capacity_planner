@@ -25,6 +25,7 @@ import { useEndeavorStore } from '../../store/useEndeavorStore'
 import { useTaskStore } from '../../store/useTaskStore'
 import { Message } from '../common/Message'
 import type { Task, TaskStep } from '@shared/types'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 const FormItem = Form.Item
@@ -235,7 +236,7 @@ export function AddDependencyModal({
           </>
         )}
 
-        <div style={{ borderTop: '1px solid var(--color-border)', margin: '16px 0', paddingTop: 16 }}>
+        <div style={{ borderTop: `1px solid ${ThemeColor.Border}`, margin: '16px 0', paddingTop: 16 }}>
           <Text bold style={{ marginBottom: 8, display: 'block' }}>
             Must Wait For:
           </Text>
@@ -284,7 +285,7 @@ export function AddDependencyModal({
           label={
             <Space>
               <Text>Hard Block</Text>
-              <IconLock style={{ color: 'var(--color-text-3)' }} />
+              <IconLock style={{ color: ThemeColor.TextTertiary }} />
             </Space>
           }
           field="isHardBlock"

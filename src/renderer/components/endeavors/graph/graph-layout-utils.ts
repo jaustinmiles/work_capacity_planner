@@ -14,6 +14,7 @@ import { GraphNodePrefix, GraphEdgePrefix, GraphNodeType, GraphEdgeType } from '
 import { makeNodeId, makeEdgeId } from '@shared/graph-node-ids'
 import { calculateEndeavorProgress } from '@shared/endeavor-utils'
 import { logger } from '@/logger'
+import { ThemeColor } from '../../../theme/theme-tokens'
 
 // Layout constants
 const NODE_WIDTH = 220
@@ -156,7 +157,7 @@ function layoutWorkflowSteps(
           type: GraphEdgeType.SmoothStep,
           animated: true,
           markerEnd: { type: MarkerType.ArrowClosed },
-          style: { stroke: '#86909c', strokeWidth: 1.5 },
+          style: { stroke: ThemeColor.BorderEmphasis, strokeWidth: 1.5 },
         })
       }
     })
@@ -317,7 +318,7 @@ export function computeGraphLayout(
               type: GraphEdgeType.SmoothStep,
               animated: false,
               markerEnd: { type: MarkerType.ArrowClosed },
-              style: { stroke: '#C9CDD4', strokeWidth: 1.5, strokeDasharray: '4 3' },
+              style: { stroke: ThemeColor.BorderStrong, strokeWidth: 1.5, strokeDasharray: '4 3' },
             })
           }
         }
@@ -329,7 +330,7 @@ export function computeGraphLayout(
           type: GraphEdgeType.SmoothStep,
           animated: false,
           markerEnd: { type: MarkerType.ArrowClosed },
-          style: { stroke: '#C9CDD4', strokeWidth: 1.5, strokeDasharray: '4 3' },
+          style: { stroke: ThemeColor.BorderStrong, strokeWidth: 1.5, strokeDasharray: '4 3' },
         })
       }
     }
@@ -461,7 +462,7 @@ export function mergeAndStyleEdges(
         ...edge,
         style: {
           ...edge.style,
-          stroke: '#FAAD14',
+          stroke: ThemeColor.Warning,
           strokeWidth: 3,
         },
         animated: true,
@@ -502,7 +503,7 @@ export function computeCrossEndeavorEdges(
         animated: true,
         markerEnd: {
           type: MarkerType.ArrowClosed,
-          color: dep.isHardBlock ? '#F77234' : '#F7BA1E',
+          color: dep.isHardBlock ? ThemeColor.AccentOrangeRed : ThemeColor.AccentGold,
         },
         data: {
           isHardBlock: dep.isHardBlock,

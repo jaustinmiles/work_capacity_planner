@@ -12,6 +12,7 @@ import { useMemoryStore } from '../../store/useMemoryStore'
 import { MemoryEntryCard } from './MemoryEntryCard'
 import { MemoryCategory } from '@shared/enums'
 import type { AgentMemory } from '@shared/memory-types'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 const { Title, Text } = Typography
 
@@ -93,7 +94,7 @@ export function MemoryPanel(): React.ReactElement {
       {summaries.length > 0 && (
         <>
           <Divider style={{ margin: '24px 0 16px' }} />
-          <Title heading={6} style={{ marginBottom: 12, color: 'var(--color-text-2)' }}>
+          <Title heading={6} style={{ marginBottom: 12, color: ThemeColor.TextSecondary }}>
             Conversation Summaries ({summaries.length})
           </Title>
           <Collapse bordered={false}>
@@ -117,12 +118,12 @@ export function MemoryPanel(): React.ReactElement {
                   <Text>{summary.summary}</Text>
                   {summary.keyDecisions.length > 0 && (
                     <div style={{ marginTop: 8 }}>
-                      <Text bold style={{ fontSize: 11, color: 'var(--color-text-3)' }}>
+                      <Text bold style={{ fontSize: 11, color: ThemeColor.TextTertiary }}>
                         KEY DECISIONS
                       </Text>
                       <ul style={{ margin: '4px 0', paddingLeft: 20 }}>
                         {summary.keyDecisions.map((d, i) => (
-                          <li key={i} style={{ color: 'var(--color-text-2)', fontSize: 12 }}>{d}</li>
+                          <li key={i} style={{ color: ThemeColor.TextSecondary, fontSize: 12 }}>{d}</li>
                         ))}
                       </ul>
                     </div>

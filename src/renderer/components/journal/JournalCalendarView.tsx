@@ -15,6 +15,7 @@ import { useJournalStore, type JournalEntryRow } from '../../store/useJournalSto
 import { JournalLoadStatus } from '../../store/useJournalStore'
 import { JournalEntryEditor } from './JournalEntryEditor'
 import { logger } from '@/logger'
+import { ThemeColor } from '../../theme/theme-tokens'
 
 export function JournalCalendarView() {
   const entries = useJournalStore((s) => s.entries)
@@ -80,14 +81,14 @@ export function JournalCalendarView() {
           alignItems: 'center',
           justifyContent: 'center',
           borderRadius: 6,
-          background: isSelected ? 'var(--color-primary-light-1)' : undefined,
+          background: isSelected ? ThemeColor.PrimaryLight : undefined,
         }}
       >
         <span style={{ fontWeight: isSelected ? 700 : 400 }}>{current.date()}</span>
         {count > 0 && (
           <Badge
             count={count}
-            style={{ backgroundColor: 'rgb(var(--arcoblue-6))' }}
+            style={{ backgroundColor: ThemeColor.Primary }}
             dotStyle={{ marginTop: 2 }}
           />
         )}
@@ -142,8 +143,8 @@ export function JournalCalendarView() {
                     borderRadius: 8,
                     cursor: 'pointer',
                     border: '1px solid',
-                    borderColor: isActive ? 'rgb(var(--arcoblue-6))' : 'var(--color-border-2)',
-                    background: isActive ? 'var(--color-primary-light-1)' : 'var(--color-bg-2)',
+                    borderColor: isActive ? ThemeColor.Primary : ThemeColor.Border,
+                    background: isActive ? ThemeColor.PrimaryLight : ThemeColor.BgSurface,
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>

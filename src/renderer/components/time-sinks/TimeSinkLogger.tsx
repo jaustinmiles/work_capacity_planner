@@ -23,6 +23,7 @@ import {
   useActiveSinkSession,
 } from '../../store/useTimeSinkStore'
 import { formatMinutes } from '@shared/time-utils'
+import { withAlpha } from '../../theme/theme-tokens'
 
 const { Title, Text } = Typography
 const { TextArea } = Input
@@ -70,7 +71,7 @@ function ActiveSessionDisplay({
   return (
     <div
       style={{
-        background: `linear-gradient(135deg, ${sinkColor}20, ${sinkColor}10)`,
+        background: `linear-gradient(135deg, ${withAlpha(sinkColor, 13)}, ${withAlpha(sinkColor, 6)})`,
         border: `2px solid ${sinkColor}`,
         borderRadius: 8,
         padding: 16,
