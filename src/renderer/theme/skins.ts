@@ -1,5 +1,6 @@
 import { ArcoThemeMode, SkinId } from '@shared/enums'
 import { DEFAULT_LEXICON, LEDGER_LEXICON, type Lexicon } from './lexicon'
+import './fonts'
 
 /**
  * Skin registry — the ONE place a skin is defined. A skin's colors/fonts/elevation live in

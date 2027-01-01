@@ -60,7 +60,6 @@ body[data-skin='ledger'] {
   /* ── Typography ──────────────────────────────────────────────────────── */
   --tp-font-display: 'Cinzel', 'Trajan Pro', Georgia, serif;
   --tp-font-body: 'EB Garamond', Garamond, Georgia, serif;
-  --tp-font-hand: 'IM Fell English', Georgia, serif;
 
   font-family: var(--tp-font-body);
   font-size: 15px;

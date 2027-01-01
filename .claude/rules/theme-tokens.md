@@ -110,8 +110,13 @@ src/renderer/store/useLayoutStore.ts skin + setSkin (persisted; NOT reset by res
   `@import`ed from `index.css`, which both load AFTER Arco's CSS — never import theme CSS per-entry.
 - **Arco's fills are translucent in dark mode** (opaque in light). `theme.css` paints `body` with
   `--color-bg-1`; without it the white canvas shows through (white header, invisible text).
-- Fonts: `@fontsource/{cinzel,eb-garamond,im-fell-english}` (OFL-1.1, bundled for offline). Font
-  stacks fall back to Georgia until installed.
+- Fonts: `@fontsource/cinzel` + `@fontsource/eb-garamond` (OFL-1.1, bundled for offline), imported from
+  `theme/fonts.ts` (loaded by `skins.ts`) — **NOT via CSS `@import`**: Tailwind's PostCSS plugin
+  inlines CSS imports before Vite rewrites `url()`, so fontsource's relative `./files/*.woff2` paths
+  silently break (build succeeds, fonts 404 — check `dist/web/assets` for `.woff2`). **Latin subset, only the weights used** (each weight/subset is a
+  separate woff2; the package index imports everything). `@font-face` is lazy, so other skins never
+  download them. Add a face only when something renders it (the handwriting face for companion notes
+  was dropped until that feature exists).
 - Visual check: `npx vite --config vite.config.web.ts --port <free>` + Playwright with
   `localStorage['layout-preferences'] = {state:{skin}}` seeded via `addInitScript`. The shell renders
   without the API server (an error banner is expected).
