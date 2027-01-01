@@ -13,10 +13,12 @@ import './fonts'
  * paper grain) live in the skin stylesheet and need no flag.
  */
 export enum SkinFeature {
-  /** Mount the SVG filter defs (`#tp-ink-rough`, `#tp-ink-wash`) that hand-inked CSS borders use. */
+  /** Mount the SVG filter defs (`#tp-ink-rough`) that hand-inked CSS borders use. */
   InkFilters = 'inkFilters',
   /** Completed quests get a wax seal stamped beside them. */
   WaxSealCompletion = 'waxSealCompletion',
+  /** Synthesized UI sounds (page turn, wax stamp) — still only when the user enables sound. */
+  Sounds = 'sounds',
 }
 
 export interface SkinDefinition {
@@ -48,7 +50,7 @@ export const SKIN_CONFIG: Record<SkinId, SkinDefinition> = {
     description: 'Parchment, ink and wax — your work as a quest journal',
     arcoTheme: ArcoThemeMode.Light,
     lexicon: LEDGER_LEXICON,
-    features: [SkinFeature.InkFilters, SkinFeature.WaxSealCompletion],
+    features: [SkinFeature.InkFilters, SkinFeature.WaxSealCompletion, SkinFeature.Sounds],
   },
 }
 
@@ -63,6 +65,12 @@ export function skinHasFeature(skin: SkinId, feature: SkinFeature): boolean {
 export enum InkFilterId {
   /** Slight displacement — makes straight borders look hand-inked. */
   Rough = 'tp-ink-rough',
+}
+
+/** Class names skin stylesheets hook motion onto (markup is skin-agnostic; only CSS reacts). */
+export enum OrnamentClass {
+  /** Wraps the active view; re-keyed per view so a skin can animate the "page" arriving. */
+  ViewPage = 'tp-view-page',
 }
 
 /** Display order for pickers. */

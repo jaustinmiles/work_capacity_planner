@@ -167,8 +167,49 @@ body[data-skin='ledger'] .arco-card-bordered::after {
   pointer-events: none;
 }
 
+/* ── Motion ──────────────────────────────────────────────────────────────────
+ * Page turn: the view wrapper (OrnamentClass.ViewPage) is re-keyed per view, so each new view
+ * replays this entrance — the page settles in from the right edge. No fill-mode: once finished
+ * the wrapper carries no transform (a lingering transform would re-anchor fixed/absolute
+ * children such as canvases and popovers).
+ * Ribbon drop: the newly active ribbon falls a little past its rest position and settles.
+ */
+body[data-skin='ledger'] .tp-view-page {
+  animation: tp-page-turn 280ms cubic-bezier(0.22, 0.8, 0.3, 1);
+  transform-origin: left center;
+}
+
+@keyframes tp-page-turn {
+  from {
+    opacity: 0;
+    transform: translateX(14px) skewY(-0.4deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title-active {
+  animation: tp-ribbon-drop 380ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@keyframes tp-ribbon-drop {
+  from {
+    transform: translateY(-8px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title {
     transition: none;
+  }
+
+  body[data-skin='ledger'] .tp-view-page,
+  body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title-active {
+    animation: none;
   }
 }

@@ -1,7 +1,8 @@
-import { useEffect, useMemo } from 'react'
+import { useCallback, useEffect, useMemo, useRef } from 'react'
 import type { ViewType } from '@shared/enums'
-import { useSkin } from '../store/useLayoutStore'
-import { SKIN_CONFIG, applySkinToElement, skinHasFeature, type SkinFeature } from '../theme/skins'
+import { useLayoutStore, useSkin } from '../store/useLayoutStore'
+import { SKIN_CONFIG, SkinFeature, applySkinToElement, skinHasFeature } from '../theme/skins'
+import { skinSoundPlayer, type SkinSound } from '../theme/skin-sounds'
 import type { LexiconTerm } from '../theme/lexicon'
 
 /**
@@ -36,4 +37,28 @@ export function useLexicon(): LexiconLookup {
 export function useSkinFeature(feature: SkinFeature): boolean {
   const skin = useSkin()
   return skinHasFeature(skin, feature)
+}
+
+/**
+ * Returns a `play(sound)` that is silent unless the active skin has `SkinFeature.Sounds` AND the
+ * user has turned sound effects on.
+ */
+export function useSkinSound(): (sound: SkinSound) => void {
+  const skinMakesSound = useSkinFeature(SkinFeature.Sounds)
+  const enabled = useLayoutStore((state) => state.soundEffectsEnabled)
+  const audible = skinMakesSound && enabled
+  return useCallback((sound: SkinSound): void => {
+    if (audible) skinSoundPlayer.play(sound)
+  }, [audible])
+}
+
+/** Plays `sound` whenever `value` changes after mount (never for the initial value). */
+export function useSoundOnChange<T>(value: T, sound: SkinSound): void {
+  const play = useSkinSound()
+  const previous = useRef(value)
+  useEffect(() => {
+    if (previous.current === value) return
+    previous.current = value
+    play(sound)
+  }, [value, sound, play])
 }

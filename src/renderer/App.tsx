@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useCallback } from 'react'
 import { Layout, Typography, ConfigProvider, Button, Space, Badge, Spin, Alert, Popconfirm, Tabs, Modal, Dropdown, Menu } from '@arco-design/web-react'
-import { IconApps, IconCalendar, IconList, IconBranch, IconSchedule, IconDelete, IconUserGroup, IconClockCircle, IconMenuFold, IconMenuUnfold, IconSettings, IconStar, IconMindMapping, IconBulb, IconBook, IconSkin, IconCheck } from '@arco-design/web-react/icon'
+import { IconApps, IconCalendar, IconList, IconBranch, IconSchedule, IconDelete, IconUserGroup, IconClockCircle, IconMenuFold, IconMenuUnfold, IconSettings, IconStar, IconMindMapping, IconBulb, IconBook, IconSkin, IconCheck, IconSound } from '@arco-design/web-react/icon'
 import { FloatingChatButton, FloatingSidebarButton, SkinOrnamentDefs } from './components/layout'
 import { MOBILE_LAYOUT } from '@shared/constants'
 import enUS from '@arco-design/web-react/es/locale/en-US'
@@ -52,9 +52,10 @@ import { connectStores } from './store/storeConnector'
 import { getDatabase } from './services/database'
 import { logger } from '@/logger'
 import { ThemeColor, ThemeShadow } from './theme/theme-tokens'
-import { useApplySkin, useLexicon } from './hooks/useSkinTheme'
+import { useApplySkin, useLexicon, useSkinFeature, useSoundOnChange } from './hooks/useSkinTheme'
 import { LexiconTerm } from './theme/lexicon'
-import { SKIN_CONFIG, SKIN_ORDER } from './theme/skins'
+import { OrnamentClass, SKIN_CONFIG, SKIN_ORDER, SkinFeature } from './theme/skins'
+import { SkinSound } from './theme/skin-sounds'
 import { useLayoutStore } from './store/useLayoutStore'
 
 
@@ -201,6 +202,9 @@ function AppContent() {
   const lexicon = useLexicon()
   const skin = useLayoutStore((state) => state.skin)
   const setSkin = useLayoutStore((state) => state.setSkin)
+  const soundEffectsEnabled = useLayoutStore((state) => state.soundEffectsEnabled)
+  const setSoundEffectsEnabled = useLayoutStore((state) => state.setSoundEffectsEnabled)
+  const skinMakesSound = useSkinFeature(SkinFeature.Sounds)
 
   // Dynamic content max-width based on screen size
   const contentMaxWidth = useMemo(() => {
@@ -308,6 +312,8 @@ function AppContent() {
 
   // Stores now handle data refresh automatically through reactive subscriptions
   // No need for event listeners or manual refresh handlers
+
+  useSoundOnChange(activeView, SkinSound.PageTurn)
 
   // Log view changes
   useEffect(() => {
@@ -747,6 +753,15 @@ function AppContent() {
                             </Space>
                           </Menu.Item>
                         ))}
+                        {skinMakesSound && (
+                          <Menu.Item key="sound-effects" onClick={() => setSoundEffectsEnabled(!soundEffectsEnabled)}>
+                            <Space size="small">
+                              <IconCheck style={{ visibility: soundEffectsEnabled ? 'visible' : 'hidden' }} />
+                              <IconSound />
+                              {lexicon.term(LexiconTerm.SoundEffects)}
+                            </Space>
+                          </Menu.Item>
+                        )}
                       </Menu.SubMenu>
                     </Menu>
                   }
@@ -776,7 +791,11 @@ function AppContent() {
                 />
               )}
 
-              <div style={isFullCanvasMode ? { height: '100%' } : { maxWidth: contentMaxWidth, margin: '0 auto' }}>
+              <div
+                key={activeView}
+                className={OrnamentClass.ViewPage}
+                style={isFullCanvasMode ? { height: '100%' } : { maxWidth: contentMaxWidth, margin: '0 auto' }}
+              >
                 {isLoading ? (
                   <div style={{ textAlign: 'center', padding: '60px 0' }}>
                     <Spin size={40} />

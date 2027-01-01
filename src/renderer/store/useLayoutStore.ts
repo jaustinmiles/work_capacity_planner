@@ -33,12 +33,15 @@ interface LayoutState {
   ganttRowLabelWidth: GanttRowLabelWidthSetting
   /** Visual skin. Deliberately NOT part of resetToDefaults (a layout reset shouldn't re-skin the app). */
   skin: SkinId
+  /** Skin UI sounds. Off by default (opt-in); also NOT reset by resetToDefaults. */
+  soundEffectsEnabled: boolean
 
   // Actions
   setWorkLoggerLayout: (layout: WorkLoggerLayoutMode) => void
   setSwimLaneDayCount: (count: SwimLaneDayCountSetting) => void
   setGanttRowLabelWidth: (width: GanttRowLabelWidthSetting) => void
   setSkin: (skin: SkinId) => void
+  setSoundEffectsEnabled: (enabled: boolean) => void
   resetToDefaults: () => void
 }
 
@@ -54,6 +57,7 @@ export const useLayoutStore = create<LayoutState>()(
       // Initial state - all 'auto' to respect breakpoint defaults
       ...DEFAULT_LAYOUT_STATE,
       skin: SkinId.Default,
+      soundEffectsEnabled: false,
 
       /**
        * Set the Work Logger layout mode.
@@ -92,6 +96,13 @@ export const useLayoutStore = create<LayoutState>()(
        */
       setSkin: (skin: SkinId): void => {
         set({ skin })
+      },
+
+      /**
+       * Turn skin sound effects on/off (only skins with SkinFeature.Sounds make any).
+       */
+      setSoundEffectsEnabled: (enabled: boolean): void => {
+        set({ soundEffectsEnabled: enabled })
       },
 
       /**

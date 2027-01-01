@@ -16,9 +16,10 @@ import relativeTime from 'dayjs/plugin/relativeTime'
 import { logger } from '@/logger'
 import { ThemeColor, ThemeShadow } from '../../theme/theme-tokens'
 import { WaxSeal } from '../common/WaxSeal'
-import { useSkinFeature } from '../../hooks/useSkinTheme'
+import { useSkinFeature, useSkinSound } from '../../hooks/useSkinTheme'
 import { useBecameTrue } from '../../hooks/useBecameTrue'
 import { SkinFeature } from '../../theme/skins'
+import { SkinSound } from '../../theme/skin-sounds'
 
 
 dayjs.extend(relativeTime)
@@ -37,6 +38,10 @@ export function TaskItem({ task, showUnarchive = false, matchedStepIds }: TaskIt
   const userTypes = useSortedUserTaskTypes()
   const showWaxSeal = useSkinFeature(SkinFeature.WaxSealCompletion) && task.completed
   const justCompleted = useBecameTrue(task.completed)
+  const playSound = useSkinSound()
+  useEffect(() => {
+    if (justCompleted) playSound(SkinSound.WaxStamp)
+  }, [justCompleted, playSound])
   const [isEditing, setIsEditing] = useState(false)
   const [editedName, setEditedName] = useState(task.name)
   const [showEditModal, setShowEditModal] = useState(false)

@@ -64,9 +64,10 @@ describe('skinHasFeature', () => {
     }
   })
 
-  it('gives the Ledger its ink filters and wax seals', () => {
+  it('gives the Ledger its ink filters, wax seals and sounds', () => {
     expect(skinHasFeature(SkinId.Ledger, SkinFeature.InkFilters)).toBe(true)
     expect(skinHasFeature(SkinId.Ledger, SkinFeature.WaxSealCompletion)).toBe(true)
+    expect(skinHasFeature(SkinId.Ledger, SkinFeature.Sounds)).toBe(true)
   })
 
   it('never enables wax seals without the ink filters they are drawn with', () => {

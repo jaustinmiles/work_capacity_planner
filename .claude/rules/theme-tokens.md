@@ -138,3 +138,21 @@ Skin-specific decoration beyond colors/fonts. **Gate by capability, never by ski
   completed tasks in `TaskItem` when `WaxSealCompletion` is on. The stamp animation plays only on a
   live completion via `hooks/useBecameTrue` (false→true after mount), not for already-done items on load.
   Keyframes in `theme/ornaments.css`, disabled under `prefers-reduced-motion`.
+
+## Motion & sound (Phase 3, 2027-01-01)
+
+- **Motion is CSS in the skin stylesheet, hooked on skin-agnostic class names** (`OrnamentClass` in
+  `skins.ts`). The active-view wrapper in `App.tsx` is `key={activeView}` + `OrnamentClass.ViewPage`,
+  so a skin animation replays on every view switch. Entrance animations use **no fill-mode**: a
+  transform left on the wrapper would re-anchor `position: fixed` descendants (canvases, popovers).
+  Every animation has a `prefers-reduced-motion` override.
+- **Sound = synthesized Web Audio, no assets.** `theme/skin-sounds.ts`: `SOUND_RECIPES` (pure data —
+  filtered-noise and pitch-swept-tone layers) + the one `skinSoundPlayer` (one AudioContext per page;
+  no-op where Web Audio is missing, e.g. jsdom; same cue within `CUE_COOLDOWN_SEC` collapses, so a task
+  rendered in two lists stamps once). Dedupe uses `AudioContext.currentTime`, not wall-clock time.
+- **Gate through `useSkinSound()` / `useSoundOnChange()`** — audible only if the skin has
+  `SkinFeature.Sounds` AND `useLayoutStore.soundEffectsEnabled` (default **false**, opt-in; not reset by
+  `resetToDefaults`). Never call `skinSoundPlayer.play` directly from a component.
+- Add a sound = one `SkinSound` + one recipe (tests enforce quiet gains, positive ramp endpoints, < 0.5 s).
+- Web Audio type names had to be declared in `eslint.config.js` globals (the repo lists browser
+  globals explicitly).
