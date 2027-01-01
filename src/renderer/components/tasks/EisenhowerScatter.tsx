@@ -6,7 +6,7 @@ import { Task } from '@shared/types'
 // import { getRendererLogger } from '../../../logging/index.renderer'
 import { useContainerQuery } from '../../hooks/useContainerQuery'
 import { useResponsive } from '../../providers/ResponsiveProvider'
-import { ThemeColor } from '../../theme/theme-tokens'
+import { ThemeColor, withAlpha } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -431,7 +431,7 @@ export function EisenhowerScatter({
                           borderRadius: '50%',
                           backgroundColor: isHighlighted ? ThemeColor.Danger :
                             clusterTasks.some(t => t.isStep) ? ThemeColor.AccentPurple : ThemeColor.Primary,
-                          border: clusterTasks.some(t => t.isStep) ? '2px dashed rgba(255,255,255,0.5)' : 'none',
+                          border: clusterTasks.some(t => t.isStep) ? `2px dashed ${withAlpha(ThemeColor.TextOnAccent, 50)}` : 'none',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -451,7 +451,7 @@ export function EisenhowerScatter({
                         borderRadius: '50%',
                         backgroundColor: isHighlighted ? ThemeColor.Danger :
                           task.isStep ? ThemeColor.AccentPurple : ThemeColor.Primary,
-                        border: task.isStep ? '2px dashed rgba(255,255,255,0.5)' : 'none',
+                        border: task.isStep ? `2px dashed ${withAlpha(ThemeColor.TextOnAccent, 50)}` : 'none',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -507,7 +507,7 @@ export function EisenhowerScatter({
                     strokeWidth="3"
                     strokeLinecap="round"
                     style={{
-                      filter: 'drop-shadow(0 0 4px rgba(255, 107, 107, 0.6))',
+                      filter: `drop-shadow(0 0 4px ${withAlpha(ThemeColor.Danger, 60)})`,
                     }}
                   />
                 </svg>

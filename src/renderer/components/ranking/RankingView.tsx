@@ -51,7 +51,7 @@ import {
   UnrankedItemsError,
   type TournamentItem,
 } from './tournament-utils'
-import { ThemeColor, withAlpha } from '../../theme/theme-tokens'
+import { ThemeColor, ThemeShadow, withAlpha } from '../../theme/theme-tokens'
 
 const { Title, Text, Paragraph } = Typography
 
@@ -724,7 +724,7 @@ function DimensionCard({ title, description, icon, iconBg, hoverColor, onClick }
         border: `1px solid ${ThemeColor.Border}`,
         borderRadius: 8,
         cursor: 'pointer',
-        boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
+        boxShadow: ThemeShadow.Subtle,
         transition: 'all 0.18s ease',
         font: 'inherit',
         color: 'inherit',
@@ -736,7 +736,7 @@ function DimensionCard({ title, description, icon, iconBg, hoverColor, onClick }
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.borderColor = ThemeColor.Border
-        e.currentTarget.style.boxShadow = '0 1px 3px rgba(0,0,0,0.04)'
+        e.currentTarget.style.boxShadow = ThemeShadow.Subtle
         e.currentTarget.style.transform = 'none'
       }}
     >

@@ -27,7 +27,7 @@ import { TimeTypeBreakdown } from './TimeTypeBreakdown'
 import { CreateScheduleBlockButton } from './CreateScheduleBlockButton'
 import { TaskDragSidebar, DRAG_DATA_TYPE } from './TaskDragSidebar'
 import { useGraphDependencies } from './useGraphDependencies'
-import { computeGraphLayout, hexToRgba, injectNodeMetadata, mergeAndStyleEdges } from './graph-layout-utils'
+import { computeGraphLayout, injectNodeMetadata, mergeAndStyleEdges } from './graph-layout-utils'
 import { computeAllCriticalPaths } from '@shared/endeavor-graph-utils'
 import { GraphNodePrefix, GraphNodeType, GraphEdgeType, EndeavorStatus } from '@shared/enums'
 import { isNodeType, parseNodeId } from '@shared/graph-node-ids'
@@ -35,7 +35,7 @@ import { Message } from '../../common/Message'
 import { logger } from '@/logger'
 
 import 'reactflow/dist/style.css'
-import { ThemeColor } from '../../../theme/theme-tokens'
+import { ThemeColor, withAlpha } from '../../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -167,7 +167,7 @@ export function EndeavorGraphView({ onBackToList, onSelectEndeavor, onOpenInWhit
   // MiniMap color based on node type
   const miniMapNodeColor = useCallback((node: { type?: string; data?: { color?: string } }) => {
     if (node.type === GraphNodeType.EndeavorRegion && node.data?.color) {
-      return hexToRgba(node.data.color, 0.4)
+      return withAlpha(node.data.color, 40)
     }
     return ThemeColor.Border
   }, [])
@@ -341,7 +341,7 @@ export function EndeavorGraphView({ onBackToList, onSelectEndeavor, onOpenInWhit
           <Background variant={'dots' as any} gap={16} size={1} color={ThemeColor.Border} />
           <MiniMap
             nodeColor={miniMapNodeColor}
-            maskColor="rgba(0, 0, 0, 0.08)"
+            className="endeavor-graph-minimap"
             style={{ border: `1px solid ${ThemeColor.Border}` }}
           />
           <Controls />

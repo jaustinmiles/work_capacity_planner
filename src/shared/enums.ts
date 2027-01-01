@@ -118,6 +118,22 @@ export enum SplitMode {
 }
 
 // Work Logger layout modes for ultra-wide screens
+/**
+ * Visual skins for the desktop/web renderer (see src/renderer/theme/skins.ts).
+ * A skin bundles colors, fonts, elevation and wording — they always switch together.
+ */
+export enum SkinId {
+  Default = 'default',
+  Dark = 'dark',
+  Ledger = 'ledger',
+}
+
+/** Arco Design's built-in color mode, toggled via `body[arco-theme]`. */
+export enum ArcoThemeMode {
+  Light = 'light',
+  Dark = 'dark',
+}
+
 export enum WorkLoggerLayoutMode {
   Stacked = 'stacked',           // Default: components stacked vertically
   SideBySide = 'side-by-side',   // Clock + LinearTimeline horizontal

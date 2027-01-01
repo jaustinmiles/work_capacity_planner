@@ -1,7 +1,7 @@
 /**
  * LAYOUT STORE
  *
- * Manages user layout preferences for responsive ultra-wide screen support.
+ * Manages user display preferences: responsive layout (ultra-wide support) and the visual skin.
  * Preferences are persisted to localStorage for consistency across sessions.
  *
  * This store:
@@ -9,11 +9,12 @@
  * - Stores SwimLane day count preference
  * - Stores Gantt row label width preference
  * - Provides 'auto' option for intelligent breakpoint-based defaults
+ * - Stores the visual skin (colors + fonts + wording; see src/renderer/theme/skins.ts)
  */
 
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { WorkLoggerLayoutMode } from '@shared/enums'
+import { SkinId, WorkLoggerLayoutMode } from '@shared/enums'
 
 /**
  * SwimLane day count - either a specific number or 'auto' for breakpoint-based defaults
@@ -30,11 +31,14 @@ interface LayoutState {
   workLoggerLayout: WorkLoggerLayoutMode
   swimLaneDayCount: SwimLaneDayCountSetting
   ganttRowLabelWidth: GanttRowLabelWidthSetting
+  /** Visual skin. Deliberately NOT part of resetToDefaults (a layout reset shouldn't re-skin the app). */
+  skin: SkinId
 
   // Actions
   setWorkLoggerLayout: (layout: WorkLoggerLayoutMode) => void
   setSwimLaneDayCount: (count: SwimLaneDayCountSetting) => void
   setGanttRowLabelWidth: (width: GanttRowLabelWidthSetting) => void
+  setSkin: (skin: SkinId) => void
   resetToDefaults: () => void
 }
 
@@ -49,6 +53,7 @@ export const useLayoutStore = create<LayoutState>()(
     (set) => ({
       // Initial state - all 'auto' to respect breakpoint defaults
       ...DEFAULT_LAYOUT_STATE,
+      skin: SkinId.Default,
 
       /**
        * Set the Work Logger layout mode.
@@ -80,6 +85,13 @@ export const useLayoutStore = create<LayoutState>()(
        */
       setGanttRowLabelWidth: (width: GanttRowLabelWidthSetting): void => {
         set({ ganttRowLabelWidth: width })
+      },
+
+      /**
+       * Switch the visual skin (colors, fonts, elevation and wording switch together).
+       */
+      setSkin: (skin: SkinId): void => {
+        set({ skin })
       },
 
       /**
@@ -118,6 +130,13 @@ export function useSwimLaneDayCount(): SwimLaneDayCountSetting {
  */
 export function useGanttRowLabelWidth(): GanttRowLabelWidthSetting {
   return useLayoutStore((state) => state.ganttRowLabelWidth)
+}
+
+/**
+ * Get the current visual skin.
+ */
+export function useSkin(): SkinId {
+  return useLayoutStore((state) => state.skin)
 }
 
 // Export types for external use

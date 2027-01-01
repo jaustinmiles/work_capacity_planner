@@ -12,6 +12,7 @@ import type { EndeavorWithTasks } from '@shared/types'
 import type { UserTaskType } from '@shared/user-task-types'
 import { aggregateTimeByType } from '@shared/endeavor-graph-utils'
 import { formatMinutes } from '@shared/time-utils'
+import { ThemeShadow } from '../../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -45,7 +46,7 @@ export function TimeTypeBreakdown({ endeavors, userTypes }: TimeTypeBreakdownPro
       <Card
         size="small"
         style={{
-          boxShadow: '0 2px 8px rgba(0, 0, 0, 0.12)',
+          boxShadow: ThemeShadow.Raised,
           borderRadius: 8,
         }}
         title={

@@ -1,6 +1,10 @@
 /* Import responsive design system - must come before @tailwind */
 @import './styles/responsive.css';
 
+/* Theme variables + skins (both entry points load this file after Arco's CSS, so overrides win) */
+@import './theme/theme.css';
+@import './theme/skins/ledger.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -75,7 +79,7 @@
 }
 
 .arco-card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--tp-shadow-raised);
 }
 
 /* Better scrollbar styling */
@@ -142,12 +146,18 @@ input, textarea {
   background-color: color-mix(in srgb, var(--color-bg-popup) 95%, transparent);
   color: var(--color-text-1);
   border: 1px solid var(--color-border-2);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--tp-shadow-floating);
 }
 
 
 /* Endeavor graph view: pulse animation for active work step */
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 0 3px rgba(0, 180, 42, 0.3), 0 0 16px rgba(0, 180, 42, 0.25); }
-  50% { box-shadow: 0 0 0 6px rgba(0, 180, 42, 0.15), 0 0 24px rgba(0, 180, 42, 0.35); }
+  0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, rgb(var(--success-6)) 30%, transparent), 0 0 16px color-mix(in srgb, rgb(var(--success-6)) 25%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, rgb(var(--success-6)) 15%, transparent), 0 0 24px color-mix(in srgb, rgb(var(--success-6)) 35%, transparent); }
+}
+
+/* Endeavor graph minimap: the viewport mask is an SVG fill, so it is themed here (a CSS rule
+   beats the presentation attribute; var() is not reliable inside SVG attributes). */
+.endeavor-graph-minimap .react-flow__minimap-mask {
+  fill: var(--tp-overlay-hover);
 }

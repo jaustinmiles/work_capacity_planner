@@ -29,7 +29,7 @@ import { MindMapConceptNode, type MindMapConceptNodeData } from './nodes/MindMap
 import { logger } from '@/logger'
 
 import 'reactflow/dist/style.css'
-import { ThemeColor } from '../../theme/theme-tokens'
+import { ThemeColor, ThemeShadow } from '../../theme/theme-tokens'
 
 export function MindMapSceneView() {
   const scene = useJournalStore((s) => s.scene)
@@ -222,7 +222,7 @@ function RelationshipLegend() {
         border: `1px solid ${ThemeColor.Border}`,
         borderRadius: 8,
         padding: '8px 10px',
-        boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
+        boxShadow: ThemeShadow.Raised,
       }}
     >
       <Typography.Text style={{ fontSize: 11, fontWeight: 700, opacity: 0.7 }}>

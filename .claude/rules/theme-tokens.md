@@ -72,5 +72,46 @@ Existing raw `var(--color-…)` strings → the matching `ThemeColor` (e.g. `var
   There is no `<canvas>` drawing in the renderer.
 - A token passed into Arco props (`<Tag color>`, `<Progress color>`, `<Badge color>`) works: Arco
   applies non-preset colors as inline styles.
-- `rgba(0,0,0,…)` shadows/overlays are NOT tokenized yet (Phase 1: skin-specific shadow vars).
+- Shadows = `ThemeShadow` (`Subtle`/`Raised`/`Floating`/`Edge`), overlays = `ThemeColor.TooltipBg` /
+  `OverlayHover`, colored glows = `withAlpha(ThemeColor.X, n)`. No `rgba()` literals outside `theme/`
+  (guard-tested). All shadows derive from ONE triplet, `--tp-shadow-color`, in `theme/theme.css`.
 - Stylesheets (`*.css`) use the same Arco variables directly.
+
+## Skins (Phase 1, 2026-12-31)
+
+A **skin** = colors + fonts + elevation + **wording**, always switched together (product decision:
+the game vocabulary is never a separate toggle). Skins: `Default`, `Dark`, `Ledger` (`SkinId` in
+`@shared/enums`).
+
+```
+src/renderer/theme/
+  theme-tokens.ts     ThemeColor / ThemeShadow / withAlpha (the only way components get colors)
+  theme.css           app-level vars Arco lacks (--tp-shadow-*, --tp-overlay-hover) + opaque body base
+  skins.ts            SKIN_CONFIG registry: label, Arco base mode, lexicon; applySkinToElement()
+  lexicon.ts          LexiconTerm + per-skin Lexicon (views: Record<ViewType,…>, terms: Record<…>)
+  skins/ledger.css    body[data-skin='ledger'] { Arco --gray-*/hue ladders, --color-bg-*, fonts, … }
+src/renderer/hooks/useSkinTheme.ts   useApplySkin() (mounted once in App) + useLexicon()
+src/renderer/store/useLayoutStore.ts skin + setSkin (persisted; NOT reset by resetToDefaults)
+```
+
+- **Add a skin** = one `SkinId` + one `SKIN_CONFIG` entry + one `skins/<id>.css` (imported in
+  `index.css`) + optionally a lexicon. `skins.test.ts` enforces completeness.
+- **Add wording** = a `LexiconTerm` (or use `lexicon.view(ViewType.X)`) + an entry in every lexicon
+  (the `Record` types make a missing entry a type error). Use `useLexicon()` in components.
+- **How a skin re-colors everything:** Arco derives text/border/fill from `--gray-1..10` and status
+  colors from hue ladders (`--arcoblue-*`, `--green-*`, `--orange-*`, `--red-*`, …), so a skin
+  overrides those triplets; backgrounds (`--color-bg-1..5`, `--color-white`) are literal `#fff` in
+  Arco and need explicit overrides. Data colors are never touched.
+
+### Gotchas learned building it
+- **Never pass `theme` to Arco's `ConfigProvider`.** It writes `--arcoblue-*` as INLINE styles on
+  `<body>`, which beat every skin stylesheet. (It was set to Arco's default anyway — removed.)
+- **Two entry points** (`src/renderer/main.tsx` Electron, `src/web/main.tsx` browser). Theme CSS is
+  `@import`ed from `index.css`, which both load AFTER Arco's CSS — never import theme CSS per-entry.
+- **Arco's fills are translucent in dark mode** (opaque in light). `theme.css` paints `body` with
+  `--color-bg-1`; without it the white canvas shows through (white header, invisible text).
+- Fonts: `@fontsource/{cinzel,eb-garamond,im-fell-english}` (OFL-1.1, bundled for offline). Font
+  stacks fall back to Georgia until installed.
+- Visual check: `npx vite --config vite.config.web.ts --port <free>` + Playwright with
+  `localStorage['layout-preferences'] = {state:{skin}}` seeded via `addInitScript`. The shell renders
+  without the API server (an error banner is expected).

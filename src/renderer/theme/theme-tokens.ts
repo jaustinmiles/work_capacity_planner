@@ -80,6 +80,28 @@ export enum ThemeColor {
   AccentMagenta = 'rgb(var(--magenta-6))',
   AccentLime = 'rgb(var(--lime-6))',
   AccentSlate = 'rgb(var(--gray-7))',
+
+  // ── Overlays ─────────────────────────────────────────────────────────────
+  /** Dark floating label/tooltip background (Arco flips it appropriately per theme). */
+  TooltipBg = 'var(--color-tooltip-bg)',
+  /** Faint darkening wash for hover/striping over any surface. */
+  OverlayHover = 'var(--tp-overlay-hover)',
+}
+
+/**
+ * Elevation tokens (`box-shadow` values). Defined in `theme.css` on one shadow-color
+ * triplet, so a skin re-tints every shadow with a single `--tp-shadow-color` override.
+ * Colored glows (e.g. an active-step halo) stay inline via `withAlpha(ThemeColor.X, n)`.
+ */
+export enum ThemeShadow {
+  /** Resting cards, nodes, chips. */
+  Subtle = 'var(--tp-shadow-subtle)',
+  /** Hovered / selected cards, toolbars. */
+  Raised = 'var(--tp-shadow-raised)',
+  /** Popovers, floating panels, dragged items. */
+  Floating = 'var(--tp-shadow-floating)',
+  /** Side panels casting onto the content edge. */
+  Edge = 'var(--tp-shadow-edge)',
 }
 
 const PERCENT_MIN = 0

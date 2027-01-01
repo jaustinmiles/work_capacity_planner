@@ -2,6 +2,7 @@ import { ReactNode } from 'react'
 import { Button } from '@arco-design/web-react'
 import { IconMessage } from '@arco-design/web-react/icon'
 import { MOBILE_LAYOUT } from '@shared/constants'
+import { ThemeShadow } from '../../theme/theme-tokens'
 
 interface FloatingChatButtonProps {
   /** Click handler to open chat sidebar */
@@ -38,7 +39,7 @@ export function FloatingChatButton({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
+        boxShadow: ThemeShadow.Floating,
       }}
     />
   )

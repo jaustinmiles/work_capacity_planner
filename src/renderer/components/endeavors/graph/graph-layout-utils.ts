@@ -34,17 +34,6 @@ interface LayoutResult {
 }
 
 /**
- * Hex color to rgba string
- */
-export function hexToRgba(hex: string, alpha: number): string {
-  const clean = hex.startsWith('#') ? hex.slice(1) : hex
-  const r = parseInt(clean.slice(0, 2), 16)
-  const g = parseInt(clean.slice(2, 4), 16)
-  const b = parseInt(clean.slice(4, 6), 16)
-  return `rgba(${r}, ${g}, ${b}, ${alpha})`
-}
-
-/**
  * Calculate dependency levels for steps using DFS
  * Returns a map of stepId → level (0-based, where 0 = no dependencies)
  */
@@ -279,7 +268,7 @@ export function computeGraphLayout(
       position: { x: goalX, y: goalY },
       data: {
         label: 'Goal',
-        color: endeavor.color ?? '#165DFF',
+        color: endeavor.color ?? ThemeColor.Primary,
         endeavorId: endeavor.id,
       },
       draggable: false,
@@ -361,7 +350,7 @@ export function computeGraphLayout(
     const regionY = columnHeights[minCol]
 
     const progress = calculateEndeavorProgress(layout.endeavor)
-    const color = layout.endeavor.color ?? '#165DFF'
+    const color = layout.endeavor.color ?? ThemeColor.Primary
 
     // Create the endeavor region (group) node
     const regionNode: Node = {

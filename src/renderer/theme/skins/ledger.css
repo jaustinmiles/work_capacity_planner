@@ -1,0 +1,106 @@
+/*
+ * Adventurer's Ledger — parchment, iron-gall ink, wax and gilt.
+ *
+ * A skin is ONLY variable overrides + a little typography, scoped to body[data-skin='ledger'].
+ * Arco derives text/border/fill from the --gray-* ladder and brand/status colors from the hue
+ * ladders, so overriding those re-colors every Arco component AND every ThemeColor token.
+ * Hue ladders: steps 1–5 blend the base ink toward parchment, 7–10 toward dark ink.
+ * Data colors (your task-type / endeavor colors) are untouched by design.
+ */
+body[data-skin='ledger'] {
+  /* ── Neutrals: parchment (1) → iron-gall ink (10) ───────────────────── */
+  --gray-1: 236, 224, 197;
+  --gray-2: 228, 214, 184;
+  --gray-3: 215, 198, 165;
+  --gray-4: 196, 177, 143;
+  --gray-5: 170, 150, 117;
+  --gray-6: 140, 120, 91;
+  --gray-7: 115, 96, 71;
+  --gray-8: 92, 74, 53;
+  --gray-9: 72, 56, 39;
+  --gray-10: 58, 40, 22;
+
+  /* ── Brand & status inks ─────────────────────────────────────────────── */
+  /* primary + link = lapis ink */
+  --arcoblue-1: 222,218,201; --arcoblue-2: 196,198,188; --arcoblue-3: 162,173,172; --arcoblue-4: 122,143,153; --arcoblue-5: 82,113,134; --arcoblue-6: 46,86,117; --arcoblue-7: 45,75,98; --arcoblue-8: 44,65,81; --arcoblue-9: 43,56,64; --arcoblue-10: 42,46,49;
+  /* success = verdigris-olive */
+  --green-1: 225,221,194; --green-2: 203,204,174; --green-3: 174,183,147; --green-4: 139,158,117; --green-5: 105,133,86; --green-6: 74,110,58; --green-7: 68,95,50; --green-8: 62,81,42; --green-9: 57,68,35; --green-10: 52,55,28;
+  /* warning = ochre */
+  --orange-1: 238,222,190; --orange-2: 228,206,167; --orange-3: 217,186,136; --orange-4: 203,162,100; --orange-5: 189,138,64; --orange-6: 176,116,32; --orange-7: 152,100,28; --orange-8: 130,85,25; --orange-9: 108,70,22; --orange-10: 88,57,19;
+  /* danger = rubric vermilion (the red ink of manuscript headings) */
+  --red-1: 235,213,190; --red-2: 224,188,167; --red-3: 209,156,136; --red-4: 191,118,100; --red-5: 174,79,64; --red-6: 158,45,32; --red-7: 137,41,28; --red-8: 118,38,25; --red-9: 99,35,22; --red-10: 81,32,19;
+  /* accents */
+  --purple-1: 229,215,201; --purple-2: 211,193,188; --purple-3: 187,163,173; --purple-4: 159,129,154; --purple-5: 131,94,135; --purple-6: 106,63,118; --purple-7: 94,56,99; --purple-8: 84,50,82; --purple-9: 73,44,65; --purple-10: 63,38,49;
+  --cyan-1: 222,221,200; --cyan-2: 196,204,186; --cyan-3: 161,183,168; --cyan-4: 121,158,148; --cyan-5: 80,133,127; --cyan-6: 44,110,108; --cyan-7: 43,95,91; --cyan-8: 43,81,75; --cyan-9: 42,68,60; --cyan-10: 41,55,46;
+  --gold-1: 237,224,193; --gold-2: 227,210,172; --gold-3: 214,193,145; --gold-4: 198,173,113; --gold-5: 183,152,81; --gold-6: 169,134,52; --gold-7: 146,114,45; --gold-8: 125,97,38; --gold-9: 104,80,32; --gold-10: 85,63,26;
+  --orangered-1: 237,217,191; --orangered-2: 226,197,169; --orangered-3: 213,170,140; --orangered-4: 198,139,105; --orangered-5: 182,108,71; --orangered-6: 168,80,40; --orangered-7: 145,70,35; --orangered-8: 124,61,30; --orangered-9: 104,52,26; --orangered-10: 85,44,22;
+  --magenta-1: 234,215,198; --magenta-2: 222,192,182; --magenta-3: 206,161,162; --magenta-4: 186,126,138; --magenta-5: 167,90,114; --magenta-6: 150,58,92; --magenta-7: 130,52,78; --magenta-8: 113,47,65; --magenta-9: 95,42,52; --magenta-10: 78,37,40;
+  --lime-1: 230,222,193; --lime-2: 212,208,172; --lime-3: 189,188,145; --lime-4: 162,165,113; --lime-5: 134,143,81; --lime-6: 110,122,52; --lime-7: 97,105,45; --lime-8: 86,89,38; --lime-9: 75,74,32; --lime-10: 64,59,26;
+
+  /* ── Surfaces (Arco hard-codes these as #fff, so they need explicit overrides) ── */
+  --color-bg-1: #efe3c6;          /* page: aged parchment */
+  --color-bg-2: #f6ecd4;          /* cards/panels: fresher leaf */
+  --color-bg-3: #f7eed8;
+  --color-bg-4: #f8f0dc;
+  --color-bg-5: #f9f2e0;          /* popups */
+  --color-bg-white: #f9f2e0;
+  --color-menu-light-bg: #f6ecd4;
+  --color-white: #fbf6ea;         /* "white" text on inked fills = pale vellum */
+  --color-mask-bg: rgba(40, 25, 12, 0.55);
+  --color-spin-layer-bg: rgba(246, 236, 212, 0.6);
+
+  /* ── Elevation: warm ink-brown shadows instead of grey ───────────────── */
+  --tp-shadow-color: 70, 42, 18;
+
+  /* ── Shape: hand-cut paper is barely rounded ──────────────────────────── */
+  --border-radius-small: 2px;
+  --border-radius-medium: 3px;
+  --border-radius-large: 4px;
+
+  /* ── Typography ──────────────────────────────────────────────────────── */
+  --tp-font-display: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  --tp-font-body: 'EB Garamond', Garamond, Georgia, serif;
+  --tp-font-hand: 'IM Fell English', Georgia, serif;
+
+  font-family: var(--tp-font-body);
+  font-size: 15px;
+}
+
+/* Paper grain on the main reading surfaces (SVG fractal noise, no image assets). */
+body[data-skin='ledger'] .arco-layout-content,
+body[data-skin='ledger'] .arco-layout-sider {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.32  0 0 0 0 0.18  0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>") !important;
+}
+
+/* Display face for headings, navigation and card titles — the "engraved" voice. */
+body[data-skin='ledger'] h1,
+body[data-skin='ledger'] h2,
+body[data-skin='ledger'] h3,
+body[data-skin='ledger'] h4,
+body[data-skin='ledger'] h5,
+body[data-skin='ledger'] .arco-typography-title,
+body[data-skin='ledger'] .arco-card-header-title,
+body[data-skin='ledger'] .arco-modal-title,
+body[data-skin='ledger'] .arco-drawer-title,
+body[data-skin='ledger'] .arco-tabs-header-title-text {
+  font-family: var(--tp-font-display);
+  letter-spacing: 0.04em;
+}
+
+/* Headings in rubric red, like a manuscript's section titles. */
+body[data-skin='ledger'] h1,
+body[data-skin='ledger'] h2,
+body[data-skin='ledger'] .arco-typography-title {
+  color: rgb(var(--red-7));
+}
+
+/* Arco sets fonts on form controls individually; keep them in the book face. */
+body[data-skin='ledger'] .arco-btn,
+body[data-skin='ledger'] .arco-input,
+body[data-skin='ledger'] .arco-textarea,
+body[data-skin='ledger'] .arco-select-view,
+body[data-skin='ledger'] .arco-tag,
+body[data-skin='ledger'] .arco-menu,
+body[data-skin='ledger'] .arco-tooltip-content {
+  font-family: var(--tp-font-body);
+}

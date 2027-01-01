@@ -4,12 +4,12 @@
 
 .schedule-metrics-panel {
   border-radius: 12px !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+  box-shadow: var(--tp-shadow-subtle) !important;
   transition: all 0.3s ease;
 }
 
 .schedule-metrics-panel:hover {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+  box-shadow: var(--tp-shadow-raised) !important;
 }
 
 .metrics-loading {
@@ -85,7 +85,7 @@
 
 .metric-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--tp-shadow-raised);
   border-color: var(--color-border-2);
 }
 

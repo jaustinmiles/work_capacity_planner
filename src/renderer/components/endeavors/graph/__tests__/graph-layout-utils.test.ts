@@ -13,7 +13,6 @@ vi.mock('@/logger', () => ({
 }))
 
 import {
-  hexToRgba,
   calculateStepLevels,
   computeGraphLayout,
   injectNodeMetadata,
@@ -137,28 +136,6 @@ function createSimpleItem(
 const userTypes = [createMockType()]
 
 // --- Tests ---
-
-describe('hexToRgba', () => {
-  it('should convert standard hex to rgba', () => {
-    expect(hexToRgba('#FF5500', 0.5)).toBe('rgba(255, 85, 0, 0.5)')
-  })
-
-  it('should handle hex without hash prefix', () => {
-    expect(hexToRgba('FF5500', 0.5)).toBe('rgba(255, 85, 0, 0.5)')
-  })
-
-  it('should handle white', () => {
-    expect(hexToRgba('#FFFFFF', 1)).toBe('rgba(255, 255, 255, 1)')
-  })
-
-  it('should handle black', () => {
-    expect(hexToRgba('#000000', 0)).toBe('rgba(0, 0, 0, 0)')
-  })
-
-  it('should handle alpha of 0.4', () => {
-    expect(hexToRgba('#165DFF', 0.4)).toBe('rgba(22, 93, 255, 0.4)')
-  })
-})
 
 describe('calculateStepLevels', () => {
   it('should assign level 0 to steps with no dependencies', () => {

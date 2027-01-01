@@ -5,7 +5,7 @@ import { useSortedUserTaskTypes } from '@renderer/store/useUserTaskTypeStore'
 import { useResponsive } from '@renderer/providers/ResponsiveProvider'
 import { getCurrentTime } from '@shared/time-provider'
 import { parseTimeString } from '@shared/time-utils'
-import { ThemeColor } from '../../theme/theme-tokens'
+import { ThemeColor, ThemeShadow, withAlpha } from '../../theme/theme-tokens'
 
 interface TimelineVisualizerProps {
   blocks: WorkBlock[]
@@ -324,7 +324,7 @@ export function TimelineVisualizer({
           padding: '8px 12px',
           color: ThemeColor.TextOnAccent,
           fontSize: 12,
-          boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+          boxShadow: ThemeShadow.Subtle,
           cursor: 'move',
           userSelect: 'none',
           display: 'flex',
@@ -349,7 +349,7 @@ export function TimelineVisualizer({
             right: 0,
             height: 8,
             cursor: 'ns-resize',
-            backgroundColor: 'rgba(255,255,255,0.3)',
+            backgroundColor: withAlpha(ThemeColor.TextOnAccent, 30),
           }}
           onMouseDown={(e) => handleMouseDown(e, type, item.id, 'start')}
         />
@@ -399,7 +399,7 @@ export function TimelineVisualizer({
             right: 0,
             height: 8,
             cursor: 'ns-resize',
-            backgroundColor: 'rgba(255,255,255,0.3)',
+            backgroundColor: withAlpha(ThemeColor.TextOnAccent, 30),
           }}
           onMouseDown={(e) => handleMouseDown(e, type, item.id, 'end')}
         />

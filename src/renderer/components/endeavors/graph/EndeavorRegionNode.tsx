@@ -12,8 +12,7 @@ import { IconMindMapping } from '@arco-design/web-react/icon'
 import type { NodeProps } from 'reactflow'
 import { EndeavorStatus } from '@shared/enums'
 import type { EndeavorProgress } from '@shared/types'
-import { hexToRgba } from './graph-layout-utils'
-import { ThemeColor } from '../../../theme/theme-tokens'
+import { ThemeColor, withAlpha } from '../../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -42,8 +41,8 @@ interface EndeavorRegionData {
 }
 
 export const EndeavorRegionNode = React.memo(({ data }: NodeProps<EndeavorRegionData>) => {
-  const bgColor = hexToRgba(data.color, 0.06)
-  const borderColor = hexToRgba(data.color, 0.4)
+  const bgColor = withAlpha(data.color, 6)
+  const borderColor = withAlpha(data.color, 40)
 
   return (
     <div
@@ -60,11 +59,11 @@ export const EndeavorRegionNode = React.memo(({ data }: NodeProps<EndeavorRegion
       <div
         style={{
           padding: '8px 14px',
-          borderBottom: `1px solid ${hexToRgba(data.color, 0.15)}`,
+          borderBottom: `1px solid ${withAlpha(data.color, 15)}`,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          background: hexToRgba(data.color, 0.08),
+          background: withAlpha(data.color, 8),
           borderRadius: '10px 10px 0 0',
         }}
       >

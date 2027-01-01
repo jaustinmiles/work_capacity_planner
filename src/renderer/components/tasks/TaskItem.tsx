@@ -14,7 +14,7 @@ import { useSortedUserTaskTypes } from '../../store/useUserTaskTypeStore'
 import dayjs from 'dayjs'
 import relativeTime from 'dayjs/plugin/relativeTime'
 import { logger } from '@/logger'
-import { ThemeColor } from '../../theme/theme-tokens'
+import { ThemeColor, ThemeShadow } from '../../theme/theme-tokens'
 
 
 dayjs.extend(relativeTime)
@@ -122,7 +122,7 @@ export function TaskItem({ task, showUnarchive = false, matchedStepIds }: TaskIt
       }}
       onMouseEnter={(e) => {
         if (!task.completed) {
-          e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.08)'
+          e.currentTarget.style.boxShadow = ThemeShadow.Raised
           e.currentTarget.style.borderColor = ThemeColor.BorderStrong
         }
       }}

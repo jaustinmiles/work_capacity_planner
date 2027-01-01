@@ -15,6 +15,7 @@ import { makeNodeId } from '@shared/graph-node-ids'
 import { findNextUnblockedStep } from '@shared/next-unblocked-step'
 import { formatMinutes } from '@shared/time-utils'
 import { useTaskStore } from '../../../store/useTaskStore'
+import { ThemeShadow } from '../../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -89,7 +90,7 @@ export function CreateScheduleBlockButton({
           borderRadius: 24,
           padding: '0 24px',
           height: 44,
-          boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
+          boxShadow: ThemeShadow.Floating,
         }}
       >
         <Space size={4}>
