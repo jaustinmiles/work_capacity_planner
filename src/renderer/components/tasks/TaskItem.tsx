@@ -15,6 +15,10 @@ import dayjs from 'dayjs'
 import relativeTime from 'dayjs/plugin/relativeTime'
 import { logger } from '@/logger'
 import { ThemeColor, ThemeShadow } from '../../theme/theme-tokens'
+import { WaxSeal } from '../common/WaxSeal'
+import { useSkinFeature } from '../../hooks/useSkinTheme'
+import { useBecameTrue } from '../../hooks/useBecameTrue'
+import { SkinFeature } from '../../theme/skins'
 
 
 dayjs.extend(relativeTime)
@@ -31,6 +35,8 @@ interface TaskItemProps {
 export function TaskItem({ task, showUnarchive = false, matchedStepIds }: TaskItemProps) {
   const { toggleTaskComplete, deleteTask, selectTask, updateTask, loadTasks, promoteTaskToWorkflow } = useTaskStore()
   const userTypes = useSortedUserTaskTypes()
+  const showWaxSeal = useSkinFeature(SkinFeature.WaxSealCompletion) && task.completed
+  const justCompleted = useBecameTrue(task.completed)
   const [isEditing, setIsEditing] = useState(false)
   const [editedName, setEditedName] = useState(task.name)
   const [showEditModal, setShowEditModal] = useState(false)
@@ -180,6 +186,7 @@ export function TaskItem({ task, showUnarchive = false, matchedStepIds }: TaskIt
                 >
                   {task.name}
                 </Text>
+                {showWaxSeal && <WaxSeal stamping={justCompleted} />}
 
                 <div style={{ marginTop: 8 }}>
                   <Space size="medium" wrap>

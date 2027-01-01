@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import type { ViewType } from '@shared/enums'
 import { useSkin } from '../store/useLayoutStore'
-import { SKIN_CONFIG, applySkinToElement } from '../theme/skins'
+import { SKIN_CONFIG, applySkinToElement, skinHasFeature, type SkinFeature } from '../theme/skins'
 import type { LexiconTerm } from '../theme/lexicon'
 
 /**
@@ -30,4 +30,10 @@ export function useLexicon(): LexiconLookup {
       term: (term: LexiconTerm): string => lexicon.terms[term],
     }
   }, [skin])
+}
+
+/** Whether the active skin turns on an ornament (wax seals, ink filters, …). */
+export function useSkinFeature(feature: SkinFeature): boolean {
+  const skin = useSkin()
+  return skinHasFeature(skin, feature)
 }

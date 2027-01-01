@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import { readdirSync } from 'fs'
 import { join } from 'path'
 import { ArcoThemeMode, SkinId, ViewType } from '@shared/enums'
-import { ARCO_THEME_ATTRIBUTE, SKIN_ATTRIBUTE, SKIN_CONFIG, SKIN_ORDER, applySkinToElement } from '../skins'
+import { ARCO_THEME_ATTRIBUTE, SKIN_ATTRIBUTE, SKIN_CONFIG, SKIN_ORDER, SkinFeature, applySkinToElement, skinHasFeature } from '../skins'
 import { DEFAULT_LEXICON, LEDGER_LEXICON, LexiconTerm } from '../lexicon'
 
 describe('applySkinToElement', () => {
@@ -54,6 +54,27 @@ describe('SKIN_CONFIG', () => {
     const sheets = readdirSync(join(process.cwd(), 'src/renderer/theme/skins'))
     const needsSheet = Object.values(SkinId).filter((skin) => SKIN_CONFIG[skin].lexicon !== DEFAULT_LEXICON)
     for (const skin of needsSheet) expect(sheets).toContain(`${skin}.css`)
+  })
+})
+
+describe('skinHasFeature', () => {
+  it('keeps the plain skins unornamented', () => {
+    for (const skin of [SkinId.Default, SkinId.Dark]) {
+      for (const feature of Object.values(SkinFeature)) expect(skinHasFeature(skin, feature)).toBe(false)
+    }
+  })
+
+  it('gives the Ledger its ink filters and wax seals', () => {
+    expect(skinHasFeature(SkinId.Ledger, SkinFeature.InkFilters)).toBe(true)
+    expect(skinHasFeature(SkinId.Ledger, SkinFeature.WaxSealCompletion)).toBe(true)
+  })
+
+  it('never enables wax seals without the ink filters they are drawn with', () => {
+    for (const skin of Object.values(SkinId)) {
+      if (skinHasFeature(skin, SkinFeature.WaxSealCompletion)) {
+        expect(skinHasFeature(skin, SkinFeature.InkFilters)).toBe(true)
+      }
+    }
   })
 })
 

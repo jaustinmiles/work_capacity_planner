@@ -3,6 +3,7 @@
 
 /* Theme variables + skins (both entry points load this file after Arco's CSS, so overrides win) */
 @import './theme/theme.css';
+@import './theme/ornaments.css';
 @import './theme/skins/ledger.css';
 
 @tailwind base;

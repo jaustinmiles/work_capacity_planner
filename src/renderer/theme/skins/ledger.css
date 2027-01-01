@@ -104,3 +104,72 @@ body[data-skin='ledger'] .arco-menu,
 body[data-skin='ledger'] .arco-tooltip-content {
   font-family: var(--tp-font-body);
 }
+
+/* ── Ribbon-bookmark navigation ─────────────────────────────────────────────
+ * The main nav tabs become silk ribbons hanging from the book's top edge. The active chapter's
+ * ribbon hangs lowest. Each ribbon takes a dye from the ink ladders (cycled by position).
+ */
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-ink {
+  display: none;
+}
+
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title {
+  --tp-ribbon: var(--red-7);
+  margin: 0 3px;
+  padding: 4px 12px 14px;
+  color: var(--color-white);
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18), transparent 30%, transparent 70%, rgba(0, 0, 0, 0.22)),
+    rgb(var(--tp-ribbon));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  transform: translateY(-8px);
+  transition: transform 0.2s ease, padding 0.2s ease;
+}
+
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title:hover {
+  color: var(--color-white);
+  transform: translateY(-4px);
+}
+
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title-active,
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title-active:hover {
+  color: var(--color-white);
+  padding-bottom: 20px;
+  transform: translateY(0);
+}
+
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title:nth-child(10n + 2) { --tp-ribbon: var(--arcoblue-7); }
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title:nth-child(10n + 3) { --tp-ribbon: var(--green-7); }
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title:nth-child(10n + 4) { --tp-ribbon: var(--purple-7); }
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title:nth-child(10n + 5) { --tp-ribbon: var(--gold-7); }
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title:nth-child(10n + 6) { --tp-ribbon: var(--cyan-8); }
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title:nth-child(10n + 7) { --tp-ribbon: var(--orangered-7); }
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title:nth-child(10n + 8) { --tp-ribbon: var(--magenta-7); }
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title:nth-child(10n + 9) { --tp-ribbon: var(--lime-8); }
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title:nth-child(10n) { --tp-ribbon: var(--gray-8); }
+
+/* ── Hand-inked borders ─────────────────────────────────────────────────────
+ * The real border goes transparent and an ink line is redrawn on a pseudo-element through the
+ * #tp-ink-rough displacement filter (mounted by SkinOrnamentDefs). The filter touches only the
+ * pseudo-element, never the card's text.
+ */
+body[data-skin='ledger'] .arco-card-bordered {
+  border-color: transparent;
+}
+
+body[data-skin='ledger'] .arco-card-bordered::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1.8px solid rgb(var(--gray-9));
+  border-radius: inherit;
+  opacity: 0.5;
+  filter: url(#tp-ink-rough);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title {
+    transition: none;
+  }
+}

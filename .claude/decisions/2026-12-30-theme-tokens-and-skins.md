@@ -58,7 +58,10 @@ every token references a real variable in the correct form (`rgb()` around palet
 1. ✅ Skin plumbing (feature/ledger-skin, stacked on #163) — plus a free Dark skin: `SkinId` enum + config registry, persisted choice, `body[data-skin]`, Arco
    variable overrides, fonts, shadow variables, and the skin lexicon (game wording; the lexicon and
    skin always switch together).
-2. Ledger shell: ribbon-bookmark navigation, parchment and ink SVG filters, wax-seal completion.
+2. ✅ Ledger shell (same branch/PR as phase 1): ribbon-bookmark nav tabs (pure CSS), hand-inked card
+   borders (shared `#tp-ink-rough` SVG filter on a `::after` overlay), wax-seal completion stamp on
+   completed tasks, lexicon on the Sprint board columns. Ornaments are gated by `SkinFeature` flags
+   on the skin config, not by checking the skin id.
 3. Motion and sound (reduce-motion aware).
 
 ## Reversibility

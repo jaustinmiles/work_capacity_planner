@@ -7,12 +7,24 @@ import { DEFAULT_LEXICON, LEDGER_LEXICON, type Lexicon } from './lexicon'
  * this config holds what JS needs: the Arco color mode it builds on and its wording.
  * Adding a skin = one SkinId + one entry here + (optionally) one stylesheet.
  */
+/**
+ * Ornaments that need JS/markup (not just CSS variables). Pure-CSS treatments (ribbon tabs,
+ * paper grain) live in the skin stylesheet and need no flag.
+ */
+export enum SkinFeature {
+  /** Mount the SVG filter defs (`#tp-ink-rough`, `#tp-ink-wash`) that hand-inked CSS borders use. */
+  InkFilters = 'inkFilters',
+  /** Completed quests get a wax seal stamped beside them. */
+  WaxSealCompletion = 'waxSealCompletion',
+}
+
 export interface SkinDefinition {
   label: string
   description: string
   /** Arco's base mode the skin's CSS overrides layer on top of. */
   arcoTheme: ArcoThemeMode
   lexicon: Lexicon
+  features: SkinFeature[]
 }
 
 export const SKIN_CONFIG: Record<SkinId, SkinDefinition> = {
@@ -21,19 +33,35 @@ export const SKIN_CONFIG: Record<SkinId, SkinDefinition> = {
     description: 'Clean light interface',
     arcoTheme: ArcoThemeMode.Light,
     lexicon: DEFAULT_LEXICON,
+    features: [],
   },
   [SkinId.Dark]: {
     label: 'Dark',
     description: 'Low-light interface',
     arcoTheme: ArcoThemeMode.Dark,
     lexicon: DEFAULT_LEXICON,
+    features: [],
   },
   [SkinId.Ledger]: {
     label: "Adventurer's Ledger",
     description: 'Parchment, ink and wax — your work as a quest journal',
     arcoTheme: ArcoThemeMode.Light,
     lexicon: LEDGER_LEXICON,
+    features: [SkinFeature.InkFilters, SkinFeature.WaxSealCompletion],
   },
+}
+
+export function skinHasFeature(skin: SkinId, feature: SkinFeature): boolean {
+  return SKIN_CONFIG[skin].features.includes(feature)
+}
+
+/**
+ * Ids of the SVG filters mounted by `SkinOrnamentDefs` (when a skin has `InkFilters`).
+ * Skin stylesheets reference them literally, e.g. `filter: url(#tp-ink-rough)`.
+ */
+export enum InkFilterId {
+  /** Slight displacement — makes straight borders look hand-inked. */
+  Rough = 'tp-ink-rough',
 }
 
 /** Display order for pickers. */

@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useCallback } from 'react'
 import { Layout, Typography, ConfigProvider, Button, Space, Badge, Spin, Alert, Popconfirm, Tabs, Modal, Dropdown, Menu } from '@arco-design/web-react'
 import { IconApps, IconCalendar, IconList, IconBranch, IconSchedule, IconDelete, IconUserGroup, IconClockCircle, IconMenuFold, IconMenuUnfold, IconSettings, IconStar, IconMindMapping, IconBulb, IconBook, IconSkin, IconCheck } from '@arco-design/web-react/icon'
-import { FloatingChatButton, FloatingSidebarButton } from './components/layout'
+import { FloatingChatButton, FloatingSidebarButton, SkinOrnamentDefs } from './components/layout'
 import { MOBILE_LAYOUT } from '@shared/constants'
 import enUS from '@arco-design/web-react/es/locale/en-US'
 import { Message } from './components/common/Message'
@@ -497,6 +497,7 @@ function AppContent() {
 
   return (
     <ConfigProvider locale={enUS}>
+      <SkinOrnamentDefs />
         <Layout style={{ minHeight: '100vh' }}>
           <Sider
             collapsible

@@ -33,11 +33,14 @@ import { Message } from '../common/Message'
 import { logger } from '@/logger'
 import type { Task, Endeavor } from '@shared/types'
 import { ThemeColor } from '../../theme/theme-tokens'
+import { useLexicon } from '../../hooks/useSkinTheme'
+import { LexiconTerm } from '../../theme/lexicon'
 
 const { Title, Text } = Typography
 
 export function SprintBoard(): React.ReactElement {
   const { isMobile } = useResponsive()
+  const lexicon = useLexicon()
 
   const {
     tasks,
@@ -329,21 +332,21 @@ export function SprintBoard(): React.ReactElement {
         >
           <SprintColumn
             id="backlog"
-            title="Backlog"
+            title={lexicon.term(LexiconTerm.Backlog)}
             tasks={backlogTasks}
             activeId={activeId}
             taskEndeavorMap={taskEndeavorMap}
           />
           <SprintColumn
             id="sprint"
-            title="Sprint"
+            title={lexicon.term(LexiconTerm.InSprint)}
             tasks={sprintTasks}
             activeId={activeId}
             taskEndeavorMap={taskEndeavorMap}
           />
           <SprintColumn
             id="completed"
-            title="Completed"
+            title={lexicon.term(LexiconTerm.Completed)}
             tasks={completedTasks}
             activeId={activeId}
             taskEndeavorMap={taskEndeavorMap}

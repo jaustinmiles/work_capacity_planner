@@ -115,3 +115,21 @@ src/renderer/store/useLayoutStore.ts skin + setSkin (persisted; NOT reset by res
 - Visual check: `npx vite --config vite.config.web.ts --port <free>` + Playwright with
   `localStorage['layout-preferences'] = {state:{skin}}` seeded via `addInitScript`. The shell renders
   without the API server (an error banner is expected).
+
+## Ornaments (Phase 2, 2027-01-01)
+
+Skin-specific decoration beyond colors/fonts. **Gate by capability, never by skin id:**
+`SkinDefinition.features: SkinFeature[]` + `useSkinFeature(SkinFeature.X)` (components) /
+`skinHasFeature()` (pure). A new skin opts into an ornament by listing the feature.
+
+- **Ribbon nav** — pure CSS in `skins/ledger.css` on `.arco-layout-header .arco-tabs-header-title`
+  (ink bar hidden, per-`nth-child` `--tp-ribbon` dye, clip-path notch, active ribbon hangs lower).
+- **Inked borders** — `SkinOrnamentDefs` (mounted once in `App`, renders only when `InkFilters` is on)
+  defines `#tp-ink-rough` (`InkFilterId.Rough`). CSS draws card borders as an `::after` overlay with
+  `filter: url(#tp-ink-rough)` so the card *content* is never displaced. Tuning lesson: high
+  `baseFrequency`/`scale` tears a thin line into gaps and ticks; keep frequency ~0.02, scale ~2, and a
+  sub-pixel `feGaussianBlur` after the displacement to smooth whole-pixel stair-steps (reads as ink bleed).
+- **Wax seal** — `components/common/WaxSeal.tsx` (SVG, token colors, optional ink filter) shown on
+  completed tasks in `TaskItem` when `WaxSealCompletion` is on. The stamp animation plays only on a
+  live completion via `hooks/useBecameTrue` (false→true after mount), not for already-done items on load.
+  Keyframes in `theme/ornaments.css`, disabled under `prefers-reduced-motion`.

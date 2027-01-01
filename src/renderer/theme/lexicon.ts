@@ -10,6 +10,9 @@ export enum LexiconTerm {
   Settings = 'settings',
   Sessions = 'sessions',
   Appearance = 'appearance',
+  Backlog = 'backlog',
+  InSprint = 'inSprint',
+  Completed = 'completed',
 }
 
 export interface Lexicon {
@@ -41,6 +44,9 @@ export const DEFAULT_LEXICON: Lexicon = {
     [LexiconTerm.Settings]: 'Settings',
     [LexiconTerm.Sessions]: 'Sessions',
     [LexiconTerm.Appearance]: 'Appearance',
+    [LexiconTerm.Backlog]: 'Backlog',
+    [LexiconTerm.InSprint]: 'Sprint',
+    [LexiconTerm.Completed]: 'Completed',
   },
 }
 
@@ -66,5 +72,8 @@ export const LEDGER_LEXICON: Lexicon = {
     [LexiconTerm.Settings]: 'Settings',
     [LexiconTerm.Sessions]: 'Save Slots',
     [LexiconTerm.Appearance]: 'Binding',
+    [LexiconTerm.Backlog]: 'Inventory',
+    [LexiconTerm.InSprint]: 'Current Chapter',
+    [LexiconTerm.Completed]: 'Deeds Done',
   },
 }
