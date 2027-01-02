@@ -72,5 +72,87 @@ Existing raw `var(--color-…)` strings → the matching `ThemeColor` (e.g. `var
   There is no `<canvas>` drawing in the renderer.
 - A token passed into Arco props (`<Tag color>`, `<Progress color>`, `<Badge color>`) works: Arco
   applies non-preset colors as inline styles.
-- `rgba(0,0,0,…)` shadows/overlays are NOT tokenized yet (Phase 1: skin-specific shadow vars).
+- Shadows = `ThemeShadow` (`Subtle`/`Raised`/`Floating`/`Edge`), overlays = `ThemeColor.TooltipBg` /
+  `OverlayHover`, colored glows = `withAlpha(ThemeColor.X, n)`. No `rgba()` literals outside `theme/`
+  (guard-tested). All shadows derive from ONE triplet, `--tp-shadow-color`, in `theme/theme.css`.
 - Stylesheets (`*.css`) use the same Arco variables directly.
+
+## Skins (Phase 1, 2026-12-31)
+
+A **skin** = colors + fonts + elevation + **wording**, always switched together (product decision:
+the game vocabulary is never a separate toggle). Skins: `Default`, `Dark`, `Ledger` (`SkinId` in
+`@shared/enums`).
+
+```
+src/renderer/theme/
+  theme-tokens.ts     ThemeColor / ThemeShadow / withAlpha (the only way components get colors)
+  theme.css           app-level vars Arco lacks (--tp-shadow-*, --tp-overlay-hover) + opaque body base
+  skins.ts            SKIN_CONFIG registry: label, Arco base mode, lexicon; applySkinToElement()
+  lexicon.ts          LexiconTerm + per-skin Lexicon (views: Record<ViewType,…>, terms: Record<…>)
+  skins/ledger.css    body[data-skin='ledger'] { Arco --gray-*/hue ladders, --color-bg-*, fonts, … }
+src/renderer/hooks/useSkinTheme.ts   useApplySkin() (mounted once in App) + useLexicon()
+src/renderer/store/useLayoutStore.ts skin + setSkin (persisted; NOT reset by resetToDefaults)
+```
+
+- **Add a skin** = one `SkinId` + one `SKIN_CONFIG` entry + one `skins/<id>.css` (imported in
+  `index.css`) + optionally a lexicon. `skins.test.ts` enforces completeness.
+- **Add wording** = a `LexiconTerm` (or use `lexicon.view(ViewType.X)`) + an entry in every lexicon
+  (the `Record` types make a missing entry a type error). Use `useLexicon()` in components.
+- **How a skin re-colors everything:** Arco derives text/border/fill from `--gray-1..10` and status
+  colors from hue ladders (`--arcoblue-*`, `--green-*`, `--orange-*`, `--red-*`, …), so a skin
+  overrides those triplets; backgrounds (`--color-bg-1..5`, `--color-white`) are literal `#fff` in
+  Arco and need explicit overrides. Data colors are never touched.
+
+### Gotchas learned building it
+- **Never pass `theme` to Arco's `ConfigProvider`.** It writes `--arcoblue-*` as INLINE styles on
+  `<body>`, which beat every skin stylesheet. (It was set to Arco's default anyway — removed.)
+- **Two entry points** (`src/renderer/main.tsx` Electron, `src/web/main.tsx` browser). Theme CSS is
+  `@import`ed from `index.css`, which both load AFTER Arco's CSS — never import theme CSS per-entry.
+- **Arco's fills are translucent in dark mode** (opaque in light). `theme.css` paints `body` with
+  `--color-bg-1`; without it the white canvas shows through (white header, invisible text).
+- Fonts: `@fontsource/cinzel` + `@fontsource/eb-garamond` (OFL-1.1, bundled for offline), imported from
+  `theme/fonts.ts` (loaded by `skins.ts`) — **NOT via CSS `@import`**: Tailwind's PostCSS plugin
+  inlines CSS imports before Vite rewrites `url()`, so fontsource's relative `./files/*.woff2` paths
+  silently break (build succeeds, fonts 404 — check `dist/web/assets` for `.woff2`). **Latin subset, only the weights used** (each weight/subset is a
+  separate woff2; the package index imports everything). `@font-face` is lazy, so other skins never
+  download them. Add a face only when something renders it (the handwriting face for companion notes
+  was dropped until that feature exists).
+- Visual check: `npx vite --config vite.config.web.ts --port <free>` + Playwright with
+  `localStorage['layout-preferences'] = {state:{skin}}` seeded via `addInitScript`. The shell renders
+  without the API server (an error banner is expected).
+
+## Ornaments (Phase 2, 2027-01-01)
+
+Skin-specific decoration beyond colors/fonts. **Gate by capability, never by skin id:**
+`SkinDefinition.features: SkinFeature[]` + `useSkinFeature(SkinFeature.X)` (components) /
+`skinHasFeature()` (pure). A new skin opts into an ornament by listing the feature.
+
+- **Ribbon nav** — pure CSS in `skins/ledger.css` on `.arco-layout-header .arco-tabs-header-title`
+  (ink bar hidden, per-`nth-child` `--tp-ribbon` dye, clip-path notch, active ribbon hangs lower).
+- **Inked borders** — `SkinOrnamentDefs` (mounted once in `App`, renders only when `InkFilters` is on)
+  defines `#tp-ink-rough` (`InkFilterId.Rough`). CSS draws card borders as an `::after` overlay with
+  `filter: url(#tp-ink-rough)` so the card *content* is never displaced. Tuning lesson: high
+  `baseFrequency`/`scale` tears a thin line into gaps and ticks; keep frequency ~0.02, scale ~2, and a
+  sub-pixel `feGaussianBlur` after the displacement to smooth whole-pixel stair-steps (reads as ink bleed).
+- **Wax seal** — `components/common/WaxSeal.tsx` (SVG, token colors, optional ink filter) shown on
+  completed tasks in `TaskItem` when `WaxSealCompletion` is on. The stamp animation plays only on a
+  live completion via `hooks/useBecameTrue` (false→true after mount), not for already-done items on load.
+  Keyframes in `theme/ornaments.css`, disabled under `prefers-reduced-motion`.
+
+## Motion & sound (Phase 3, 2027-01-01)
+
+- **Motion is CSS in the skin stylesheet, hooked on skin-agnostic class names** (`OrnamentClass` in
+  `skins.ts`). The active-view wrapper in `App.tsx` is `key={activeView}` + `OrnamentClass.ViewPage`,
+  so a skin animation replays on every view switch. Entrance animations use **no fill-mode**: a
+  transform left on the wrapper would re-anchor `position: fixed` descendants (canvases, popovers).
+  Every animation has a `prefers-reduced-motion` override.
+- **Sound = synthesized Web Audio, no assets.** `theme/skin-sounds.ts`: `SOUND_RECIPES` (pure data —
+  filtered-noise and pitch-swept-tone layers) + the one `skinSoundPlayer` (one AudioContext per page;
+  no-op where Web Audio is missing, e.g. jsdom; same cue within `CUE_COOLDOWN_SEC` collapses, so a task
+  rendered in two lists stamps once). Dedupe uses `AudioContext.currentTime`, not wall-clock time.
+- **Gate through `useSkinSound()` / `useSoundOnChange()`** — audible only if the skin has
+  `SkinFeature.Sounds` AND `useLayoutStore.soundEffectsEnabled` (default **false**, opt-in; not reset by
+  `resetToDefaults`). Never call `skinSoundPlayer.play` directly from a component.
+- Add a sound = one `SkinSound` + one recipe (tests enforce quiet gains, positive ramp endpoints, < 0.5 s).
+- Web Audio type names had to be declared in `eslint.config.js` globals (the repo lists browser
+  globals explicitly).

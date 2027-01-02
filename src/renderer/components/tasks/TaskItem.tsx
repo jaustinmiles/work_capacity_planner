@@ -14,7 +14,12 @@ import { useSortedUserTaskTypes } from '../../store/useUserTaskTypeStore'
 import dayjs from 'dayjs'
 import relativeTime from 'dayjs/plugin/relativeTime'
 import { logger } from '@/logger'
-import { ThemeColor } from '../../theme/theme-tokens'
+import { ThemeColor, ThemeShadow } from '../../theme/theme-tokens'
+import { WaxSeal } from '../common/WaxSeal'
+import { useSkinFeature, useSkinSound } from '../../hooks/useSkinTheme'
+import { useBecameTrue } from '../../hooks/useBecameTrue'
+import { SkinFeature } from '../../theme/skins'
+import { SkinSound } from '../../theme/skin-sounds'
 
 
 dayjs.extend(relativeTime)
@@ -31,6 +36,12 @@ interface TaskItemProps {
 export function TaskItem({ task, showUnarchive = false, matchedStepIds }: TaskItemProps) {
   const { toggleTaskComplete, deleteTask, selectTask, updateTask, loadTasks, promoteTaskToWorkflow } = useTaskStore()
   const userTypes = useSortedUserTaskTypes()
+  const showWaxSeal = useSkinFeature(SkinFeature.WaxSealCompletion) && task.completed
+  const justCompleted = useBecameTrue(task.completed)
+  const playSound = useSkinSound()
+  useEffect(() => {
+    if (justCompleted) playSound(SkinSound.WaxStamp)
+  }, [justCompleted, playSound])
   const [isEditing, setIsEditing] = useState(false)
   const [editedName, setEditedName] = useState(task.name)
   const [showEditModal, setShowEditModal] = useState(false)
@@ -122,7 +133,7 @@ export function TaskItem({ task, showUnarchive = false, matchedStepIds }: TaskIt
       }}
       onMouseEnter={(e) => {
         if (!task.completed) {
-          e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.08)'
+          e.currentTarget.style.boxShadow = ThemeShadow.Raised
           e.currentTarget.style.borderColor = ThemeColor.BorderStrong
         }
       }}
@@ -180,6 +191,7 @@ export function TaskItem({ task, showUnarchive = false, matchedStepIds }: TaskIt
                 >
                   {task.name}
                 </Text>
+                {showWaxSeal && <WaxSeal stamping={justCompleted} />}
 
                 <div style={{ marginTop: 8 }}>
                   <Space size="medium" wrap>

@@ -12,7 +12,7 @@ import { Button, Typography, Tag } from '@arco-design/web-react'
 import { ComparisonType } from '@/shared/constants'
 import type { ComparisonResult, ItemId } from '../../utils/comparison-graph'
 import { getItemLabel, type TournamentItem } from './tournament-utils'
-import { ThemeColor } from '../../theme/theme-tokens'
+import { ThemeColor, withAlpha } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -282,7 +282,7 @@ function MatchCard({ match, titleById, isActive, onPick, isCompact }: MatchCardP
         background: cardBg,
         border: `${cardBorderWidth}px solid ${cardBorder}`,
         borderRadius: 6,
-        boxShadow: isActive ? '0 0 0 3px rgba(255, 125, 0, 0.12)' : undefined,
+        boxShadow: isActive ? `0 0 0 3px ${withAlpha(ThemeColor.Warning, 12)}` : undefined,
         overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',

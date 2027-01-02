@@ -8,7 +8,7 @@
 import React from 'react'
 import { Handle, Position } from 'reactflow'
 import type { NodeProps } from 'reactflow'
-import { hexToRgba } from './graph-layout-utils'
+import { withAlpha } from '../../../theme/theme-tokens'
 
 interface GoalNodeData {
   label: string
@@ -27,14 +27,14 @@ export const GoalNode = React.memo(({ data }: NodeProps<GoalNodeData>) => {
         height: 52,
         borderRadius: '50%',
         background: isHighlighted
-          ? hexToRgba(data.color, 0.3)
-          : hexToRgba(data.color, 0.15),
+          ? withAlpha(data.color, 30)
+          : withAlpha(data.color, 15),
         border: `3px solid ${data.color}`,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         boxShadow: isHighlighted
-          ? `0 0 12px ${hexToRgba(data.color, 0.5)}`
+          ? `0 0 12px ${withAlpha(data.color, 50)}`
           : 'none',
         transition: 'box-shadow 0.3s, background 0.3s',
       }}

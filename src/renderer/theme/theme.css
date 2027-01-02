@@ -1,0 +1,22 @@
+/*
+ * App-level theme variables — the concepts Arco has no variable for.
+ * Colors still come from Arco's variables (see theme-tokens.ts); these add elevation.
+ * Skins override them on body[data-skin='…'] (see skins/*.css).
+ */
+body {
+  /*
+   * Opaque base for every skin. Arco's fills (--color-fill-*) are OPAQUE in light mode but
+   * translucent overlays in dark mode; without a painted base, the white browser canvas
+   * shows through them (white header/content, invisible text in the dark skin).
+   */
+  background-color: var(--color-bg-1);
+  color: var(--color-text-1);
+
+  /* RGB triplet so every shadow can be re-tinted by one override (e.g. warm ink-brown). */
+  --tp-shadow-color: 0, 0, 0;
+  --tp-shadow-subtle: 0 1px 4px rgba(var(--tp-shadow-color), 0.08);
+  --tp-shadow-raised: 0 2px 8px rgba(var(--tp-shadow-color), 0.12);
+  --tp-shadow-floating: 0 4px 12px rgba(var(--tp-shadow-color), 0.15);
+  --tp-shadow-edge: 2px 0 8px rgba(var(--tp-shadow-color), 0.1);
+  --tp-overlay-hover: rgba(var(--tp-shadow-color), 0.05);
+}

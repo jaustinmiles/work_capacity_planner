@@ -20,7 +20,7 @@ import { logger } from '@/logger'
 import { useSortedUserTaskTypes } from '../../../store/useUserTaskTypeStore'
 import { useDeepWorkBoardStore } from '../../../store/useDeepWorkBoardStore'
 import { useTaskStore } from '../../../store/useTaskStore'
-import { ThemeColor, withAlpha } from '../../../theme/theme-tokens'
+import { ThemeColor, ThemeShadow, withAlpha } from '../../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -80,8 +80,8 @@ function DeepWorkTaskNodeInner({ data, selected }: NodeProps<DeepWorkTaskNodeDat
         boxShadow: selected
           ? `0 0 0 2px ${ThemeColor.Primary}`
           : status === DeepWorkNodeStatus.Active
-            ? '0 0 12px rgba(0, 180, 42, 0.4)'
-            : '0 1px 4px rgba(0, 0, 0, 0.08)',
+            ? `0 0 12px ${withAlpha(ThemeColor.Success, 40)}`
+            : ThemeShadow.Subtle,
         cursor: 'grab',
         transition: 'box-shadow 0.2s, opacity 0.2s',
         position: 'relative',

@@ -16,6 +16,8 @@ const HEX_COLOR = /#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g
 const NONEXISTENT_ARCO_VAR =
   /var\(--color-(primary|success|warning|danger|link|orangered|orange|gold|yellow|lime|green|cyan|blue|arcoblue|purple|pinkpurple|magenta|red|gray)-\d+\)/g
 const RAW_COLOR_VAR = /var\(--color-[a-z0-9-]+\)/g
+/** Literal translucent colors/shadows — elevation and overlays are theme variables now. */
+const RGBA_LITERAL = /rgba\(\s*\d/g
 
 /** Data-color files → exact number of hex literals allowed (keep in sync when palettes change). */
 const DATA_COLOR_ALLOWLIST: Record<string, number> = {
@@ -23,17 +25,12 @@ const DATA_COLOR_ALLOWLIST: Record<string, number> = {
   'components/settings/TaskTypeManager.tsx': 13,
   'components/time-sinks/TimeSinkManager.tsx': 10,
   'components/endeavors/EndeavorForm.tsx': 8,
-  // Fallbacks for a persisted user color that feed JS hex math (hexToRgba / averaging) or <Tag>
-  'components/endeavors/graph/graph-layout-utils.ts': 2,
-  'components/endeavors/graph/TaskStepGraphNode.tsx': 1,
-  'components/tasks/InteractiveWorkflowGraph.tsx': 1,
+  // Fallbacks for a persisted user color that feed JS hex math (RadarChart averaging) or <Tag>
   'components/status/RadarChart.tsx': 1,
   'components/sprint/SprintTaskCard.tsx': 1,
   'components/timeline/ScheduleMetricsPanel.tsx': 1,
   // Type-color fallback (1) + the sleep block's night-sky gradient (2) — skin decision, Phase 1
   'components/timeline/GanttChart.tsx': 3,
-  // Arco's ConfigProvider `primaryColor` API requires a literal hex
-  'App.tsx': 1,
   // Example JSON shown to the AI, and a doc-comment example
   'prompts/brainstorm-chat-system.ts': 1,
   'theme/theme-tokens.ts': 1,
@@ -72,9 +69,9 @@ describe('renderer color hygiene', () => {
     expect(stale).toEqual([])
   })
 
-  it('has no hex colors in stylesheets', () => {
+  it('has no hex colors in stylesheets outside theme/ (skins are where values are defined)', () => {
     const offenders = sourceFiles(RENDERER_ROOT, ['.css'])
-      .filter((path) => countMatches(path, HEX_COLOR) > 0)
+      .filter((path) => !path.startsWith(THEME_DIR) && countMatches(path, HEX_COLOR) > 0)
       .map((path) => relative(RENDERER_ROOT, path))
     expect(offenders).toEqual([])
   })
@@ -84,6 +81,13 @@ describe('renderer color hygiene', () => {
     // themselves are verified against arco.css in theme-tokens.test.ts.
     const offenders = allFiles
       .filter((path) => !path.startsWith(THEME_DIR) && countMatches(path, NONEXISTENT_ARCO_VAR) > 0)
+      .map((path) => relative(RENDERER_ROOT, path))
+    expect(offenders).toEqual([])
+  })
+
+  it('has no rgba() literals outside theme/ (use ThemeShadow / withAlpha / theme variables)', () => {
+    const offenders = allFiles
+      .filter((path) => !path.startsWith(THEME_DIR) && countMatches(path, RGBA_LITERAL) > 0)
       .map((path) => relative(RENDERER_ROOT, path))
     expect(offenders).toEqual([])
   })

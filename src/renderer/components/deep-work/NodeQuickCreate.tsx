@@ -7,6 +7,7 @@
 
 import { useState, useCallback } from 'react'
 import { Input } from '@arco-design/web-react'
+import { ThemeShadow } from '../../theme/theme-tokens'
 
 interface NodeQuickCreateProps {
   position: { x: number; y: number }
@@ -56,7 +57,7 @@ export function NodeQuickCreate({ position, onConfirm, onCancel }: NodeQuickCrea
         style={{
           width: 200,
           borderRadius: 8,
-          boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
+          boxShadow: ThemeShadow.Floating,
           fontSize: 14,
         }}
       />

@@ -1,17 +1,19 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'fs'
 import { join } from 'path'
-import { ThemeColor, withAlpha } from '../theme-tokens'
+import { ThemeColor, ThemeShadow, withAlpha } from '../theme-tokens'
 
 const ARCO_CSS = readFileSync(
   join(process.cwd(), 'node_modules/@arco-design/web-react/dist/css/arco.css'),
   'utf8',
 )
+/** App-level variables for concepts Arco has no variable for (elevation, overlays). */
+const APP_THEME_CSS = readFileSync(join(process.cwd(), 'src/renderer/theme/theme.css'), 'utf8')
 
 /** name → first light-theme definition value, e.g. `primary-6` → `var(--arcoblue-6)`. */
-function arcoDefinitions(): Map<string, string> {
+function themeDefinitions(): Map<string, string> {
   const defs = new Map<string, string>()
-  for (const match of ARCO_CSS.matchAll(/--([a-z0-9-]+):\s*([^;]+);/g)) {
+  for (const match of `${ARCO_CSS}\n${APP_THEME_CSS}`.matchAll(/--([a-z0-9-]+):\s*([^;]+);/g)) {
     const [, name, value] = match
     if (name && value && !defs.has(name)) defs.set(name, value.trim())
   }
@@ -33,9 +35,9 @@ const RGB_TRIPLET = /^\d{1,3},\s*\d{1,3},\s*\d{1,3}$/
 const tokens = Object.entries(ThemeColor)
 
 describe('ThemeColor', () => {
-  const defs = arcoDefinitions()
+  const defs = themeDefinitions()
 
-  it.each(tokens)('%s references a variable Arco actually defines', (_key, token) => {
+  it.each(tokens)('%s references a variable Arco (or theme.css) actually defines', (_key, token) => {
     const name = token.match(/var\(--([a-z0-9-]+)\)/)?.[1]
     expect(name).toBeTruthy()
     expect(resolve(defs, name ?? '')).not.toBeNull()
@@ -50,6 +52,15 @@ describe('ThemeColor', () => {
   it('has no duplicate values (each token is a distinct role)', () => {
     const values = tokens.map(([, v]) => v)
     expect(new Set(values).size).toBe(values.length)
+  })
+})
+
+describe('ThemeShadow', () => {
+  const defs = themeDefinitions()
+
+  it.each(Object.entries(ThemeShadow))('%s references a shadow defined in theme.css', (_key, token) => {
+    const name = token.match(/^var\(--([a-z0-9-]+)\)$/)?.[1] ?? ''
+    expect(resolve(defs, name)).toMatch(/rgba\(var\(--tp-shadow-color\)/)
   })
 })
 

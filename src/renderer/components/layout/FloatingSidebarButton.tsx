@@ -2,6 +2,7 @@ import { ReactNode } from 'react'
 import { Button } from '@arco-design/web-react'
 import { IconMenuUnfold } from '@arco-design/web-react/icon'
 import { MOBILE_LAYOUT } from '@shared/constants'
+import { ThemeShadow } from '../../theme/theme-tokens'
 
 interface FloatingSidebarButtonProps {
   /** Click handler to expand sidebar */
@@ -48,7 +49,7 @@ export function FloatingSidebarButton({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        boxShadow: '2px 2px 8px rgba(0, 0, 0, 0.15)',
+        boxShadow: ThemeShadow.Floating,
         ...positionStyles,
       }}
     />

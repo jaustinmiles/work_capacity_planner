@@ -20,7 +20,7 @@ import { DeepWorkToolbar } from './DeepWorkToolbar'
 import { DeepWorkActionPanel } from './DeepWorkActionPanel'
 import { QuickChatBar } from './QuickChatBar'
 import { logger } from '@/logger'
-import { ThemeColor } from '../../theme/theme-tokens'
+import { ThemeColor, withAlpha } from '../../theme/theme-tokens'
 
 // Width threshold below which the action panel auto-collapses
 const RESPONSIVE_COLLAPSE_WIDTH = 1024
@@ -187,7 +187,7 @@ export function DeepWorkBoardView() {
               display: 'flex',
               justifyContent: 'center',
               alignItems: 'center',
-              background: 'rgba(255,255,255,0.8)',
+              background: withAlpha(ThemeColor.BgSurface, 80),
               zIndex: 10,
             }}>
               <Spin size={32} />

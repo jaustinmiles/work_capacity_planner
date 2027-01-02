@@ -84,7 +84,7 @@ export const DependencyEdge = React.memo(({
         >
           <div
             style={{
-              background: 'rgba(0, 0, 0, 0.75)',
+              background: ThemeColor.TooltipBg,
               color: ThemeColor.TextOnAccent,
               padding: '4px 8px',
               borderRadius: 4,

@@ -16,7 +16,7 @@ import { ensureQuickChatConversation, sendQuickCommand } from '../../services/qu
 import { useDeepWorkBoardStore } from '../../store/useDeepWorkBoardStore'
 import { ActionResultStatus } from '@shared/enums'
 import { logger } from '@/logger'
-import { ThemeColor } from '../../theme/theme-tokens'
+import { ThemeColor, ThemeShadow, withAlpha } from '../../theme/theme-tokens'
 
 export function QuickChatBar() {
   const loadBoards = useDeepWorkBoardStore((s) => s.loadBoards)
@@ -100,8 +100,8 @@ export function QuickChatBar() {
             gap: 8,
             padding: '6px 12px',
             borderRadius: 8,
-            background: 'rgba(255,255,255,0.92)',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+            background: withAlpha(ThemeColor.BgSurface, 92),
+            boxShadow: ThemeShadow.Raised,
             fontSize: 13,
             color: ThemeColor.TextSecondary,
           }}
@@ -120,7 +120,7 @@ export function QuickChatBar() {
         onPressEnter={submit}
         style={{
           borderRadius: 8,
-          boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+          boxShadow: ThemeShadow.Raised,
         }}
       />
     </div>

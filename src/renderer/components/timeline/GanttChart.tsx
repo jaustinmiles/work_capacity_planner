@@ -23,7 +23,7 @@ import { parseTimeOnDate, dateToYYYYMMDD, addDays } from '@shared/time-utils'
 import { useResponsive } from '../../providers/ResponsiveProvider'
 import { useLayoutStore } from '../../store/useLayoutStore'
 import { ULTRA_WIDE_DEFAULTS, MOBILE_LAYOUT } from '@shared/constants'
-import { ThemeColor, withAlpha } from '../../theme/theme-tokens'
+import { ThemeColor, ThemeShadow, withAlpha } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -880,7 +880,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
               top: '50%',
               left: '50%',
               transform: 'translate(-50%, -50%)',
-              backgroundColor: 'rgba(0, 0, 0, 0.8)',
+              backgroundColor: ThemeColor.TooltipBg,
               color: ThemeColor.TextOnAccent,
               padding: '12px 24px',
               borderRadius: 8,
@@ -912,7 +912,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
             backgroundColor: ThemeColor.BgSurface,
             padding: 8,
             borderRadius: 8,
-            boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+            boxShadow: ThemeShadow.Raised,
           }}>
             <Space wrap size="small">
               <Button.Group>
@@ -1232,7 +1232,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                               display: 'flex',
                               alignItems: 'center',
                               zIndex: 20,
-                              boxShadow: '2px 0 4px rgba(0,0,0,0.1)',
+                              boxShadow: ThemeShadow.Edge,
                             }}
                           >
                             {isBlockedRow && (
@@ -1243,7 +1243,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                                   marginLeft: 8,
                                   fontSize: 11,
                                   color: ThemeColor.TextTertiary,
-                                  backgroundColor: 'rgba(0,0,0,0.05)',
+                                  backgroundColor: ThemeColor.OverlayHover,
                                   padding: '2px 6px',
                                   borderRadius: 10,
                                 }}>
@@ -1260,7 +1260,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                                     marginLeft: 8,
                                     fontSize: 11,
                                     color: ThemeColor.TextTertiary,
-                                    backgroundColor: 'rgba(0,0,0,0.05)',
+                                    backgroundColor: ThemeColor.OverlayHover,
                                     padding: '2px 6px',
                                     borderRadius: 10,
                                   }}>
@@ -1656,7 +1656,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                             overflow: 'hidden',
                             transform: isHovered ? 'scaleY(1.1)' : 'scaleY(1)',
                             zIndex: isHovered ? 10 : 2,
-                            boxShadow: isHovered ? '0 2px 8px rgba(0,0,0,0.15)' : 'none',
+                            boxShadow: isHovered ? ThemeShadow.Raised : 'none',
                           }}
                         >
                           {/* Deadline Violation Badge */}
@@ -1722,14 +1722,14 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                                     top: '50%',
                                     left: '50%',
                                     transform: 'translate(-50%, -50%)',
-                                    background: countdown.remaining > 0 ? 'rgba(255, 255, 255, 0.95)' : withAlpha(ThemeColor.Success, 95),
+                                    background: countdown.remaining > 0 ? withAlpha(ThemeColor.BgSurface, 95) : withAlpha(ThemeColor.Success, 95),
                                     color: countdown.remaining > 0 ? ThemeColor.TextPrimary : ThemeColor.TextOnAccent,
                                     padding: '4px 10px',
                                     borderRadius: 4,
                                     fontSize: 11,
                                     fontWeight: 600,
                                     whiteSpace: 'nowrap',
-                                    boxShadow: '0 2px 6px rgba(0,0,0,0.15)',
+                                    boxShadow: ThemeShadow.Raised,
                                     border: countdown.remaining > 0 ? `1px solid ${ThemeColor.Border}` : `1px solid ${ThemeColor.Success}`,
                                   }}
                                 >
@@ -1762,7 +1762,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                                 <span style={{
                                   marginRight: 4,
                                   fontWeight: 'bold',
-                                  backgroundColor: 'rgba(255,255,255,0.2)',
+                                  backgroundColor: withAlpha(ThemeColor.TextOnAccent, 20),
                                   padding: '0 3px',
                                   borderRadius: 3,
                                   fontSize: '0.9em',
@@ -1810,7 +1810,7 @@ export function GanttChart({ tasks, sequencedTasks }: GanttChartProps) {
                 </Text>
                 <Text type="secondary" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                   <span style={{
-                    backgroundColor: 'rgba(0,0,0,0.1)',
+                    backgroundColor: ThemeColor.FillMuted,
                     padding: '0 4px',
                     borderRadius: 3,
                     color: ThemeColor.TextSecondary,

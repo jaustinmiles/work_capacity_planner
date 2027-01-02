@@ -14,7 +14,7 @@ import type { UserTaskType } from '@shared/user-task-types'
 import { getTypeColor, getTypeEmoji, getTypeName } from '@shared/user-task-types'
 import { formatMinutes } from '@shared/time-utils'
 import { useTaskStore } from '../../../store/useTaskStore'
-import { ThemeColor, withAlpha } from '../../../theme/theme-tokens'
+import { ThemeColor, ThemeShadow, withAlpha } from '../../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -84,7 +84,7 @@ export function TaskDragSidebar({ endeavors, userTypes }: TaskDragSidebarProps) 
         <Card
           size="small"
           style={{
-            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.12)',
+            boxShadow: ThemeShadow.Raised,
             borderRadius: 8,
             cursor: 'pointer',
             width: 40,
@@ -120,7 +120,7 @@ export function TaskDragSidebar({ endeavors, userTypes }: TaskDragSidebarProps) 
       <Card
         size="small"
         style={{
-          boxShadow: '0 2px 8px rgba(0, 0, 0, 0.12)',
+          boxShadow: ThemeShadow.Raised,
           borderRadius: 8,
           height: '100%',
           display: 'flex',

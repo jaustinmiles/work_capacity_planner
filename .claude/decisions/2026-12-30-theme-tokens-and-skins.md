@@ -53,13 +53,20 @@ every token references a real variable in the correct form (`rgb()` around palet
 
 ## Phases
 
-0. Token cleanup (this branch): hex → `ThemeColor`, broken variables fixed, CSS files on variables, plus a
+0. ✅ Token cleanup (PR #163): hex → `ThemeColor`, broken variables fixed, CSS files on variables, plus a
    guard test against new hex literals.
-1. Skin plumbing: `SkinId` enum + config registry, persisted choice, `body[data-skin]`, Arco
+1. ✅ Skin plumbing (feature/ledger-skin, stacked on #163) — plus a free Dark skin: `SkinId` enum + config registry, persisted choice, `body[data-skin]`, Arco
    variable overrides, fonts, shadow variables, and the skin lexicon (game wording; the lexicon and
    skin always switch together).
-2. Ledger shell: ribbon-bookmark navigation, parchment and ink SVG filters, wax-seal completion.
-3. Motion and sound (reduce-motion aware).
+2. ✅ Ledger shell (same branch/PR as phase 1): ribbon-bookmark nav tabs (pure CSS), hand-inked card
+   borders (shared `#tp-ink-rough` SVG filter on a `::after` overlay), wax-seal completion stamp on
+   completed tasks, lexicon on the Sprint board columns. Ornaments are gated by `SkinFeature` flags
+   on the skin config, not by checking the skin id.
+3. ✅ Motion and sound (same PR): CSS page-turn per view (`OrnamentClass.ViewPage`, re-keyed per
+   view) + ribbon drop, disabled under `prefers-reduced-motion`. Sounds are SYNTHESIZED (Web Audio
+   recipes in `theme/skin-sounds.ts`) — no audio assets to source. Sound is **opt-in** (off by
+   default, toggle in the Appearance menu) because unexpected audio is jarring for the ADHD audience;
+   it is gated by BOTH `SkinFeature.Sounds` and the user toggle.
 
 ## Reversibility
 

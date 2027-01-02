@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useCallback } from 'react'
 import { Layout, Typography, ConfigProvider, Button, Space, Badge, Spin, Alert, Popconfirm, Tabs, Modal, Dropdown, Menu } from '@arco-design/web-react'
-import { IconApps, IconCalendar, IconList, IconBranch, IconSchedule, IconDelete, IconUserGroup, IconClockCircle, IconMenuFold, IconMenuUnfold, IconSettings, IconStar, IconMindMapping, IconBulb, IconBook } from '@arco-design/web-react/icon'
-import { FloatingChatButton, FloatingSidebarButton } from './components/layout'
+import { IconApps, IconCalendar, IconList, IconBranch, IconSchedule, IconDelete, IconUserGroup, IconClockCircle, IconMenuFold, IconMenuUnfold, IconSettings, IconStar, IconMindMapping, IconBulb, IconBook, IconSkin, IconCheck, IconSound } from '@arco-design/web-react/icon'
+import { FloatingChatButton, FloatingSidebarButton, SkinOrnamentDefs } from './components/layout'
 import { MOBILE_LAYOUT } from '@shared/constants'
 import enUS from '@arco-design/web-react/es/locale/en-US'
 import { Message } from './components/common/Message'
@@ -51,13 +51,18 @@ import { useSchedulerStore } from './store/useSchedulerStore'
 import { connectStores } from './store/storeConnector'
 import { getDatabase } from './services/database'
 import { logger } from '@/logger'
-import { ThemeColor } from './theme/theme-tokens'
+import { ThemeColor, ThemeShadow } from './theme/theme-tokens'
+import { useApplySkin, useLexicon, useSkinFeature, useSoundOnChange } from './hooks/useSkinTheme'
+import { LexiconTerm } from './theme/lexicon'
+import { OrnamentClass, SKIN_CONFIG, SKIN_ORDER, SkinFeature } from './theme/skins'
+import { SkinSound } from './theme/skin-sounds'
+import { useLayoutStore } from './store/useLayoutStore'
 
 
 const { Header, Sider, Content } = Layout
 const { Title } = Typography
 
-import { TaskStatus, StepStatus, ViewType } from '@shared/enums'
+import { TaskStatus, StepStatus, ViewType, SkinId } from '@shared/enums'
 
 interface ExtractedTask {
   name: string
@@ -193,6 +198,13 @@ function AppContent() {
   // Responsive breakpoints
   const [screenWidth, setScreenWidth] = useState(window.innerWidth)
   const { isMobile, isCompact, isUltraWide, isSuperUltraWide } = useResponsive()
+  useApplySkin()
+  const lexicon = useLexicon()
+  const skin = useLayoutStore((state) => state.skin)
+  const setSkin = useLayoutStore((state) => state.setSkin)
+  const soundEffectsEnabled = useLayoutStore((state) => state.soundEffectsEnabled)
+  const setSoundEffectsEnabled = useLayoutStore((state) => state.setSoundEffectsEnabled)
+  const skinMakesSound = useSkinFeature(SkinFeature.Sounds)
 
   // Dynamic content max-width based on screen size
   const contentMaxWidth = useMemo(() => {
@@ -300,6 +312,8 @@ function AppContent() {
 
   // Stores now handle data refresh automatically through reactive subscriptions
   // No need for event listeners or manual refresh handlers
+
+  useSoundOnChange(activeView, SkinSound.PageTurn)
 
   // Log view changes
   useEffect(() => {
@@ -488,12 +502,8 @@ function AppContent() {
   }
 
   return (
-    <ConfigProvider
-      locale={enUS}
-      theme={{
-        primaryColor: '#165DFF',
-      }}
-    >
+    <ConfigProvider locale={enUS}>
+      <SkinOrnamentDefs />
         <Layout style={{ minHeight: '100vh' }}>
           <Sider
             collapsible
@@ -510,7 +520,7 @@ function AppContent() {
             trigger={null}
             style={{
               background: ThemeColor.BgSurface,
-              boxShadow: '2px 0 8px rgba(0,0,0,0.1)',
+              boxShadow: ThemeShadow.Edge,
               overflow: 'hidden',
               // Fully hide on mobile when collapsed
               display: isMobile && sidebarCollapsed ? 'none' : 'block',
@@ -596,7 +606,7 @@ function AppContent() {
                   title={
                     <Space>
                       <IconSchedule />
-                      {!isMobile && <span>Timeline</span>}
+                      {!isMobile && <span>{lexicon.view(ViewType.Timeline)}</span>}
                     </Space>
                   }
                 />
@@ -605,7 +615,7 @@ function AppContent() {
                   title={
                     <Space>
                       <IconCalendar />
-                      {!isMobile && <span>Schedule</span>}
+                      {!isMobile && <span>{lexicon.view(ViewType.Schedule)}</span>}
                     </Space>
                   }
                 />
@@ -614,7 +624,7 @@ function AppContent() {
                   title={
                     <Space>
                       <IconBranch />
-                      {!isMobile && <span>Workflows</span>}
+                      {!isMobile && <span>{lexicon.view(ViewType.Workflows)}</span>}
                       {activeWorkflows > 0 && <Badge count={activeWorkflows} dot />}
                     </Space>
                   }
@@ -624,7 +634,7 @@ function AppContent() {
                   title={
                     <Space>
                       <IconList />
-                      {!isMobile && <span>Tasks</span>}
+                      {!isMobile && <span>{lexicon.view(ViewType.Tasks)}</span>}
                       {incompleteTasks > 0 && <Badge count={incompleteTasks} dot />}
                     </Space>
                   }
@@ -634,7 +644,7 @@ function AppContent() {
                   title={
                     <Space>
                       <IconApps />
-                      {!isMobile && <span>Sprint</span>}
+                      {!isMobile && <span>{lexicon.view(ViewType.Sprint)}</span>}
                     </Space>
                   }
                 />
@@ -643,7 +653,7 @@ function AppContent() {
                   title={
                     <Space>
                       <IconStar />
-                      {!isMobile && <span>Endeavors</span>}
+                      {!isMobile && <span>{lexicon.view(ViewType.Endeavors)}</span>}
                     </Space>
                   }
                 />
@@ -652,7 +662,7 @@ function AppContent() {
                   title={
                     <Space>
                       <IconMindMapping />
-                      {!isMobile && <span>Deep Work</span>}
+                      {!isMobile && <span>{lexicon.view(ViewType.DeepWork)}</span>}
                     </Space>
                   }
                 />
@@ -661,7 +671,7 @@ function AppContent() {
                   title={
                     <Space>
                       <IconClockCircle />
-                      {!isMobile && <span>Timers</span>}
+                      {!isMobile && <span>{lexicon.view(ViewType.Timers)}</span>}
                     </Space>
                   }
                 />
@@ -670,7 +680,7 @@ function AppContent() {
                   title={
                     <Space>
                       <IconBulb />
-                      {!isMobile && <span>Memory</span>}
+                      {!isMobile && <span>{lexicon.view(ViewType.Memory)}</span>}
                     </Space>
                   }
                 />
@@ -679,7 +689,7 @@ function AppContent() {
                   title={
                     <Space>
                       <IconStar />
-                      {!isMobile && <span>Decide</span>}
+                      {!isMobile && <span>{lexicon.view(ViewType.Decision)}</span>}
                     </Space>
                   }
                 />
@@ -688,7 +698,7 @@ function AppContent() {
                   title={
                     <Space>
                       <IconBook />
-                      {!isMobile && <span>Journal</span>}
+                      {!isMobile && <span>{lexicon.view(ViewType.Journal)}</span>}
                     </Space>
                   }
                 />
@@ -697,7 +707,7 @@ function AppContent() {
                   title={
                     <Space>
                       <IconCalendar />
-                      {!isMobile && <span>Calendar</span>}
+                      {!isMobile && <span>{lexicon.view(ViewType.Calendar)}</span>}
                     </Space>
                   }
                 />
@@ -706,7 +716,7 @@ function AppContent() {
                   title={
                     <Space>
                       <IconApps />
-                      {!isMobile && <span>Matrix</span>}
+                      {!isMobile && <span>{lexicon.view(ViewType.Matrix)}</span>}
                     </Space>
                   }
                 />
@@ -718,25 +728,47 @@ function AppContent() {
                   type="primary"
                   icon={<IconClockCircle />}
                   onClick={() => setShowWorkLoggerDual(true)}
-                  title="Log Work"
+                  title={lexicon.term(LexiconTerm.LogWork)}
                 >
-                  {!isMobile && 'Log Work'}
+                  {!isMobile && lexicon.term(LexiconTerm.LogWork)}
                 </Button>
                 <Dropdown
                   droplist={
                     <Menu>
                       <Menu.Item key="settings" onClick={() => setShowTaskTypeManager(true)}>
-                        <Space size="small"><IconSettings /> Settings</Space>
+                        <Space size="small"><IconSettings /> {lexicon.term(LexiconTerm.Settings)}</Space>
                       </Menu.Item>
                       <Menu.Item key="sessions" onClick={() => setShowSessionManager(true)}>
-                        <Space size="small"><IconUserGroup /> Sessions</Space>
+                        <Space size="small"><IconUserGroup /> {lexicon.term(LexiconTerm.Sessions)}</Space>
                       </Menu.Item>
+                      <Menu.SubMenu
+                        key="appearance"
+                        title={<Space size="small"><IconSkin /> {lexicon.term(LexiconTerm.Appearance)}</Space>}
+                      >
+                        {SKIN_ORDER.map((skinId: SkinId) => (
+                          <Menu.Item key={skinId} onClick={() => setSkin(skinId)}>
+                            <Space size="small">
+                              <IconCheck style={{ visibility: skinId === skin ? 'visible' : 'hidden' }} />
+                              {SKIN_CONFIG[skinId].label}
+                            </Space>
+                          </Menu.Item>
+                        ))}
+                        {skinMakesSound && (
+                          <Menu.Item key="sound-effects" onClick={() => setSoundEffectsEnabled(!soundEffectsEnabled)}>
+                            <Space size="small">
+                              <IconCheck style={{ visibility: soundEffectsEnabled ? 'visible' : 'hidden' }} />
+                              <IconSound />
+                              {lexicon.term(LexiconTerm.SoundEffects)}
+                            </Space>
+                          </Menu.Item>
+                        )}
+                      </Menu.SubMenu>
                     </Menu>
                   }
                   position="br"
                   trigger="click"
                 >
-                  <Button type="text" icon={<IconSettings />} title="Settings" />
+                  <Button type="text" icon={<IconSettings />} title={lexicon.term(LexiconTerm.Settings)} />
                 </Dropdown>
               </div>
             </Header>
@@ -759,7 +791,11 @@ function AppContent() {
                 />
               )}
 
-              <div style={isFullCanvasMode ? { height: '100%' } : { maxWidth: contentMaxWidth, margin: '0 auto' }}>
+              <div
+                key={activeView}
+                className={OrnamentClass.ViewPage}
+                style={isFullCanvasMode ? { height: '100%' } : { maxWidth: contentMaxWidth, margin: '0 auto' }}
+              >
                 {isLoading ? (
                   <div style={{ textAlign: 'center', padding: '60px 0' }}>
                     <Spin size={40} />

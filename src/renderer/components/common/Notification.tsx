@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import ReactDOM from 'react-dom/client'
 import { Space } from '@arco-design/web-react'
 import { IconCheck, IconClose, IconExclamationCircle, IconInfo } from '@arco-design/web-react/icon'
-import { ThemeColor } from '../../theme/theme-tokens'
+import { ThemeColor, ThemeShadow } from '../../theme/theme-tokens'
 
 type NotificationType = 'success' | 'error' | 'warning' | 'info'
 
@@ -83,7 +83,7 @@ const NotificationItem: React.FC<NotificationProps> = ({ type, content, title, d
         background: getBackgroundColor(),
         border: `1px solid ${getBorderColor()}`,
         borderRadius: 4,
-        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
+        boxShadow: ThemeShadow.Raised,
         opacity: visible ? 1 : 0,
         transform: visible ? 'translateX(0)' : 'translateX(100%)',
         transition: 'all 0.2s ease',

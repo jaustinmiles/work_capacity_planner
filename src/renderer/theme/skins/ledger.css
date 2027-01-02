@@ -1,0 +1,215 @@
+/*
+ * Adventurer's Ledger — parchment, iron-gall ink, wax and gilt.
+ *
+ * A skin is ONLY variable overrides + a little typography, scoped to body[data-skin='ledger'].
+ * Arco derives text/border/fill from the --gray-* ladder and brand/status colors from the hue
+ * ladders, so overriding those re-colors every Arco component AND every ThemeColor token.
+ * Hue ladders: steps 1–5 blend the base ink toward parchment, 7–10 toward dark ink.
+ * Data colors (your task-type / endeavor colors) are untouched by design.
+ */
+body[data-skin='ledger'] {
+  /* ── Neutrals: parchment (1) → iron-gall ink (10) ───────────────────── */
+  --gray-1: 236, 224, 197;
+  --gray-2: 228, 214, 184;
+  --gray-3: 215, 198, 165;
+  --gray-4: 196, 177, 143;
+  --gray-5: 170, 150, 117;
+  --gray-6: 140, 120, 91;
+  --gray-7: 115, 96, 71;
+  --gray-8: 92, 74, 53;
+  --gray-9: 72, 56, 39;
+  --gray-10: 58, 40, 22;
+
+  /* ── Brand & status inks ─────────────────────────────────────────────── */
+  /* primary + link = lapis ink */
+  --arcoblue-1: 222,218,201; --arcoblue-2: 196,198,188; --arcoblue-3: 162,173,172; --arcoblue-4: 122,143,153; --arcoblue-5: 82,113,134; --arcoblue-6: 46,86,117; --arcoblue-7: 45,75,98; --arcoblue-8: 44,65,81; --arcoblue-9: 43,56,64; --arcoblue-10: 42,46,49;
+  /* success = verdigris-olive */
+  --green-1: 225,221,194; --green-2: 203,204,174; --green-3: 174,183,147; --green-4: 139,158,117; --green-5: 105,133,86; --green-6: 74,110,58; --green-7: 68,95,50; --green-8: 62,81,42; --green-9: 57,68,35; --green-10: 52,55,28;
+  /* warning = ochre */
+  --orange-1: 238,222,190; --orange-2: 228,206,167; --orange-3: 217,186,136; --orange-4: 203,162,100; --orange-5: 189,138,64; --orange-6: 176,116,32; --orange-7: 152,100,28; --orange-8: 130,85,25; --orange-9: 108,70,22; --orange-10: 88,57,19;
+  /* danger = rubric vermilion (the red ink of manuscript headings) */
+  --red-1: 235,213,190; --red-2: 224,188,167; --red-3: 209,156,136; --red-4: 191,118,100; --red-5: 174,79,64; --red-6: 158,45,32; --red-7: 137,41,28; --red-8: 118,38,25; --red-9: 99,35,22; --red-10: 81,32,19;
+  /* accents */
+  --purple-1: 229,215,201; --purple-2: 211,193,188; --purple-3: 187,163,173; --purple-4: 159,129,154; --purple-5: 131,94,135; --purple-6: 106,63,118; --purple-7: 94,56,99; --purple-8: 84,50,82; --purple-9: 73,44,65; --purple-10: 63,38,49;
+  --cyan-1: 222,221,200; --cyan-2: 196,204,186; --cyan-3: 161,183,168; --cyan-4: 121,158,148; --cyan-5: 80,133,127; --cyan-6: 44,110,108; --cyan-7: 43,95,91; --cyan-8: 43,81,75; --cyan-9: 42,68,60; --cyan-10: 41,55,46;
+  --gold-1: 237,224,193; --gold-2: 227,210,172; --gold-3: 214,193,145; --gold-4: 198,173,113; --gold-5: 183,152,81; --gold-6: 169,134,52; --gold-7: 146,114,45; --gold-8: 125,97,38; --gold-9: 104,80,32; --gold-10: 85,63,26;
+  --orangered-1: 237,217,191; --orangered-2: 226,197,169; --orangered-3: 213,170,140; --orangered-4: 198,139,105; --orangered-5: 182,108,71; --orangered-6: 168,80,40; --orangered-7: 145,70,35; --orangered-8: 124,61,30; --orangered-9: 104,52,26; --orangered-10: 85,44,22;
+  --magenta-1: 234,215,198; --magenta-2: 222,192,182; --magenta-3: 206,161,162; --magenta-4: 186,126,138; --magenta-5: 167,90,114; --magenta-6: 150,58,92; --magenta-7: 130,52,78; --magenta-8: 113,47,65; --magenta-9: 95,42,52; --magenta-10: 78,37,40;
+  --lime-1: 230,222,193; --lime-2: 212,208,172; --lime-3: 189,188,145; --lime-4: 162,165,113; --lime-5: 134,143,81; --lime-6: 110,122,52; --lime-7: 97,105,45; --lime-8: 86,89,38; --lime-9: 75,74,32; --lime-10: 64,59,26;
+
+  /* ── Surfaces (Arco hard-codes these as #fff, so they need explicit overrides) ── */
+  --color-bg-1: #efe3c6;          /* page: aged parchment */
+  --color-bg-2: #f6ecd4;          /* cards/panels: fresher leaf */
+  --color-bg-3: #f7eed8;
+  --color-bg-4: #f8f0dc;
+  --color-bg-5: #f9f2e0;          /* popups */
+  --color-bg-white: #f9f2e0;
+  --color-menu-light-bg: #f6ecd4;
+  --color-white: #fbf6ea;         /* "white" text on inked fills = pale vellum */
+  --color-mask-bg: rgba(40, 25, 12, 0.55);
+  --color-spin-layer-bg: rgba(246, 236, 212, 0.6);
+
+  /* ── Elevation: warm ink-brown shadows instead of grey ───────────────── */
+  --tp-shadow-color: 70, 42, 18;
+
+  /* ── Shape: hand-cut paper is barely rounded ──────────────────────────── */
+  --border-radius-small: 2px;
+  --border-radius-medium: 3px;
+  --border-radius-large: 4px;
+
+  /* ── Typography ──────────────────────────────────────────────────────── */
+  --tp-font-display: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  --tp-font-body: 'EB Garamond', Garamond, Georgia, serif;
+
+  font-family: var(--tp-font-body);
+  font-size: 15px;
+}
+
+/* Paper grain on the main reading surfaces (SVG fractal noise, no image assets). */
+body[data-skin='ledger'] .arco-layout-content,
+body[data-skin='ledger'] .arco-layout-sider {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.32  0 0 0 0 0.18  0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>") !important;
+}
+
+/* Display face for headings, navigation and card titles — the "engraved" voice. */
+body[data-skin='ledger'] h1,
+body[data-skin='ledger'] h2,
+body[data-skin='ledger'] h3,
+body[data-skin='ledger'] h4,
+body[data-skin='ledger'] h5,
+body[data-skin='ledger'] .arco-typography-title,
+body[data-skin='ledger'] .arco-card-header-title,
+body[data-skin='ledger'] .arco-modal-title,
+body[data-skin='ledger'] .arco-drawer-title,
+body[data-skin='ledger'] .arco-tabs-header-title-text {
+  font-family: var(--tp-font-display);
+  letter-spacing: 0.04em;
+}
+
+/* Headings in rubric red, like a manuscript's section titles. */
+body[data-skin='ledger'] h1,
+body[data-skin='ledger'] h2,
+body[data-skin='ledger'] .arco-typography-title {
+  color: rgb(var(--red-7));
+}
+
+/* Arco sets fonts on form controls individually; keep them in the book face. */
+body[data-skin='ledger'] .arco-btn,
+body[data-skin='ledger'] .arco-input,
+body[data-skin='ledger'] .arco-textarea,
+body[data-skin='ledger'] .arco-select-view,
+body[data-skin='ledger'] .arco-tag,
+body[data-skin='ledger'] .arco-menu,
+body[data-skin='ledger'] .arco-tooltip-content {
+  font-family: var(--tp-font-body);
+}
+
+/* ── Ribbon-bookmark navigation ─────────────────────────────────────────────
+ * The main nav tabs become silk ribbons hanging from the book's top edge. The active chapter's
+ * ribbon hangs lowest. Each ribbon takes a dye from the ink ladders (cycled by position).
+ */
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-ink {
+  display: none;
+}
+
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title {
+  --tp-ribbon: var(--red-7);
+  margin: 0 3px;
+  padding: 4px 12px 14px;
+  color: var(--color-white);
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18), transparent 30%, transparent 70%, rgba(0, 0, 0, 0.22)),
+    rgb(var(--tp-ribbon));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  transform: translateY(-8px);
+  transition: transform 0.2s ease, padding 0.2s ease;
+}
+
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title:hover {
+  color: var(--color-white);
+  transform: translateY(-4px);
+}
+
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title-active,
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title-active:hover {
+  color: var(--color-white);
+  padding-bottom: 20px;
+  transform: translateY(0);
+}
+
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title:nth-child(10n + 2) { --tp-ribbon: var(--arcoblue-7); }
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title:nth-child(10n + 3) { --tp-ribbon: var(--green-7); }
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title:nth-child(10n + 4) { --tp-ribbon: var(--purple-7); }
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title:nth-child(10n + 5) { --tp-ribbon: var(--gold-7); }
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title:nth-child(10n + 6) { --tp-ribbon: var(--cyan-8); }
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title:nth-child(10n + 7) { --tp-ribbon: var(--orangered-7); }
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title:nth-child(10n + 8) { --tp-ribbon: var(--magenta-7); }
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title:nth-child(10n + 9) { --tp-ribbon: var(--lime-8); }
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title:nth-child(10n) { --tp-ribbon: var(--gray-8); }
+
+/* ── Hand-inked borders ─────────────────────────────────────────────────────
+ * The real border goes transparent and an ink line is redrawn on a pseudo-element through the
+ * #tp-ink-rough displacement filter (mounted by SkinOrnamentDefs). The filter touches only the
+ * pseudo-element, never the card's text.
+ */
+body[data-skin='ledger'] .arco-card-bordered {
+  border-color: transparent;
+}
+
+body[data-skin='ledger'] .arco-card-bordered::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1.8px solid rgb(var(--gray-9));
+  border-radius: inherit;
+  opacity: 0.5;
+  filter: url(#tp-ink-rough);
+  pointer-events: none;
+}
+
+/* ── Motion ──────────────────────────────────────────────────────────────────
+ * Page turn: the view wrapper (OrnamentClass.ViewPage) is re-keyed per view, so each new view
+ * replays this entrance — the page settles in from the right edge. No fill-mode: once finished
+ * the wrapper carries no transform (a lingering transform would re-anchor fixed/absolute
+ * children such as canvases and popovers).
+ * Ribbon drop: the newly active ribbon falls a little past its rest position and settles.
+ */
+body[data-skin='ledger'] .tp-view-page {
+  animation: tp-page-turn 280ms cubic-bezier(0.22, 0.8, 0.3, 1);
+  transform-origin: left center;
+}
+
+@keyframes tp-page-turn {
+  from {
+    opacity: 0;
+    transform: translateX(14px) skewY(-0.4deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title-active {
+  animation: tp-ribbon-drop 380ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@keyframes tp-ribbon-drop {
+  from {
+    transform: translateY(-8px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title {
+    transition: none;
+  }
+
+  body[data-skin='ledger'] .tp-view-page,
+  body[data-skin='ledger'] .arco-layout-header .arco-tabs-header-title-active {
+    animation: none;
+  }
+}

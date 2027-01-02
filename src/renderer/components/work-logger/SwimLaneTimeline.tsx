@@ -20,7 +20,7 @@ import {
 import { getCurrentTime } from '@shared/time-provider'
 import { MeetingType } from '@shared/enums'
 import { MOBILE_LAYOUT } from '@shared/constants'
-import { ThemeColor, withAlpha } from '../../theme/theme-tokens'
+import { ThemeColor, ThemeShadow, withAlpha } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -694,7 +694,7 @@ export function SwimLaneTimeline({
         display: 'flex',
         alignItems: 'center',
         gap: 8,
-        boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+        boxShadow: ThemeShadow.Subtle,
       }}>
         {/* Compact zoom controls */}
         <Tooltip content="Zoom Out (Horizontal)">
@@ -1110,7 +1110,7 @@ export function SwimLaneTimeline({
                         alignItems: 'center',
                         padding: `0 ${Math.max(2, 4 * zoomFactor)}px`,
                         overflow: 'hidden',
-                        boxShadow: isHovered ? '0 2px 8px rgba(0,0,0,0.15)' : undefined,
+                        boxShadow: isHovered ? ThemeShadow.Raised : undefined,
                         transition: 'box-shadow 0.2s',
                         opacity: session.completed ? 0.8 : 1,
                       }}

@@ -19,11 +19,11 @@ import { SequencedTask, TaskStep } from '@shared/sequencing-types'
 import { logger } from '@/logger'
 import { useSortedUserTaskTypes } from '../../store/useUserTaskTypeStore'
 import { UserTaskType, getTypeColor } from '@shared/user-task-types'
-import { hexToRgba, calculateStepLevels } from '../endeavors/graph/graph-layout-utils'
+import { calculateStepLevels } from '../endeavors/graph/graph-layout-utils'
 
 
 import 'reactflow/dist/style.css'
-import { ThemeColor } from '../../theme/theme-tokens'
+import { ThemeColor, withAlpha } from '../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -47,13 +47,13 @@ const WorkflowNode = React.memo(({ data }: { data: any }) => {
   // Get user type info for this step
   const userTypes: UserTaskType[] = data.userTypes || []
   const userType = userTypes.find(t => t.id === data.type)
-  const typeColor = userType?.color || getTypeColor(userTypes, data.type) || '#165DFF'
+  const typeColor = userType?.color || getTypeColor(userTypes, data.type) || ThemeColor.Primary
   const typeName = userType?.name || data.type || 'Task'
   const typeEmoji = userType?.emoji || ''
 
   // Completed steps have a more muted appearance
   const isCompleted = data.status === 'completed'
-  const bgColor = isCompleted ? ThemeColor.FillSubtle : hexToRgba(typeColor, 0.1)
+  const bgColor = isCompleted ? ThemeColor.FillSubtle : withAlpha(typeColor, 10)
   const borderColor = isCompleted ? ThemeColor.BorderStrong : typeColor
 
   return (

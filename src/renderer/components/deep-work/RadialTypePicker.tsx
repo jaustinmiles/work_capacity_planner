@@ -13,7 +13,7 @@ import { Tooltip } from '@arco-design/web-react'
 import { getTypeColor, getTypeEmoji } from '@shared/user-task-types'
 import type { UserTaskType } from '@shared/user-task-types'
 import { useSortedUserTaskTypes } from '../../store/useUserTaskTypeStore'
-import { ThemeColor, withAlpha } from '../../theme/theme-tokens'
+import { ThemeColor, ThemeShadow, withAlpha } from '../../theme/theme-tokens'
 
 // =============================================================================
 // Constants
@@ -259,8 +259,8 @@ const TypeButton = forwardRef<HTMLButtonElement, TypeButtonProps>(
             border: `2px solid ${isCurrent ? color : ThemeColor.Border}`,
             backgroundColor: isCurrent ? withAlpha(color, 13) : ThemeColor.BgSurface,
             boxShadow: hovered
-              ? '0 2px 8px rgba(0, 0, 0, 0.15)'
-              : '0 1px 4px rgba(0, 0, 0, 0.08)',
+              ? ThemeShadow.Raised
+              : ThemeShadow.Subtle,
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',

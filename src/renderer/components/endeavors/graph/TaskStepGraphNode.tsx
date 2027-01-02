@@ -12,8 +12,7 @@ import type { NodeProps } from 'reactflow'
 import type { UserTaskType } from '@shared/user-task-types'
 import { getTypeColor } from '@shared/user-task-types'
 import { formatMinutes } from '@shared/time-utils'
-import { hexToRgba } from './graph-layout-utils'
-import { ThemeColor } from '../../../theme/theme-tokens'
+import { ThemeColor, withAlpha } from '../../../theme/theme-tokens'
 
 const { Text } = Typography
 
@@ -36,20 +35,20 @@ interface TaskStepData {
 export const TaskStepGraphNode = React.memo(({ data }: NodeProps<TaskStepData>) => {
   const userTypes = data.userTypes ?? []
   const userType = userTypes.find(t => t.id === data.type)
-  const typeColor = userType?.color || getTypeColor(userTypes, data.type) || '#165DFF'
+  const typeColor = userType?.color || getTypeColor(userTypes, data.type) || ThemeColor.Primary
   const typeName = userType?.name || data.type || 'Task'
   const typeEmoji = userType?.emoji || ''
 
   const isCompleted = data.status === 'completed' || data.status === 'skipped'
   const isCritical = data.isOnCriticalPath && !isCompleted
   const isActive = data.isActiveWork
-  const bgColor = isCompleted ? ThemeColor.FillSubtle : hexToRgba(typeColor, 0.1)
+  const bgColor = isCompleted ? ThemeColor.FillSubtle : withAlpha(typeColor, 10)
   const borderColor = isCompleted ? ThemeColor.BorderStrong : isActive ? ThemeColor.Success : isCritical ? ThemeColor.Warning : typeColor
 
   const boxShadow = isActive
-    ? '0 0 0 3px rgba(0, 180, 42, 0.3), 0 0 16px rgba(0, 180, 42, 0.25)'
+    ? `0 0 0 3px ${withAlpha(ThemeColor.Success, 30)}, 0 0 16px ${withAlpha(ThemeColor.Success, 25)}`
     : isCritical
-      ? '0 0 10px rgba(250, 173, 20, 0.5)'
+      ? `0 0 10px ${withAlpha(ThemeColor.Warning, 50)}`
       : 'none'
 
   return (
